@@ -24,6 +24,6 @@
 
 ## 运行
 
-`index.html` 是唯一入口，教师页使用 `#teacher`。本地可在项目目录执行 `python -m http.server 8080 --bind 127.0.0.1`，然后用浏览器访问 [本机演示](http://127.0.0.1:8080/)。
+`index.html` 是唯一入口，教师页使用 `#teacher`。更新 `web.template`、样式或脚本后，请运行 `node build.cjs` 重新生成入口文件。构建只依赖 Node.js 标准库。可在项目目录执行 `python -m http.server 8080 --bind 127.0.0.1`，然后用浏览器访问 [本机演示](http://127.0.0.1:8080/)。
 
 原创界面与校园插画用于本演示。界面图标使用 Lucide，见[许可文本](assets/lucide-LICENSE.txt)。

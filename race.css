@@ -68,6 +68,9 @@
 .grade-checks span{margin-left:auto;text-align:right;font-size:13px}
 .race-detail .line h2{font-size:17px}
 .race-detail .race-map,.race-detail .sim-stats{margin:13px 0}
+.replay-box{color:#466559;font-size:12px;line-height:20px}
+.replay-box b{color:#0c5b40;font-size:13px;font-variant-numeric:tabular-nums}
+.replay-box input{display:block;width:100%;margin:0;height:30px;accent-color:#07885a}
 .race-detail .reason{padding:9px 13px;background:#f4f6f3;border-radius:10px;color:#234237}
 .r-feed{display:grid;gap:10px;margin-top:14px}
 .r-feed>button{width:100%;justify-content:flex-start;text-align:left}

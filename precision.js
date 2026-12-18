@@ -21,7 +21,7 @@ const Precision=(()=>{
     function point(pos,ageMs=0){
       const c=pos?.coords,t=pos?.timestamp
       if(!c||![c.latitude,c.longitude,c.accuracy,t,ageMs].every(Number.isFinite)||Math.abs(c.latitude)>90||Math.abs(c.longitude)>180||
-        c.accuracy<=0||c.accuracy>18||ageMs>8000||ageMs< -2000)return {status:'weak',distance:0}
+        c.accuracy<=0||c.accuracy>12||ageMs>8000||ageMs< -2000)return {status:'weak',distance:0}
       if(t<=lastTime)return {status:'ignore',distance:0}
       const r={lat:c.latitude,lon:c.longitude,t,acc:c.accuracy}
       const gap=!!last&&t-last.t>12000
@@ -38,7 +38,9 @@ const Precision=(()=>{
         return {x:q.x,y:q.y,status,distance,inside,gap,valid}
       }
       prev=r;lastTime=t
-      raw=raw.filter(x=>t-x.t<=2200).slice(-2);raw.push(r)
+      // 误差较大的点适当延长平滑窗口，避免在弯道累计过多锯齿
+      const coarse=r.acc>6
+      raw=raw.filter(x=>t-x.t<=(coarse?4800:2200)).slice(coarse?-4:-2);raw.push(r)
       if(!last){
         last=r
         return result(r,'anchor')
@@ -54,7 +56,7 @@ const Precision=(()=>{
         v={...r,lat:r.lat+dy/w,lon:r.lon+dx/w}
       }
       const seg=vector(last,v)
-      const limit=Math.max(2.7,Math.min(18,Math.max(r.acc,last.acc)*1.85))
+      const limit=Math.max(2.7,Math.min(22,Math.max(r.acc,last.acc)*1.85))
       const quiet=Number.isFinite(c.speed)&&c.speed>=0&&c.speed<.35
       if(seg.d<limit||(quiet&&seg.d<limit*1.7)){
         // 正常连续的静止采样也会刷新时间，不将静止误判为断线

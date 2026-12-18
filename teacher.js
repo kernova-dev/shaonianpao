@@ -396,7 +396,7 @@ const Faculty=(()=>{
   function queue(s){
     const pending=s.runs.filter(x=>x.status!=='done').length
     return heading('体验先保存再同步的流程。以下为浏览器模拟，不代表生产服务器吞吐量。',btn('offline',s.offline?'恢复模拟网络':'模拟断网','f-btn')+btn('retry','重试待同步','f-btn f-primary'))+
-     `<div class="f-config f-pressure"><section class="f-panel"><div class="f-line"><h2>集中交卷模拟</h2>${chip('独立测试数据','orange')}</div>
+     `<div class="f-config f-pressure"><section class="f-panel"><div class="f-line"><h2>集中上传模拟</h2>${chip('独立测试数据','orange')}</div>
      <p>1,000 位同学同时结束运动，另有 50 次重复提交。按运动编号接收，分批判定，模拟一部分任务首次失败后重试。</p>
      <div id="stressBoard"></div>${btn('burst',icon('Play',16)+'模拟 1,000 人同时上传','f-btn f-primary f-wide','id="burstButton"')}
      </section><section class="f-panel f-queue-info"><h2>本机同步队列</h2>

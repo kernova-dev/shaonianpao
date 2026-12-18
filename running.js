@@ -105,12 +105,19 @@ const Running=(()=>{
     if(geoWatch!=null){navigator.geolocation.clearWatch(geoWatch);geoWatch=null}
     reader?.reset();currentPace=''
   }
+  function checkSignal(r){
+    if(r.mode!==1||r.since==null||!r.fixAt||now()-r.fixAt<=12000)return
+    r.partial=true
+    gpsText='定位已中断，等待恢复。断点不补算里程'
+    currentPace=''
+  }
   function watch(){
     const r=draft()
     if(!r||r.mode!==1||r.since==null)return
     stopWatch()
     if(!reader)reader=Precision.gps(r.campus?.rule.geo)
     gpsText='定位中，已开始计时'
+    r.fixAt=now()
     const mark=generation
     if(!window.isSecureContext||!navigator.geolocation){
       gpsText='当前环境不支持定位，结束时可补录里程'
@@ -123,11 +130,13 @@ const Running=(()=>{
       const fix=reader.point(pos,now()-pos.timestamp)
       if(fix.status==='ignore')return
       if(fix.status==='weak'||fix.status==='jump'){
-        gpsText='信号不稳，已忽略异常点'
+        gpsText=pos.coords.accuracy>12?'定位误差超过 12 米，等信号稳定后再测距':'信号不稳，已忽略异常点'
         currentPace='';paint();return
       }
+      checkSignal(r)
+      r.fixAt=now()
       if(fix.status==='still'){
-        gpsText='定位正常 · 等待移动'
+        gpsText='定位正常 · 正在确认位移'
         currentPace='';paint();return
       }
       const before=r.meters
@@ -210,6 +219,7 @@ const Running=(()=>{
     const r=draft()
     if(!r||!$('#runMain'))return
     const ms=elapsed(r,now())
+    checkSignal(r)
     Race.gpsLive(r,ms)
     const indoor=r.mode===2
     $('#runMain').textContent=indoor?displayTime(ms):km(r.meters)
@@ -250,13 +260,17 @@ const Running=(()=>{
   function pause(){
     const r=draft()
     if(!r||r.since==null)return
-    r.used=elapsed(r,now());r.since=null
+    checkSignal(r)
+    const end=now()
+    r.used=elapsed(r,end);r.since=null
+    if(r.campus)r.campus.stopped=end
     stopWatch();clearInterval(interval);persist()
   }
   function resume(){
     const r=draft()
     if(!r||r.since!=null)return
     r.since=now()
+    if(r.campus)delete r.campus.stopped
     persist();live()
     if(r.mode===1)watch()
   }

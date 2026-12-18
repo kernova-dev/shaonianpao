@@ -21,7 +21,7 @@ const Academy=(()=>{
   const pad=n=>String(n).padStart(2,'0')
   const km=n=>(n/1000).toFixed(2)
   const mmss=n=>Math.floor(n/60)+'′'+pad(Math.floor(n%60))+'″'
-  const stamp=n=>pad(Math.floor(n/60)%24)+':'+pad(n%60)
+  const stamp=n=>pad(Math.floor(n/60)%24)+':'+pad(Math.floor(n%60))
   const minutes=s=>Number(s.slice(0,2))*60+Number(s.slice(3,5))
   const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,11)
   const zones=[
@@ -78,6 +78,7 @@ const Academy=(()=>{
       const [number='',name='',dept='',group='',precode='']=r.map(x=>String(x??'').trim())
       const fail=msg=>errors.push('第 '+(i+2)+' 行，'+msg)
       if(!/^[a-zA-Z0-9_-]{3,24}$/.test(number)||/^[-_]/.test(number))return fail('学号需为 3 至 24 位字母或数字，可含连字符。')
+      if(number==='guest')return fail('请换用非访客标识的学号。')
       if(used.has(number))return fail('学号 '+number+' 重复。')
       if([name,dept,group].some(x=>!x||x.length>40||/^[=+@-]|[\t\r\n<>]/.test(x)))return fail('请核对姓名、系部、班级，不能留空或含公式。')
       if(precode&&(!/^\d{6}$/.test(precode)||codes.has(precode)))return fail('绑定码需为未使用的六位数字。')
@@ -155,7 +156,7 @@ const Academy=(()=>{
     const tests=[
       ['学籍',!!number&&number!=='guest',number&&number!=='guest'?'已绑定':'请先绑定学籍'],
       ['距离',meters>=r.min,'至少 '+km(r.min)+' km'],
-      ['配速',pace>=r.fast&&pace<=r.slow,mmss(r.fast)+' – '+mmss(r.slow)+'/km'],
+      ['配速',pace>=r.fast-1e-9&&pace<=r.slow+1e-9,mmss(r.fast)+' – '+mmss(r.slow)+'/km'],
       ['时段',start>=r.start&&end<=r.end,stamp(r.start)+' – '+stamp(r.end)],
       ['区域',ratio*100+1e-7>=r.coverage,'范围内至少 '+r.coverage+'%'],
       ['次数',(run.used||0)<r.perDay,'每日最多 '+r.perDay+' 次']

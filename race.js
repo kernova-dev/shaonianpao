@@ -195,6 +195,18 @@ const Race=(()=>{
     detail(receipt)
   }
   const status=r=>r.status==='done'?r.pass?'已入账':'仅个人':r.status==='retry'?'等待重试':'待同步'
+  function replay(r){
+    const control=$('#trialScrub')
+    if(!control)return
+    const plan=sample(r.rule,r.route)
+    const draw=()=>{
+      const at=Number(control.value),now=plan.at(at)
+      $('#runReceipt .trail').setAttribute('d',now.path)
+      $('#runReceipt .trail-marker').setAttribute('transform','translate('+now.coord.join(' ')+')')
+      $('#trialScrubText').textContent=(plan.loop?'第 '+(now.laps+1)+' 圈 · ':'')+Math.floor(at)+' 米'
+    }
+    control.oninput=draw;draw()
+  }
   function detail(id){
     const s=data(),r=s.runs.find(x=>x.id===id&&x.number===me(s))
     if(!r)return log()
@@ -204,16 +216,22 @@ const Race=(()=>{
       <p>${r.date}　${A.stamp(r.start)}　标准 V${r.rule.version}</p>
       <div class="grade-money"><div><b>${A.km(r.meters)}</b><small>个人运动 / km</small></div><div><b>${A.km(r.pass?r.meters:0)}</b><small>校园跑 / km</small></div></div>
       <p class="reason">${esc(r.reason)}</p>
-      ${r.simulated?makeMap(r.rule,r.route):''}
+      ${r.simulated?makeMap(r.rule,r.route,true)+`<div class="replay-box"><div class="line">拖动回看模拟路线<b class="push" id="trialScrubText"></b></div>
+        <input type="range" id="trialScrub" aria-label="回看模拟路线" min="0" step="any" max="${r.meters}" value="${r.meters}"></div>`:''}
       <div class="sim-stats"><div><b>${RunStats.displayTime(r.seconds*1000)}</b><small>运动时长</small></div><div><b>${A.mmss(Math.round(r.seconds*1000/r.meters))}</b><small>配速 / km</small></div><div><b>${Math.floor(100*r.inside/r.meters+1e-7)}%</b><small>区域内</small></div></div>
       ${steps(r.rule,r)}<p class="race-fine">${r.pass?r.status==='done'?'演示成绩已同步到本浏览器的教师工作台。':'已在本地保存，后台排队中。离开页面不会丢失本次演示结果。':'本次已计入个人运动，未计入校园跑成绩。'}</p></div>
       <div class="actions">${control('raceLog','全部明细')+act('nav:6','去看宠物','primary')}</div>
       ${act('faculty','进入教师工作台'+icon('ArrowUpRight',16),'link wide')}`,'history-page')
+    replay(r)
   }
   function updateReceipt(){
     if($('#runReceipt')&&!sheet.open){
       const s=data(),r=s.runs.find(r=>r.id===receipt)
-      if(r&&r.status!==$('#runReceipt').dataset.status){const y=scrollY;detail(receipt);scrollTo(0,y)}
+      if(r&&r.status!==$('#runReceipt').dataset.status){
+        $('#runReceipt').dataset.status=r.status
+        $('#runReceipt .line small.push').textContent=(r.simulated?'模拟跑':'实跑')+' · '+status(r)
+        if(r.status==='done')$('#runReceipt .race-fine').textContent='演示成绩已同步到本浏览器的教师工作台。'
+      }
     }
     if($('#schoolLog')&&!sheet.open){const y=scrollY;log();scrollTo(0,y)}
   }
@@ -228,12 +246,14 @@ const Race=(()=>{
   }
   const snapshot=()=>{
     const s=data(),n=me(s)
-    return {number:n,rule:s.rule,used:A.forDay(s,n,A.day()).length,began:Date.now()}
+    const began=Date.now(),date=A.day(began),start=((began+8*3600000)%86400000)/60000
+    return {number:n,rule:s.rule,used:A.forDay(s,n,date).length,began,date,start}
   }
   function reading(r,ms,edit=false){
     const c=r.campus||snapshot(),rule=c.rule
     const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
-    return {id:r.id,number:c.number,rule,date:r.date,start:A.minutes(r.start),used:c.used,seconds:ms/1000,wall:Math.max(ms,Date.now()-c.began)/1000,inside:r.inside||0,meters:r.meters,issue,name:'户外定位跑',simulated:false}
+    const wall=Math.max(ms,(c.stopped??Date.now())-c.began)/1000
+    return {id:r.id,number:c.number,rule,date:c.date||r.date,start:c.start??A.minutes(r.start),used:c.used,seconds:ms/1000,wall,inside:r.inside||0,meters:r.meters,issue,name:'户外定位跑',simulated:false}
   }
   function gpsLive(r,ms){
     const row=reading(r,ms),v=A.grade(row.rule,row)
@@ -244,7 +264,8 @@ const Race=(()=>{
     const s=data()
     if(raw&&raw.campus&&raw.campus.number!==me(s))return false
     A.change(schoolId,state=>{
-      HomeTeam.record(state,r)
+      // 个人表单按整米展示，参与宿舍和校园判定时仍取未经四舍五入的测距
+      HomeTeam.record(state,raw?{...r,date:raw.campus?.date||r.date,meters:raw.meters}:r)
       if(raw?.mode===1&&raw.campus?.rule.geo&&r.meters>0){
         const row=reading(raw,r.ms,r.edited)
         row.meters=r.edited?r.meters:raw.meters

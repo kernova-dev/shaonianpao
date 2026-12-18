@@ -66,7 +66,7 @@ const Student=(()=>{
     if(!confirm||confirm.school!==schoolId)return binding()
     try{
       A.change(schoolId,s=>A.bind(s,confirm.number,confirm.code))
-      confirm=null;go(7);toast('学籍绑定成功')
+      confirm=null;db=loadSession();resetPage();go(7);toast('学籍绑定成功')
     }catch(e){toast(e.message)}
   }
   function jump(code){
@@ -82,15 +82,19 @@ const Student=(()=>{
     A.sync(schoolId)
     refresh()
     if(window.self===window.top)jump(location.hash.slice(1))
+    let lastDay=A.day()
     const sync=()=>{
       const changed=A.sync(schoolId)
-      if(changed&&!sheet.open&&$('.mast'))refresh()
+      if(!sheet.open&&$('.mast')&&(changed||lastDay!==A.day())){
+        lastDay=A.day()
+        refresh()
+      }
       if(changed)Race.updateReceipt()
     }
     setInterval(sync,1400)
     addEventListener('storage',e=>{
       if(e.key==='shaonianpao.v1.school'+schoolId){
-        const rule=A.school(schoolId).rule
+        if(activeSocial!==socialKey())return location.reload()
         if($('#simStage')||$('#runMain'))return
         if(!sheet.open&&$('.mast'))refresh()
         if(sheet.classList.contains('race-setup')&&sheet.open)Race.setup()
@@ -110,7 +114,7 @@ const Student=(()=>{
       if(Running.draft())return toast('请先完成本次跑步，再切换学籍')
       modal('切换演示学籍？',`<p>解除本浏览器的当前学籍绑定。该生已有成绩和宿舍不会删除，绑定新学号后仅显示对应记录。</p><div class="actions">${act('close','取消','secondary')+act('doUnpair','解除并切换','primary')}</div>`)
     },
-    doUnpair:()=>{A.change(schoolId,A.unbind);go(7);binding()},
+    doUnpair:()=>{A.change(schoolId,A.unbind);db=loadSession();resetPage();go(7);binding()},
     faculty:()=>{window.top.location.hash='teacher'}
   })
   window.jumpToDemo=jump

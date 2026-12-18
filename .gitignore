@@ -4,6 +4,8 @@
 !/.nojekyll
 !/README.md
 !/index.html
+!/web.template
+!/build.cjs
 !/academy.js
 !/app.js
 !/cat.js

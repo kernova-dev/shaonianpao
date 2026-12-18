@@ -24,22 +24,25 @@ const initial = () => ({
   rooms:[],friends:[],blocked:[],reports:[],serial:0
 })
 const sessions={}
+const socialKey=()=>schoolId+'.'+Academy.studentKey(Academy.school(schoolId))
+let activeSocial=''
 function loadSession(){
-  if(!sessions[schoolId]){
-    sessions[schoolId]=initial()
-    try{Object.assign(sessions[schoolId],JSON.parse(localStorage.getItem(keyRoot+schoolId)))}catch{}
+  activeSocial=socialKey()
+  if(!sessions[activeSocial]){
+    sessions[activeSocial]=initial()
+    try{Object.assign(sessions[activeSocial],JSON.parse(localStorage.getItem(keyRoot+activeSocial)))}catch{}
   }
-  return sessions[schoolId]
+  return sessions[activeSocial]
 }
 let db = loadSession()
 let page=0, focusLandmark=2, after='', draft={}, intention={}, game=null, currentLog=null, frame=0, toastTimer, journal=0
-const teamName = team => team.length===4 ? '406 宿舍' : team.length===2 ? '双人约跑' : '好友小队'
+const teamName = team => team.length===4 ? '四人同频跑' : team.length===2 ? '双人约跑' : '好友小队'
 const degrees = () => Math.round(db.lit.length/landmarks.length*100)
 const selected = val => val ? 'selected' : ''
 const pressed = val => `aria-pressed="${!!val}"`
 const save = () => {
-  sessions[schoolId]=db
-  try { localStorage.setItem(keyRoot+schoolId, JSON.stringify(db)); localStorage.setItem(keyRoot+'account',schoolId) }
+  sessions[activeSocial]=db
+  try { localStorage.setItem(keyRoot+activeSocial, JSON.stringify(db)); localStorage.setItem(keyRoot+'account',schoolId) }
   catch { toast('浏览器未开放存储，进度仅在本次打开期间保留') }
 }
 function toast(message) {
@@ -196,7 +199,7 @@ function messages(){
   const current=db.rooms.filter(r=>r.status==='active')
   modal('消息提醒',`<div class="feed">${current.map(r=>act('room:'+r.seed,icon('CalendarCheck',22)+`<div><b>${spec(r).name}约局已成局</b><p>${showTime(r)} · ${campus().grounds[r.sport]}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')}
     <div class="notice">${icon('Clock3',24)}<div><b>${db.chosen?'好友约定':'同频跑示例'} · ${teamName(db.team)}</b><p>${clock(db.start)} ${ground()}白线出发，${clock(db.start+db.minutes)} 回来集合。最后一圈一起走。</p></div></div>
-    <div class="notice">${icon('TreePalm',24)}<div><b>406 宿舍的小岛</b><p>小岛还剩 ${db.leaves} 片叶子。散步和跑步都能为小岛添绿。</p></div></div></div>
+    <div class="notice">${icon('TreePalm',24)}<div><b>共建小岛</b><p>小岛还剩 ${db.leaves} 片叶子。散步和跑步都能为小岛添绿。</p></div></div></div>
     ${act('preview','预演今晚的同频跑','primary wide')}`)
 }
 function profile(){
@@ -211,7 +214,7 @@ function profile(){
     ${act('setup',icon('SlidersHorizontal')+'设置同频跑'+icon('ChevronRight',18,'push'))}
     ${act('duo',icon('UsersRound')+'双人匹配演示'+icon('ChevronRight',18,'push'))}
     ${act('help',icon('CircleHelp')+'演示指南'+icon('ChevronRight',18,'push'))}
-    ${act('resetConfirm',icon('RotateCcw')+'重置本地演示'+icon('ChevronRight',18,'push'))}</div>
+    ${act('resetConfirm',icon('RotateCcw')+'重置社交与探索演示'+icon('ChevronRight',18,'push'))}</div>
     <p class="fine">学校、约局、天气和预演均为示例。普通跑步按实际时间记录，只有自选户外定位跑会申请定位。记录仅在本机保存，重置演示时保留。</p>`)
 }
 function refresh(){
@@ -291,7 +294,7 @@ const pieces=[
   ['tent','星空帐篷',30,25,39,'Tent']
 ]
 function island(){
-  return header('406 宿舍小岛','散步也能为小岛添一抹绿。',act('nav:1',icon('Map',18)+'校园探索','secondary'))+
+  return header(esc(HomeTeam.get()?.title||'宿舍')+'小岛','散步也能为小岛添一抹绿。',act('nav:1',icon('Map',18)+'校园探索','secondary'))+
     `<div class="split">
       <div class="island-map">
         ${pic('island','map-img','一座有小木屋的绿色小岛')}
@@ -328,7 +331,7 @@ function archive(){
         <div class="line"><h2>运动日记</h2>${act('report','学期报告'+icon('ChevronRight',15),'link push')}</div>
         <p class="fine">${icon('LockKeyhole',14)} 心情和日记仅自己可见</p>
         ${count===0?`<div class="no-log">${pic('shoe')}<h3>今天想留下点什么？</h3><p>完成一次预演，记下出门前后的心情。</p>${act('nav:0','去操场','secondary')}</div>`:
-          db.logs.map((l,i)=>`<div class="entry"><div class="line"><b>${esc(l.name)}</b><small class="push">12.14 · ${clock(l.start)}</small></div>
+          db.logs.map((l,i)=>`<div class="entry"><div class="line"><b>${esc(l.name)}</b><small class="push">${esc((l.date||Academy.day()).slice(5).replace('-','.'))} · ${clock(l.start)}</small></div>
             <p>${l.km.toFixed(1)} km　${l.minutes} 分钟　${esc(l.before)} → ${esc(l.after)}</p>
             ${l.note?`<p class="entry-note">${esc(l.note)}</p>`:''}
             <div class="line">${act('card:'+i,icon('Image',16)+'运动明信片','link')}${l.routeId!=null?act('rPlan:'+l.routeId,icon('Route',16)+'查看路线','link'):''}</div></div>`).join('')}
@@ -526,6 +529,7 @@ function finish(){
 function saveLog(){
   if(!currentLog) return
   const log={...currentLog,after,note:$('textarea').value.trim()}
+  log.date=Academy.day()
   db.logs.unshift(log)
   if(log.roomSeed){
     const room=db.rooms.find(x=>x.seed===log.roomSeed)
@@ -603,11 +607,14 @@ function build(i){
 }
 function guide(){
   modal('三分钟体验少年跑',`<div class="steps">
+    <div><b>试跑与达标</b><p>点首页「体验试跑」，选操场环跑，开始后点「跑到目标」。点右上角标记可看每项条件。结束并保存后可以对比个人和校园跑里程。</p></div>
+    <div><b>和室友养猫</b><p>进入「宿舍」装扮宠物和家园。点「试算死亡与重生」，先试不足两人，再尝试连续三天达标。</p></div>
+    <div><b>从教师端看成绩</b><p>在「我的」打开教师工作台，注册演示账号或一键体验。导入虚构名册、设置标准、标记有效区域并导出成绩。两端仅在同一浏览器里联动。</p></div>
     <div><b>记录一次跑步</b><p>首页点「开始跑步」，用操场模式记圈、暂停、结束并保存。到「跑步记录」查看里程和每圈配速。</p></div>
     <div><b>替球局补两位同学</b><p>首页选篮球、组局缺人，试试 3 对 3 缺 2 人。确认匹配后，用本局代号打个招呼。</p></div>
     <div><b>先运动，再决定要不要认识</b><p>模拟到场、完成运动，选一位想再约的同学。只有互选才会建立搭子关系。</p></div>
     <div><b>试试宿舍同频跑</b><p>点首页「同频跑」，切换个人状态。预演时减一圈，跳到集合，四人一起走完最后一圈。</p></div>
-  </div><p class="fine">只有主动开启户外定位跑时申请 GPS。点右上角头像可重置演示，个人跑步记录保留。</p>${act('nav:0','去试试看','primary wide')}`)
+  </div><p class="fine">只有主动开启户外定位跑时申请 GPS。点右上角「···」可重置社交与探索演示，个人跑步记录保留。</p>${act('nav:0','去试试看','primary wide')}`)
 }
 const actions={
   nav:i=>i===2?showHub(0):go(i),sync:openSync,

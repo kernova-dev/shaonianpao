@@ -2429,6 +2429,184 @@ button.cm-dot:active:not(:disabled){transform:translate(-50%,-50%) scale(.97)}
 #geoLive .gs-plan small{font-size:10px}
 .live-run:has(#geoLive) .stop-pad{z-index:2}
 </style>
+  <style>
+/* student-flow.css */
+/* 学生端 · 与原有草绿、米白和圆角卡片统一 */
+.ag-upcoming,.ag-blocked,.ag-row,.tr-item,.tr-credit,.tr-live,.tr-actions,.rv-text,.rv-alert,.rv-article header{display:flex;align-items:center;gap:10px}
+.ag-upcoming{grid-column:1/-1;min-width:0;max-width:100%;padding:11px 15px;color:#075839;text-align:left;justify-content:flex-start;background:#fff;white-space:normal}
+.ag-upcoming span{display:grid;min-width:0;gap:1px}
+.ag-upcoming b{font-size:15px}
+.ag-upcoming small{font-size:12px;color:#47685a;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.ag-row{justify-content:space-between;margin-top:13px}
+.ag-row span,.ag-days small{font-size:12px;color:#506d61}
+.ag-days,.ag-times,.ag-parts,.tr-days,.tr-tools,.rv-pair{display:grid}
+.ag-days,.tr-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}
+.ag-days button{flex-direction:column;gap:0;border-radius:13px;min-height:54px;font-size:16px;color:#233e32;background:#f1f6f2}
+.ag-days button.selected{background:#00794e;color:#fff}
+.ag-days .selected small{color:#f2fbf5}
+.ag-parts{grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 9px;gap:5px}
+.ag-parts button{min-height:38px;color:var(--sub);font-size:14px;border-bottom:2px solid transparent}
+.ag-parts .selected{color:#047047;border-bottom-color:#009362;font-weight:650}
+.ag-times{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.ag-times .option{font-size:14px;min-width:0;padding:0}
+.ag-times button:disabled,.ag-days button:disabled{opacity:.55;text-decoration:line-through}
+.ag-times p{grid-column:1/-1}
+.ag-blocked{min-height:65px;border-top:1px solid var(--line)}
+.ag-blocked .secondary{min-height:39px;font-size:14px}
+.ag-safety h3,.tr-test h3{margin:20px 0 8px}
+.ag-safety .fine{margin-top:14px}
+.filters .dialog-body .options{margin-top:7px}
+.filters .ag-times .option{min-height:40px}
+.filters{scroll-padding-bottom:86px}
+.filters .ag-apply{position:sticky;bottom:0;background:linear-gradient(transparent,#fff 16%);z-index:2;padding:14px 0 6px}
+.filters .ag-apply .wide{margin:0}
+.start-card .tr-credit{margin:10px 0 0}
+.start-card .start-field{margin-top:0}
+.stamp.expired{color:#576d63;background:#edf1ef}
+.event-foot .link,.rv-box .link,.room .exit-line .link,.r-school .link,.sync .sync-head .link,.panel-top .link,.y-pass .link,.run-heading .link,.dorm-page .link,.tr-result .link,.journal .link,.r-links .link{min-height:36px}
+.link:where(:not(.grey)){color:#00754e}
+.filters .preset .link{min-height:36px}
+.diary .run-shortcut{background:#f5f9f6;box-shadow:none;white-space:normal;margin:12px 0 0;border-radius:12px;padding:11px 12px}
+.diary .run-shortcut small{color:#496255}
+.link:focus-visible{border-radius:6px}
+.tr-credit{font-size:13px;min-height:40px;gap:5px;width:100%;padding:7px 10px;margin:0 0 8px;background:#f6f5ee;color:#6a5534;white-space:normal;text-align:left;border-radius:11px;justify-content:flex-start}
+.tr-credit b{margin-left:auto;font-weight:600;white-space:nowrap;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.tr-credit.good{background:#e4f6ed;color:#046840}
+.tr-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tr-tools button{gap:8px;border:0;padding:13px 12px;text-align:left;justify-content:flex-start;white-space:normal}
+.tr-tools button>svg:first-child,.tr-mode button>svg:first-child{color:#008255}
+.tr-tools b,.tr-tools small,.tr-mode b,.tr-mode small{display:block}
+.tr-tools b,.tr-mode b{font-size:15px}
+.tr-tools small,.tr-mode small{font-size:12px;color:#546a60;line-height:1.55}
+.tr-tools .push,.tr-mode .push{color:#789086}
+.tr-actions{width:100%;gap:8px;margin-top:15px}
+.tr-actions .preview-btn,.tr-actions button{flex:1 1 0;min-width:0;height:48px;margin:0;padding:0 4px;font-size:15px}
+.sync-end:has(.tr-actions){display:block;width:100%}
+.sync-end .target-text{justify-content:center}
+.tr-mode button{justify-content:flex-start;min-height:74px;width:100%;margin:12px 0;gap:13px;text-align:left;white-space:normal;padding:12px 16px;border-radius:15px;background:#f1f8f3}
+.tr-mode button:active{background:#dff5e9}
+.tr-live{justify-content:space-between;text-align:left;background:#e8f8ee;color:#114b34;padding:12px 14px;border-radius:16px;margin:7px 0}
+.tr-live b,.tr-live span{display:block}
+.tr-live b{font-size:15px}
+.tr-live span{font-size:13px;color:#3a6651;margin-top:2px}
+.tr-live .secondary{min-height:40px;font-size:14px;gap:4px;background:#fff;padding:0 12px}
+.tr-goal,.tr-test,.tr-check{display:grid;gap:14px;min-width:0}
+.tr-test .options{margin:0;grid-template-columns:repeat(2,1fr)}
+.tr-summary{background:#e9f7ef;padding:16px;border-radius:17px;color:#0c4933}
+.tr-summary>small,.tr-summary>p,.tr-split{font-size:13px;color:#28593e;margin:0}
+.tr-summary strong{display:block;font-size:35px;font-weight:750;line-height:1.35;font-variant-numeric:tabular-nums;margin:4px 0}
+.tr-summary strong small{font-size:17px}
+.tr-days{margin:13px 0 0}
+.tr-days>div{display:flex;flex-direction:column;align-items:center;font-size:11px;gap:4px}
+.tr-days>div>div{height:56px;display:flex;width:12px;background:#d8eddf;align-items:flex-end;border-radius:8px;overflow:hidden}
+.tr-days i{width:100%;border-radius:6px;background:#009565}
+.tr-days small{font-size:11px;font-variant-numeric:tabular-nums}
+.tr-item{font-size:14px;min-height:40px}
+.tr-item b{margin-left:auto}
+.tr-result{padding:15px}
+.tr-result p,.tr-check p,.tr-test p,.tr-goal p,.ag-safety p,.tr-mode p{font-size:14px;line-height:1.75}
+.tr-check .y-detail,.tr-goal .actions,.tr-check .wide,.tr-test .wide,.tr-check .fine,.tr-goal .fine{margin:0}
+.tr-live button:disabled{opacity:.62}
+.tr-test input,.tr-goal input,.rv-form textarea,.rv-form select{font-size:16px}
+.tr-split{font-weight:600}
+.j-entry .line{flex-wrap:wrap}
+.j-entry .entry-note,.rv-text p,.rv-facts,.rv-article header>div,.rv-empty p{overflow-wrap:anywhere}
+.j-sim{margin:22px 0 6px;font-size:14px;color:var(--sub)}
+.j-terms{display:flex;gap:8px;overflow:auto;padding:4px 4px 15px}
+.j-terms .option{font-size:13px;padding-inline:14px}
+.j-banner .stats{font-variant-numeric:tabular-nums}
+.j-share{min-height:44px}
+
+/* 成绩复核 */
+.rv-box,.rv-article,.rv-empty{border-radius:18px;background:white;padding:16px}
+.rv-box h2{font-size:16px}
+.rv-box .line>b{font-size:13px;color:#007a4d}
+.rv-box>p,.rv-form>p{font-size:13px;line-height:1.75;color:var(--sub)}
+.rv-text{align-items:baseline;flex-wrap:wrap;padding:12px 14px;background:#f3f6f4;border-radius:12px;gap:4px 10px;margin:10px 0}
+.rv-text p{width:100%;white-space:pre-wrap;font-size:14px;line-height:1.7}
+.rv-text small{color:#50695d;font-size:12px}
+.rv-response{background:#e5f6ee;color:#0c4933}
+.rv-form textarea{display:block;padding:12px;line-height:1.7;width:100%;min-height:112px;border:1px solid #cfddd5;border-radius:12px;resize:vertical}
+.rv-list{display:grid;gap:16px;margin-top:18px}
+.rv-article,.rv-empty{padding:24px;border:1px solid #e1ebe4}
+.rv-article header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.rv-article header small{display:block;color:#52695e;margin-top:4px}
+.rv-pair{grid-template-columns:1fr 1fr;gap:26px;margin-top:14px}
+.rv-pair>div,.rv-article,.rv-text{min-width:0}
+.rv-pair .rv-text:first-child{margin-top:0}
+.rv-facts{display:grid;gap:5px;align-content:start;color:#345344;font-size:14px;line-height:1.8}
+.rv-alert{border:1px solid #d7eee1;padding:11px 15px;background:#ecf9f1;color:#076641;border-radius:12px;margin-bottom:16px;width:100%;justify-content:flex-start;font-size:14px;font-weight:650}
+.rv-alert svg:last-child{margin-left:auto}
+.rv-empty{text-align:center}
+.rv-empty svg{margin:0 auto 16px;color:#298859}
+.rv-empty p{margin:8px auto 16px;color:#596e64;max-width:360px;font-size:14px}
+.f-side{overflow-y:auto}
+.f-nav{flex-shrink:0}
+@media(max-height:720px){
+  .sync-sheet .intro-art{height:clamp(82px,17dvh,114px)}
+  .sync-sheet .tr-actions{margin-top:9px}
+  .sync-sheet .sync{padding-top:10px}
+  .start-card{padding-block:12px}
+  .start-card .tr-credit{margin-top:7px;min-height:37px}
+  .start-card .start-field{margin-bottom:5px}
+  .live-run .focus-hero{height:clamp(125px,22dvh,160px)}
+  .live-run .focus-data{margin-bottom:0}
+  .live-run .focus-data strong{font-size:clamp(48px,9.5dvh,66px)}
+  .live-run .live-private{order:10;margin-block:9px}
+  .live-run .tr-live{margin-block:4px 7px;padding:8px 13px}
+  .live-run .laps-box{padding:9px 12px}
+  .live-run .stop-pad{padding-block:13px calc(10px + var(--bottom))}
+  .tr-test .tr-summary{padding:11px 14px}
+  .tr-test,.tr-goal{gap:9px}
+}
+@media(max-height:620px){
+  .start-card .start-control{width:96px;height:96px;gap:3px}
+  .start-card .start-control b{font-size:16px}
+  .start-card .start-field{height:128px}
+  .run-home{gap:9px}
+  .tr-test .tr-summary strong{font-size:25px}
+  .sync-sheet .intro-art{height:79px}
+  .sync-sheet .effort{min-height:73px}
+  .live-run .live-stats b{font-size:21px}
+  .live-run .live-stats{padding:3px 0}
+}
+@media(max-width:760px){
+  .rv-article,.rv-empty{padding:16px}
+  .rv-pair{grid-template-columns:1fr;gap:12px}
+  .rv-facts{font-size:13px}
+}
+@media(max-width:500px){
+  .ag-upcoming{padding:10px 14px}
+  .ag-row>h3{margin:0}
+  .ag-days{gap:4px}
+  .ag-days button{border-radius:11px}
+  .ag-days small{font-size:11px}
+  .ag-days b{font-size:15px}
+  .ag-times{gap:7px}
+  .tr-tools button{padding:12px 10px;gap:6px}
+  .tr-tools .push{display:none}
+  .tr-tools b{font-size:14px}
+  .tr-tools small{font-size:11px}
+  .tr-credit{font-size:12px;padding-inline:8px}
+  .j-banner span{font-size:11px}
+  .j-banner .stats{gap:17px}
+  .rv-box{padding:14px}
+  .rv-box h2{font-size:15px}
+}
+@media(max-width:360px){
+  .ag-days{gap:2px}
+  .ag-days small{font-size:10px}
+  .ag-times .option,.tr-live span{font-size:12px}
+  .tr-summary{padding:13px 9px}
+  .tr-days small{font-size:10px}
+  .tr-tools button{padding:11px 8px;gap:4px}
+  .tr-tools svg{width:17px}
+  .tr-tools small,.tr-credit,.tr-credit b{font-size:11px}
+  .tr-actions button,.tr-actions .preview-btn{font-size:14px;gap:4px}
+  .j-banner .stats{gap:12px}
+  .deck .match-select{font-size:12px;gap:3px}
+}
+</style>
 </head>
 <body>
   <div id="app"><div style="min-height:72vh;display:grid;place-content:center;justify-items:center;gap:14px;color:#00885a;font-weight:700">
@@ -2825,7 +3003,8 @@ const Matching = (() => {
     {name:'足球',verb:'踢球',image:'football',formats:['5 人制','7 人制','11 人制'],sizes:[10,14,22],minutes:60,
       habits:['休闲局','新手局','进阶局'],notes:['一起踢一会儿，轮流守门，不记比分。','欢迎第一次上场的同学，先练短传。','现场分队，记得带好护腿板。']}
   ]
-  const slots=[1080,1110,1140,1170,1200,1230,1260,1290]
+  // 晚间保留原有顺序，其他时段在筛选页分组展示
+  const slots=[1080,1110,1140,1170,1200,1230,1260,1290,390,420,450,480,540,600,690,720,750,780,900,960,990,1020,1050]
   const identities=[
     ['松果','TreePine','#09815d','#d9f5e7'],['橘子','Citrus','#cf670b','#ffebc9'],
     ['海风','Wind','#2963bd','#ddecff'],['月亮','Moon','#8353c6','#f0e6ff'],
@@ -2839,7 +3018,7 @@ const Matching = (() => {
   const defaults = sport=>({sport,format:0,habit:0,start:1200,host:false,need:sport===0?1:2})
   const capacity = q=>sports[q.sport].sizes[q.format]
   const duration = q=>sports[q.sport].minutes
-  const overlaps = (a,b)=>a.start<b.start+duration(b)&&b.start<a.start+duration(a)
+  const overlaps = (a,b)=>(!a.date||!b.date||a.date===b.date)&&a.start<b.start+duration(b)&&b.start<a.start+duration(a)
   const conflict = (q,rooms)=>rooms.find(r=>r.status==='active' && overlaps(q,r))
   function alias(seed,index) {
     const [label,icon,tone,bg]=identities[(seed*3+index*5)%identities.length]
@@ -2849,7 +3028,8 @@ const Matching = (() => {
   function fixtures() {
     const pool=[]
     schools.forEach((s,school)=>sports.forEach((sp,sport)=>{
-      for(const start of slots.slice(0,-1)){
+      for(const start of slots){
+        if(start===1290)continue
         for(const format of sp.sizes.keys()){
           const cap=sp.sizes[format]
           const alternatives=school===pilot.id&&sport!==2?2:1
@@ -2882,6 +3062,7 @@ const Matching = (() => {
         .map(x=>({...x,school,where:q.where,id:local(x.id),roster:x.roster?.map(local)}))
     }
     const eligible=pool.filter(x=>x.school===school && x.sport===q.sport && x.format===q.format &&
+      (!x.date||x.date===q.date) &&
       (q.where?x.where===q.where:!x.where&&(school!==pilot.id||pilot.venueIndex(x)===pilot.venueIndex(q))) &&
       x.from<=q.start && x.to>=q.start+duration(q) && x.group===!q.host && x.seats>=1 &&
       !blocked.includes(x.id) && !(x.roster||[]).some(id=>blocked.includes(id)) &&
@@ -3978,6 +4159,121 @@ const RunStats=(()=>{
 if(typeof module!=='undefined')module.exports=RunStats
 </script>
   <script>
+// student-model.js
+// 学生端的日期、个人训练与学期汇总。校内约定统一使用北京时间
+const StudentModel=(()=>{
+  const node=typeof module!=='undefined'
+  const A=node?require('./academy.js'):Academy
+  const M=node?require('./matching.js'):Matching
+  const R=node?require('./run-model.js'):RunStats
+  const minute=(now=Date.now())=>Math.floor((now+8*3600000)%86400000/60000)
+  const at=(day,start)=>Date.parse(day+'T00:00:00+08:00')+60000*start
+  const appointmentDate=(start,now=Date.now())=>A.shift(A.day(now),start>minute(now)?0:1)
+  const dates=(now=Date.now())=>Array.from({length:7},(_,i)=>A.shift(A.day(now),i))
+  const canBook=(q,now=Date.now())=>dates(now).includes(q.date)&&M.slots.includes(q.start)&&at(q.date,q.start)>now
+  const dayName=(day,now=Date.now())=>day===A.day(now)?'今天':day===A.shift(A.day(now),1)?'明天':day===A.shift(A.day(now),2)?'后天':day.slice(5).replace('-','月')+'日'
+  const stamp=(p,now=Date.now())=>dayName(p.date||A.day(now),now)+' '+A.stamp(p.start)
+  const conflictFriend=(q,d)=>!!d.chosen&&q.date===d.wishDate&&q.start<d.start+d.minutes+5&&q.start+M.duration(q)>d.start
+  function advance(d,now=Date.now()){
+    let changed=false
+    const today=A.day(now)
+    for(const r of d.rooms){
+      if(!r.date){r.date=today;changed=true}
+      if(r.status==='active'&&at(r.date,r.start+M.duration(r))<=now){
+        r.status='expired';r.messages=[];changed=true
+      }
+    }
+    if(d.wish>=0||d.chosen){
+      if(!d.wishDate){d.wishDate=today;changed=true}
+      const end=d.chosen?d.start+d.minutes+5:d.slot+30
+      if(at(d.wishDate,end)<=now){
+        d.wish=-1;d.wishDate='';changed=true
+        if(d.chosen){d.team=[0,1,2,3];d.chosen=null}
+      }
+    }
+    return changed
+  }
+  // 当前学年以 9 月为秋季起点、2 月为春季起点，仅供个人日记分组
+  function term(day){
+    const y=+day.slice(0,4),m=+day.slice(5,7)
+    const year=m===1?y-1:y
+    const fall=m===1||m>=9
+    return {title:year+' 年'+(fall?'秋':'春')+'季学期',from:year+(fall?'-09-01':'-02-01'),to:fall?(year+1)+'-01-31':year+'-08-31'}
+  }
+  function week(rows,today=A.day()){
+    const start=A.shift(today,-A.weekday(today)),end=A.shift(start,6)
+    const records=rows.filter(r=>r.date>=start&&r.date<=end&&r.date<=today)
+    const days=Array.from({length:7},(_,n)=>{
+      const date=A.shift(start,n)
+      return {date,...R.combine(records.filter(r=>r.date===date))}
+    })
+    return {days,start,end,active:days.filter(d=>d.count).length,...R.combine(records)}
+  }
+  function summary(rows){
+    const totals=R.combine(rows)
+    const ordered=rows.slice().sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))
+    const runs=ordered.filter(r=>r.meters>0)
+    const meters=r=>r.meters
+    const longest=runs.reduce((a,r)=>!a||meters(r)>meters(a)?r:a,null)
+    const milestones=[['第一次记录运动',ordered[0],'Flag'],['第一次跑满 1 公里',runs.find(r=>r.meters>=1000),'Award'],
+      ['第一次跑满 3 公里',runs.find(r=>r.meters>=3000),'Trophy'],['第一次跑满 5 公里',runs.find(r=>r.meters>=5000),'Medal'],
+      ['第一次同频出发',runs.find(r=>r.training?.kind==='sync'),'UsersRound'],['第一次完成体测训练',runs.find(validTest),'Timer']]
+      .filter(([,r])=>r)
+    return {...totals,longest,first:ordered[0],milestones,days:new Set(ordered.map(r=>r.date)).size,
+      evenings:ordered.filter(r=>r.start>='17:00'&&r.start<'20:00').length,
+      moods:ordered.filter(r=>r.mood).length}
+  }
+  function goalFor(text){
+    if(!/^\d{1,3}(?:\.\d)?$/.test(String(text).trim())||Number(text)<.5||Number(text)>200)throw Error('请输入 0.5 到 200 公里，最多保留一位小数。')
+    return Math.round(Number(text)*1000)
+  }
+  function targetTime(text){
+    const match=String(text).trim().match(/^(\d{1,2})[:：](\d{2})$/)
+    if(!match||Number(match[2])>59)throw Error('请按分和秒填写目标时间，例如 04:30。')
+    const seconds=Number(match[1])*60+Number(match[2])
+    if(seconds<60||seconds>1800)throw Error('目标用时应在 01:00 至 30:00 之间。')
+    return seconds*1000
+  }
+  function validTest(r){
+    const t=r.training
+    return t?.kind==='test'&&[800,1000].includes(t.distance)&&r.mode===0&&!r.edited&&r.meters===t.distance&&r.unit===200&&
+      r.marks.length===t.distance/200&&r.marks.every((n,i)=>Number.isFinite(n)&&n>0&&(!i||n>r.marks[i-1]))&&r.marks.at(-1)===r.ms
+  }
+  const best=(rows,distance)=>rows.filter(r=>validTest(r)&&r.meters===distance).sort((a,b)=>a.ms-b.ms)[0]||null
+  function syncStage(t,now=Date.now()){
+    const left=t.meetAt-now
+    return {left,phase:left>120000?'free':left>0?'near':left> -300000?'walk':'end'}
+  }
+  function meetTime(q){
+    const asUTC=n=>new Date(at(q.date,n)).toISOString().replace(/[-:]/g,'').replace('.000','')
+    return {from:asUTC(q.start),to:asUTC(q.start+M.duration(q))}
+  }
+  const questions=['跑区与定位','距离与配速','考核时段','学籍与次数','其他问题']
+  const replies=['维持判定','建议补测']
+  const reviewable=(s,r)=>!!r&&!r.pass&&r.status==='done'&&r.rule?.school===s.id&&r.number!=='guest'&&s.students.some(x=>x.number===r.number)
+  function requestReview(s,id,index,note='',now=Date.now()){
+    const r=s.runs.find(x=>x.id===id)
+    if(!reviewable(s,r)||A.bound(s)?.number!==r.number)throw Error('学籍或记录已变化，请返回明细重新查看')
+    if(r.review)throw Error('该记录已提交过复核')
+    if(s.offline)throw Error('请先在校园跑记录中恢复模拟网络')
+    const detail=note.trim()
+    if(!questions[index]||detail.length>120)throw Error('请选择问题类型，补充说明限 120 字')
+    r.review={state:'pending',reason:questions[index],detail,created:now}
+  }
+  function answerReview(s,staff,id,index,note,now=Date.now()){
+    const r=s.runs.find(x=>x.id===id)
+    if(staff?.school!==s.id||!reviewable(s,r)||r.review?.state!=='pending')throw Error('当前记录已处理或不属于本校')
+    const reply=note.trim()
+    if(!replies[index]||!reply||reply.length>160)throw Error('请填写 1 至 160 字的复核说明')
+    if(s.offline)throw Error('请先恢复模拟网络再回复')
+    Object.assign(r.review,{state:'answered',decision:replies[index],reply,answered:now})
+  }
+  return {minute,at,appointmentDate,dates,canBook,dayName,stamp,advance,conflictFriend,week,term,summary,goalFor,targetTime,validTest,best,syncStage,meetTime,
+    questions,replies,reviewable,requestReview,answerReview}
+})()
+if(typeof module!=='undefined')module.exports=StudentModel
+</script>
+  <script>
 // app.js
 const $ = sel => document.querySelector(sel)
 const {profiles,people,intents,match,clock,distance,together,plan,stateAt,reduce,earn} = RunModel
@@ -4098,6 +4394,7 @@ function go(n) {
   window.scrollTo(0,0)
 }
 function render() {
+  Agenda.ensure()
   document.documentElement.classList.toggle('llu',isLlu())
   const navId=page===3?6:[1,4].includes(page)?7:page
   $('#app').innerHTML=`<header class="mast"><div class="wrap bar">
@@ -4111,11 +4408,13 @@ function render() {
   <main class="wrap">${[home,explore,activityHub,island,archive,Running.home,HomeTeam.pageView,Student.mine][page]()}</main>`
 }
 function home(){
+  const upcoming=Agenda.next(),minute=StudentModel.minute()
+  const hello=minute<360?'天还没亮，':minute<660?(isLlu()?'吕院的清晨，':'晨光正好，'):minute<1020?'课间歇一歇，':minute<1320?(isLlu()?'吕院的晚风，':'傍晚的风不错，'):'今天辛苦了，'
   return `<section class="hero">
     <picture><source media="(max-width:570px)" srcset="${img(schoolPicture('sports-mobile'))}">${pic(schoolPicture('sports'),'scene',isLlu()?'吕梁学院逸夫图书馆与田径场主题插画':'跑步和打球的同学在傍晚的校园操场相遇')}</picture>
     <div class="hero-copy">
       <div class="today">${Student.today()}</div>
-      <h1>${isLlu()?'吕院的晚风，':'傍晚的风不错，'}<br>${isLlu()?'陪你跑':'一起去'}<span>${isLlu()?'两圈':'操场'}<svg viewBox="0 0 178 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q72 -2 171 8Q119 6 57 17" fill="none" stroke="#ffb632" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></span>${isLlu()?'。':'吧！'}</h1>
+      <h1>${hello}<br>${minute<360||minute>=1320?'早点':'要不要跑'}<span>${minute<360||minute>=1320?'休息':'两圈'}<svg viewBox="0 0 178 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q72 -2 171 8Q119 6 57 17" fill="none" stroke="#ffb632" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></span>${minute<360||minute>=1320?'吧。':'？'}</h1>
       <div class="hero-actions">
         ${act('nav:5',icon('Play',18,'solid')+(Running.draft()?'继续跑步':'开始跑步'),'primary')}
         ${act('sync',icon('UsersRound',21)+'同频跑','glass')}
@@ -4123,9 +4422,10 @@ function home(){
     </div>
   </section>
   <div class="deck">
-    ${CampusStudent.strip()}
+    ${upcoming||CampusStudent.strip()}
     <div class="y-tiles">${Student.campusTile()}${HomeTeam.tile()}</div>
     ${matchPanel()}
+    ${upcoming?CampusStudent.strip():''}
     ${Student.extras()}
   </div>`
 }
@@ -4137,7 +4437,7 @@ function openSync(){
       </div>
       <button class="team-line" data-act="setup" aria-label="设置同频跑队友和时间">
         ${faces(db.team,36)}<b>${teamName(db.team)}</b>
-        <span class="team-info">${icon('Clock3',16)}今晚 ${clock(db.start)}<span class="dot">·</span>${db.minutes+together} 分钟</span>
+        <span class="team-info">${icon('Clock3',16)}${Agenda.syncDay()} ${clock(db.start)}<span class="dot">·</span>${db.minutes+together} 分钟</span>
         <span class="team-info place">${icon('MapPin',16)}${ground()}</span>
         <span class="edit push">${icon('PencilLine',17)}</span>
       </button>
@@ -4152,7 +4452,7 @@ function shortcuts(){
       <button class="feature wish" data-act="hub:1">
         ${pic('buddies','birds')}
         <h2>有人去，我就去</h2>
-        <p>${db.chosen?'今晚 '+clock(db.start)+'，'+ground()+'见':db.wish<0?'彼此都想去，才会收到提醒':intents[db.wish]}</p>
+        <p>${db.chosen?Agenda.syncDay()+' '+clock(db.start)+'，'+ground()+'见':db.wish<0?'彼此都想去，才会收到提醒':intents[db.wish]}</p>
         <strong>${db.wish<0?'选择意愿':db.chosen?'查看约定':'查看意愿'} ${icon('ChevronRight',16)}</strong>
       </button>
       <button class="feature discover island-entry" data-act="nav:3">
@@ -4166,33 +4466,34 @@ function shortcuts(){
 function updateTarget(){
   const {goal}=plan(db)[0]
   $('#target').innerHTML=`<div class="target-text">${icon('Flag',19)}<span>预计${db.profile===0?'走':db.profile===1?'跑走':'跑'} <b>${goal}</b> 圈<span class="sep">+</span>一起走 <b>1</b> 圈</span></div>
-    ${act('preview',icon('CirclePlay',20)+'预演同频跑','primary preview-btn')}`
+    <div class="tr-actions">${act('preview',icon('CirclePlay',18)+'预演同频跑','secondary preview-btn')+act('trainSync',icon('Timer',18)+'开始计时','primary')}</div>`
 }
 function how() {
   modal('同频跑怎么玩？',`<div class="intro-art">${pic(schoolPicture())}</div>
     <div class="steps">
-      <div><b>一起出发</b><p>选好室友和出发时间。今晚 ${clock(db.start)}，${ground()}白线见。</p></div>
+      <div><b>一起出发</b><p>选好室友和出发时间。${Agenda.syncDay()} ${clock(db.start)}，${ground()}白线见。</p></div>
       <div><b>各自跑，累了随时少一圈</b><p>${db.minutes} 分钟里，各自按状态跑或走。一圈按 400 米估算，余下时间留给慢走和休息。</p></div>
       <div><b>最后一圈，一起走</b><p>${clock(db.start+db.minutes)} 回到白线，留 5 分钟一起走完最后一圈。</p></div>
-    </div><p class="fine">此处为校园跑道预演，头像位置由圈数推算，不读取定位。</p>
+    </div><p class="fine">预演按圈数推算头像位置。选择计时后才记录个人运动，户外定位跑需要定位授权。</p>
     ${act('preview','试试预演','primary wide')}`)
 }
 function setup(){
   const times=[1110,1140,1170,1200,1230,1260]
   modal('同频跑安排',`<p class="muted">${campus().name}${ground()} · 每圈 400 米</p>
     <h3>一起出发的人</h3><div class="team-edit">${people.map((p,i)=>act('person:'+i,avatar(i,45)+(i?p.name:'我'),'option '+selected(draft.team.includes(i)), i===0?'disabled':pressed(draft.team.includes(i)))).join('')}</div>
-    <h3>今晚几点出发？</h3><div class="options">${times.map(x=>act('time:'+x,clock(x),'option '+selected(draft.start===x),pressed(draft.start===x))).join('')}</div>
+    <h3>计划几点出发？</h3><div class="options">${times.map(x=>act('time:'+x,clock(x),'option '+selected(draft.start===x),pressed(draft.start===x))).join('')}</div>
     <h3>自由活动时长</h3><div class="options">${[15,20,25].map(x=>act('duration:'+x,x+' 分钟','option '+selected(draft.minutes===x),pressed(draft.minutes===x))).join('')}</div>
-    <p class="info">${icon('Flag',18)} ${clock(draft.start+draft.minutes)} 集合，再一起走 5 分钟</p>
+    <p class="info">${icon('Flag',18)} ${StudentModel.dayName(db.chosen?db.wishDate:StudentModel.appointmentDate(draft.start))} ${clock(draft.start+draft.minutes)} 集合，再一起走 5 分钟</p>
+    <p class="fine">${db.chosen?'已确认的好友约定需先取消才可更改。':'这里设置本机预演计划。开始计时按实际出发时刻计算，不会自动邀请同学。'}</p>
     ${act('arrange','保存安排','primary wide',draft.team.length<2?'disabled':'')}`,'settings')
 }
 function messages(){
   db.read=true; save(); refresh()
   const current=db.rooms.filter(r=>r.status==='active')
-  modal('消息提醒',`<div class="feed">${current.map(r=>act('room:'+r.seed,icon('CalendarCheck',22)+`<div><b>${spec(r).name}约局已成局</b><p>${showTime(r)} · ${venueInfo(r)[0]}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')}
-    <div class="notice">${icon('Clock3',24)}<div><b>${db.chosen?'好友约定':'同频跑示例'} · ${teamName(db.team)}</b><p>${clock(db.start)} ${ground()}白线出发，${clock(db.start+db.minutes)} 回来集合。最后一圈一起走。</p></div></div>
+  modal('消息提醒',`<div class="feed">${Review.notices()}${current.map(r=>act('room:'+r.seed,icon('CalendarCheck',22)+`<div><b>${spec(r).name}约局已成局</b><p>${Agenda.label(r)} ${showTime(r)} · ${venueInfo(r)[0]}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')}
+    <div class="notice">${icon('Clock3',24)}<div><b>${db.chosen?'好友约定':'同频跑示例'} · ${teamName(db.team)}</b><p>${Agenda.syncDay()} ${clock(db.start)} ${ground()}白线出发，${clock(db.start+db.minutes)} 回来集合。最后一圈一起走。</p></div></div>
     <div class="notice">${icon('TreePalm',24)}<div><b>共建小岛</b><p>小岛还剩 ${db.leaves} 片叶子。散步和跑步都能为小岛添绿。</p></div></div></div>
-    ${act('preview','预演今晚的同频跑','primary wide')}`)
+    ${act('preview','预演同频跑','primary wide')}`)
 }
 function profile(){
   modal('我的少年跑',`${Student.identity()}
@@ -4260,21 +4561,20 @@ function buddies(){
   let result=`<h2>等一个同样想出门的人</h2><p>只有你和好友的意愿、时段都合适，才会互相提醒。其他人看不到你的选择。</p>`
   if(w>=0){
     if(partner){
-      result=`<h2>今晚，${ground()}见</h2><p>你和${people[partner].name}约好 ${clock(db.start)} 出发，${clock(db.start+db.minutes)} 在白线集合。</p>
+      result=`<h2>${Agenda.syncDay()}，${ground()}见</h2><p>你和${people[partner].name}约好 ${clock(db.start)} 出发，${clock(db.start+db.minutes)} 在白线集合。</p>
       ${act('sync','去选运动状态','primary wide')}`
     } else if(pals.length){
-      result=`<h2>刚好，${pals.length===1?people[pals[0].id].name:'大家'}也想去！</h2><p>今晚 ${clock(db.slot)} — ${clock(db.slot+30)} 都有空</p>
+      result=`<h2>刚好，${pals.length===1?people[pals[0].id].name:'大家'}也想去！</h2><p>${StudentModel.stamp({date:db.wishDate,start:db.slot})} — ${clock(db.slot+30)} 都有空</p>
         <div class="matches">${pals.map(p=>`<div class="line">${avatar(p.id,38)}<b>${people[p.id].name}</b>${act('pair:'+p.id,'一起出发','secondary push')}</div>`).join('')}</div>`
     } else result=`<h2>暂时还没碰上</h2><p>意愿会安静地留在这里。可以换个时间，也可以今天自己走走。</p>${act('mood','试试情绪跑','secondary')}`
     result+=act('cancelWish',partner?'取消约定':'撤回意愿','link grey retract')
   }
   return `<div class="split pals">
       <section class="paper detail">
-        <h2>今晚，你想怎么过？</h2>
+        <h2>你想怎么过？</h2>
         <div class="intent">${intents.map((name,i)=>act('wish:'+i,icon(wishIcons[i])+name+icon(draft.wish===i?'CircleCheck':'Circle',20,'push'),'option '+selected(draft.wish===i),pressed(draft.wish===i))).join('')}</div>
-        <h3>选一段空闲时间</h3>
-        <div class="options times">${[1140,1200,1260].map(t=>act('slot:'+t,clock(t)+' – '+clock(t+30),'option '+selected(draft.slot===t),pressed(draft.slot===t))).join('')}</div>
-        ${act('match',w===-1?'留下今晚的意愿':'更新我的意愿','primary wide',draft.wish<0?'disabled':'')}
+        ${Agenda.wish()}
+        ${act('match',w===-1?'留下意愿':'更新我的意愿','primary wide',draft.wish<0?'disabled':'')}
       </section>
       <section class="paper match-result">
         ${pic('buddies','friends')}
@@ -4301,31 +4601,20 @@ function island(){
       </section></div>
       <div class="paper unlock"><div class="line">${icon('Sprout',26)}<div><h3>每次出门，都有收获</h3><p>完成跑走 +10 叶，与室友同频 +5 叶，首次点亮地标 +5 叶。休息不扣叶子。</p></div></div>${act('nav:0','去运动','secondary')}</div>`
 }
-const firsts=[
-  ['2023.09.08','第一次在校园跑步',isLlu()?'从文华苑跑到田径场，绕了一圈，回怡丁轩吃晚饭。':'从宿舍园到操场，绕了一圈就去吃了晚饭。','Flag'],
-  ['2024.04.16','第一次跑完三公里','小唐在白线旁等我，手里拿着两瓶水。','Trophy'],
-  ['2025.10.20','第一次和室友夜跑','跑完没人急着回去，我们在看台上聊到熄灯前。','Moon'],
-  ['2026.09.01','大四的第一个傍晚','开学第一天，大家说好毕业前再多走几圈。','Sunset']
-]
-const totalKm=()=>(486.7+db.logs.reduce((sum,l)=>sum+l.km,0)).toFixed(1)
+const totalKm=()=>RunStats.km(RunStats.combine(Running.records()).meters)
 function archive(){
   const count=db.logs.length
-  let items=''
-  if(journal===0)items=firsts.slice().reverse().map(([date,title,note,sym])=>`<div class="moment"><span>${icon(sym,19)}</span><div><small>${date}</small><h3>${title}</h3><p>${note}</p></div></div>`).join('')
+  let items=Journal.milestones()
   if(journal===1)items=db.lit.map(i=>`<div class="moment"><span>${icon('Award',20)}</span><div><small>${landmarks[i].name}</small><h3>${landmarks[i].badge}</h3></div></div>`).join('')+
     (db.lit.length===6?'<div class="moment"><span>'+icon('Trophy')+'</span><h3>绕学校一周的人</h3></div>':'')
   return header('青春档案','今天的记录，毕业时的回忆。',act('album',icon('BookOpen',18)+'四年纪念册','secondary'))+
-    Running.summary()+`<div class="memory-banner">
-      ${pic(schoolPicture(),'scene')}<div><small>2023 年入学　/　${campus().name}</small><h2>在这里走过的路</h2>
-        <div class="stats"><div><strong>${totalKm()}</strong> 公里</div><div><strong>${126+count}</strong> 次出发</div><div><strong>${db.lit.length}</strong> 个地标</div></div>
-        <span>校园示例与预演 · 不计入个人跑量</span>
-      </div>
-    </div>
+    Journal.banner()+`
     <div class="split journal">
       <section class="paper detail diary">
         <div class="line"><h2>运动日记</h2>${act('report','学期报告'+icon('ChevronRight',15),'link push')}</div>
-        <p class="fine">${icon('LockKeyhole',14)} 心情和日记仅自己可见</p>
-        ${count===0?`<div class="no-log">${pic('shoe')}<h3>今天想留下点什么？</h3><p>完成一次预演，记下出门前后的心情。</p>${act('nav:0','去操场','secondary')}</div>`:
+        <p class="fine">${icon('LockKeyhole',14)} 仅在本机保存，心情和日记仅自己可见</p>
+        ${Journal.entries()}
+        ${count===0?'':'<h3 class="j-sim">预演日记 · 不计入个人跑量</h3>'+
           db.logs.map((l,i)=>`<div class="entry"><div class="line"><b>${esc(l.name)}</b><small class="push">${esc((l.date||Academy.day()).slice(5).replace('-','.'))} · ${clock(l.start)}</small></div>
             <p>${l.km.toFixed(1)} km　${l.minutes} 分钟　${esc(l.before)} → ${esc(l.after)}</p>
             ${l.note?`<p class="entry-note">${esc(l.note)}</p>`:''}
@@ -4335,22 +4624,14 @@ function archive(){
         <div class="timeline">${items}</div></section>
     </div>`
 }
-function report(album) {
-  const km=(22.4+db.logs.reduce((sum,l)=>sum+l.km,0)).toFixed(1)
-  modal(album?'大学四年纪念册':'大四 · 秋季学期报告',`<div class="intro-art">${pic(schoolPicture())}</div><div class="letter">
-    ${album?`<h2>${campus().name}，少年跑。</h2><p>从 2023 年的秋天起，你在这里走过 ${totalKm()} 公里，和 12 位朋友一起运动过。</p>
-      <p>还记得第一次在学校跑步吗？那天，你从${isLlu()?'文华苑':'宿舍园'}走到了${ground()}。现在，地图上有了 ${db.lit.length} 个熟悉的地方。</p>
-      <p>${db.logs.length?'最近一次出门，你用 '+esc(db.logs[0].name)+' 留下了 '+db.logs[0].km.toFixed(1)+' 公里的足迹。':'毕业前，记得再约一次室友，去走最后一圈。'}</p>`:
-    `<h2>这是你的第七个学期</h2><p>这一学期，你出门 ${8+db.logs.length} 次，总共走过 ${km} 公里。有 ${2+db.logs.filter(l=>l.group).length} 次，身边还有同学。</p><p>${db.logs.length?'最近你记下的心情是「'+esc(db.logs[0].after)+'」。':'最熟悉的地方依旧是'+ground()+'。'}</p>`}
-    <p class="fine">演示档案含预置历史，最新记录来自本机。</p></div>${act('close','收好这段回忆','primary wide')}`)
-}
+function report(album){Journal.report(album)}
 
 const moods=[
   ['有点焦虑','放空跑','Wind','隐藏配速，听听自己的脚步。',15,2],
-  ['心情很好','自由跑','Sun','沿一条校园路线，试着点亮新地标。',16,2.4],
+  ['心情很好','自由跑','Sun','随心选择路线，预演可以点亮新地标。',16,2.4],
   ['学累了','课间跑','Coffee','留 12 分钟给自己，回来再翻下一页。',12,1.2],
   ['不想社交','独处跑','Headphones','只留自己的计时，运动中不显示社交提醒。',15,2],
-  ['想挑战自己','突破跑','Zap','试着用 19 分钟完成 3 公里，上次用时 20 分钟。',19,3],
+  ['想挑战自己','突破跑','Zap','试着用 19 分钟完成 3 公里，量力而行。',19,3],
   ['单纯想出门','散步模式','Leaf','没有距离目标，跟着脚步慢慢走。',15,1.2]
 ]
 let moodIndex=0, soloMinutes=20
@@ -4358,7 +4639,7 @@ function moodPicker(){
   modal('今天心情怎么样？',`<p class="muted">选个状态，给自己一点出门的时间。</p>
     <div class="moods">${moods.map(([name,mode,sym],i)=>act('feeling:'+i,icon(sym,24)+`<div><b>${name}</b><small>${mode}</small></div>`,'option '+selected(i===moodIndex),pressed(i===moodIndex))).join('')}</div>
     <p class="info">${moods[moodIndex][3]}</p>
-    ${act('moodGo','体验'+moods[moodIndex][1],'primary wide')}
+    <div class="tr-actions">${act('moodGo','预演'+moods[moodIndex][1],'secondary')+act('trainMood',icon('Timer',18)+'开始计时','primary')}</div>
     ${act('solo','按时长开始单人跑'+icon('ChevronRight',16),'link plain-run')}`)
 }
 function soloSetup(){
@@ -4540,32 +4821,37 @@ function postcard(i){
   const log=db.logs[i]
   modal('运动明信片',`<div class="postcard">
     ${pic(schoolPicture(),'photo')}
-    <div><small>${campus().name}　·　${Academy.day().replaceAll('-','.')} </small>
-      <h2>${log.group?'最后一圈，我们一起走。':'又收集了一个校园傍晚。'}</h2>
-      <p>${log.place||landmarks[log.site].name}　/　${log.km.toFixed(2)} km　/　${log.minutes} 分钟</p>
+    <div><small>${esc(campus().name)}　·　${(log.date||Academy.day()).replaceAll('-','.')} · 预演</small>
+      <h2>${log.group?'最后一圈，我们一起走。':'又收集了一段校园时光。'}</h2>
+      <p>${esc(log.place||landmarks[log.site].name)}　/　${log.km.toFixed(2)} km　/　${log.minutes} 分钟</p>
       <div class="post-sign"><img src="assets/logo.svg" alt="">少年跑</div>
     </div></div>
     <p class="fine">${icon('Lock',14)} 明信片不含心情、私密日记或好友信息</p>
     <div class="actions">${(log.roomSeed?act('room:'+log.roomSeed,'搭子互选','secondary'):act('nav:4','我的档案','secondary'))+act('download:'+i,icon('Download',18)+'保存图片','primary')}</div>`)
 }
 async function download(i){
-  const log=db.logs[i], canvas=document.createElement('canvas')
+  const log=db.logs[i]
+  return drawCard(log.date||Academy.day(),log.group?'最后一圈，我们一起走。':'又收集了一段校园时光。',
+    (log.place||landmarks[log.site].name)+'　/　'+log.km.toFixed(2)+' km　/　'+log.minutes+' 分钟',true)
+}
+async function drawCard(date,headline,description,preview=false){
+  const canvas=document.createElement('canvas')
   canvas.width=1200;canvas.height=920
   const ctx=canvas.getContext('2d')
   ctx.fillStyle='#fffdf1';ctx.fillRect(0,0,1200,920)
   const hero=new Image()
   hero.src=(isLlu()?window.lluPostcardImage:window.postcardImage)||img(schoolPicture())
-  await hero.decode()
+  try{await hero.decode()}catch{return toast('插画加载失败，请稍后再试')}
   const imageHeight=hero.width/3
   if(isLlu())ctx.drawImage(hero,0,hero.height-imageHeight,hero.width,imageHeight,0,0,1200,400)
   else ctx.drawImage(hero,0,0,1200,400)
   function write(line,y,size,color,bold=false){
     ctx.fillStyle=color;ctx.font=(bold?'bold ':'')+size+'px "Noto Sans SC", "Microsoft YaHei", sans-serif'
-    ctx.fillText(line,72,y)
+    ctx.fillText(line,72,y,1050)
   }
-  write(campus().name+'　·　'+Academy.day().replaceAll('-','.'),505,32,'#587566')
-  write(log.group?'最后一圈，我们一起走。':'又收集了一个校园傍晚。',620,68,'#103c2c',true)
-  write((log.place||landmarks[log.site].name)+'　/　'+log.km.toFixed(2)+' km　/　'+log.minutes+' 分钟',715,40,'#247751')
+  write(campus().name+'　·　'+date.replaceAll('-','.')+(preview?'　·　预演':''),505,32,'#587566')
+  write(headline,620,68,'#103c2c',true)
+  write(description,715,40,'#247751')
   write('少年跑',850,43,'#009b62',true)
   const a=document.createElement('a')
   a.href=canvas.toDataURL('image/png');a.download='少年跑-运动明信片.png';a.click()
@@ -4577,8 +4863,11 @@ function editPlan(){
 }
 function setWish(){
   const draft=intention
-  if(db.wish!==draft.wish || db.slot!==draft.slot){
-    if(db.chosen) resetTeam()
+  const date=draft.date||db.wishDate||StudentModel.appointmentDate(draft.slot)
+  if(!StudentModel.canBook({date,start:draft.slot}))return toast('这个时段已过，请重选日期')
+  if(db.wish!==draft.wish || db.slot!==draft.slot||db.wishDate!==date){
+    if(db.chosen)return toast('请先取消已有约定，再更新意愿')
+    db.wishDate=draft.date=date
     db.wish=draft.wish; db.slot=draft.slot
   }
   save();refresh()
@@ -4589,7 +4878,8 @@ function resetTeam(){
 }
 function pair(i){
   if(!match(db.wish,db.slot).some(p=>p.id===i)) return
-  if(Matching.conflict({sport:0,start:db.slot},db.rooms))return toast('这段时间已有约局，请换个时段')
+  if(!StudentModel.canBook({date:db.wishDate,start:db.slot}))return toast('该时段已过，请重选日期')
+  if(Matching.conflict({sport:0,start:db.slot,date:db.wishDate},db.rooms))return toast('这段时间已有约局，请换个时段')
   db.chosen=i; db.team=[0,i]; db.minutes=20;db.start=db.slot
   if(db.wish===1)db.profile=0
   if(db.wish===4||db.wish===3)db.profile=2
@@ -4607,10 +4897,11 @@ function guide(){
     <div><b>试跑与达标</b><p>点首页「体验试跑」，选${isLlu()?'田径场':'操场'}环跑，开始后点「跑到目标」。点右上角标记可看每项条件。结束并保存后可以对比个人和校园跑里程。</p></div>
     <div><b>和室友养猫</b><p>进入「宿舍」装扮宠物和家园。点「试算死亡与重生」，先试不足两人，再尝试连续三天达标。</p></div>
     <div><b>从教师端看成绩</b><p>在「我的」打开教师工作台，注册演示账号或一键体验。导入虚构名册、设置标准、标记有效区域并导出成绩。两端仅在同一浏览器里联动。</p></div>
-    <div><b>记录一次跑步</b><p>首页点「开始跑步」，用操场模式记圈、暂停、结束并保存。到「跑步记录」查看里程和每圈配速。</p></div>
+    <div><b>记录一次跑步</b><p>首页点「开始跑步」，选择手动记圈、暂停、结束并保存。到「跑步记录」查看里程和每圈配速。</p></div>
+    <div><b>备考和复核</b><p>「跑步 → 体测备考」可自测 800 米或 1000 米。校园跑未达标，可在该次明细提交复核，到教师端「成绩复核」回复。</p></div>
     <div><b>替球局补两位同学</b><p>首页选篮球、组局缺人，试试 3 对 3 缺 2 人。确认匹配后，用本局代号打个招呼。</p></div>
     <div><b>先运动，再决定要不要认识</b><p>模拟到场、完成运动，选一位想再约的同学。只有互选才会建立搭子关系。</p></div>
-    <div><b>试试宿舍同频跑</b><p>点首页「同频跑」，切换个人状态。预演时减一圈，跳到集合，四人一起走完最后一圈。</p></div>
+    <div><b>试试宿舍同频跑</b><p>点首页「同频跑」，切换个人状态。可先预演，再选「开始计时」记录运动。减一圈不会推迟集合时间。</p></div>
   </div><p class="fine">只有主动开启户外定位跑时申请 GPS。点右上角「···」可重置社交与探索演示，个人跑步记录保留。</p>${act('nav:0','去试试看','primary wide')}`)
 }
 const actions={
@@ -4625,9 +4916,9 @@ const actions={
   duration:i=>{draft.minutes=i;setup()},
   arrange:()=>{
     if(draft.team.length<2)return
-    if(db.chosen && (draft.team.length!==2||!draft.team.includes(db.chosen)||draft.start!==db.start)) db.chosen=null
+    if(db.chosen&&(draft.team.length!==2||!draft.team.includes(db.chosen)||draft.start!==db.start||draft.minutes!==db.minutes))return toast('请先在好友意愿中取消原约定，再修改安排')
     Object.assign(db,draft);save();dismiss()
-    refresh();openSync();toast('安排已保存，今晚 '+clock(db.start)+' 见')
+    refresh();openSync();toast('安排已保存，'+Agenda.syncDay()+' '+clock(db.start)+' 见')
   },
   preview, playback:()=>seek(game.t===game.total?0:game.t,!game.playing), less:decrease, next,
   solo:soloSetup,soloTime:i=>{soloMinutes=i;soloSetup()},soloGo:()=>solo(),
@@ -4640,7 +4931,7 @@ const actions={
   wish:i=>{intention.wish=i;refresh()}, slot:i=>{intention.slot=i;refresh()},match:setWish, pair,
   cancelWish:()=>{
     if(db.chosen)resetTeam()
-    intention.wish=db.wish=-1;save();refresh();toast('意愿已撤回')
+    intention.date=db.wishDate='';intention.wish=db.wish=-1;save();refresh();toast('意愿已撤回')
   },
   spot:i=>{focusLandmark=i;refresh()},build,journal:i=>{journal=i;refresh()},
   album:()=>report(true), report:()=>report(false),
@@ -4653,6 +4944,9 @@ document.addEventListener('click',e=>{
   clearTimeout(toastTimer)
   $('#toast').classList.remove('show')
   const [name,value]=btn.dataset.act.split(':')
+  if(['say','arrive','endRoom','members','anonSync','trainRoom','agCalendar'].includes(name)&&Agenda.ensure()&&currentRoom()?.status!=='active'){
+    showHub(0);toast('约局已过期，可以重新选时间');return
+  }
   actions[name](/^\d+$/.test(value)?Number(value):value,btn)
 })
 document.addEventListener('input',e=>{
@@ -4664,7 +4958,7 @@ document.addEventListener('input',e=>{
 // 个人运动独立于模拟匹配和预演。校园外显页不读取本模块的私有数据。
 const Running=(()=>{
   const {dateKey,displayTime,km,pace,elapsed,combine,recent,pad,segments,metersInput}=RunStats
-  const modes=['操场跑','户外跑','室内跑']
+  const modes=['手动记圈','户外跑','室内跑']
   const names=[...modes,'手动补录']
   const moodList=['很轻松','刚刚好','有点累','很开心']
   const local={}
@@ -4677,7 +4971,12 @@ const Running=(()=>{
       let stored
       try{stored=JSON.parse(localStorage.getItem(key))}catch{}
       local[key]=stored&&Array.isArray(stored.records)?stored:{records:[],active:null}
-      if(local[key].active)local[key].active.since=null
+      const active=local[key].active
+      if(active){
+        active.since=null
+        // 未获准保存的轨迹不会写入草稿。重开后只展示有采样的片段
+        if(active.mode===1&&active.meters>0)active.trackRestarted=true
+      }
     }
     return local[key]
   }
@@ -4720,42 +5019,50 @@ const Running=(()=>{
   }
   function home(){
     const r=draft(),week=recent(rows())
-    if(r){mode=r.mode;lapSize=r.unit}
+    if(r){mode=r.mode;if(r.mode===0&&!r.training&&[200,250,300,400].includes(r.unit))lapSize=r.unit}
     const note=['每跑完一圈，点一次记圈。可随时暂停。',window.isSecureContext&&navigator.geolocation?'同意定位后测距。坐标不上传，离开前台自动暂停。':'此环境无法定位，可先计时并在结束时补录里程。','按实际时间计时，结束时填入跑步机上的公里数。'][mode]
     const settings=mode===0?`<div class="lap-length"><span>每圈</span>${[200,250,300,400].map(n=>act('rLength:'+n,n+' 米',selected(n===lapSize),pressed(n===lapSize))).join('')}</div>`:
       `<div class="run-method">${icon(mode===1?'Navigation':'Timer',16)}${mode===1?'按定位测距 · 不向搭子分享':'只计时 · 无需定位'}</div>`
     return `<section class="run-home">
       <div class="line run-heading"><h1>跑步</h1>${act('runHistory',icon('History',18)+'跑步记录'+icon('ChevronRight',15),'link push')}</div>
       ${Race.summary()}
+      <div class="paper start-card">
+        <div class="mode-list">${modes.map((name,i)=>act('rMode:'+i,name,selected(i===mode),pressed(i===mode)+(r?' disabled':''))).join('')}</div>
+        ${!r?Training.credit(mode):''}
+        <div class="start-field">${pic(schoolPicture(),'field-sky')}
+          ${act(r?'rOpen':'rStart',icon(r?'Timer':'Play',26,r?'':'solid')+'<b>'+(r?'继续跑步':mode===1?'定位开跑':'开始跑步')+'</b>','start-control')}
+        </div>
+        ${r?`<div class="run-draft"><b>已暂停 · ${visibleKm(r.meters)} · ${displayTime(r.used)}</b>${act('rOpen','查看','link')}</div>`:settings}
+        <p class="run-note">${icon(r?'Timer':mode===1?'ShieldCheck':'Info',15)}<span>${r?r.trackRestarted?'上次保存的里程和时间已恢复。重新定位后只显示新的轨迹片段。':'有一次未完成的运动。恢复后可继续、结束或放弃。':note}</span></p>
+      </div>
+      ${Training.shortcuts()}
       <div class="paper mileage">
         <div><span>近 7 天跑量 <small>· 公里</small></span>
           <strong>${km(week.meters)}</strong>
           <p>${week.count} 次　<span>${displayTime(week.ms)}</span></p>
         </div>${chart(week)}
       </div>
-      <div class="paper start-card">
-        <div class="mode-list">${modes.map((name,i)=>act('rMode:'+i,name,selected(i===mode),pressed(i===mode)+(r?' disabled':''))).join('')}</div>
-        <div class="start-field">${pic(schoolPicture(),'field-sky')}
-          ${act(r?'rOpen':'rStart',icon(r?'Timer':'Play',26,r?'':'solid')+'<b>'+(r?'继续跑步':mode===1?'定位开跑':'开始跑步')+'</b>','start-control')}
-        </div>
-        ${r?`<div class="run-draft"><b>已暂停 · ${visibleKm(r.meters)} · ${displayTime(r.used)}</b>${act('rOpen','查看','link')}</div>`:settings}
-        <p class="run-note">${icon(r?'Timer':mode===1?'ShieldCheck':'Info',15)}<span>${r?'有一次未完成的运动。恢复后可继续、结束或放弃。':note}</span></p>
-      </div>
       ${CampusRoutes.shortcut()}
       <div class="run-extra">
-        ${act('sync',pic('shoe')+'<span>同频跑<small>和室友一起预演</small></span>','paper')}
-        ${act('mood',pic('sun')+'<span>情绪跑<small>按心情选预演</small></span>','paper')}
+        ${act('sync',pic('shoe')+'<span>同频跑<small>同一时间集合</small></span>','paper')}
+        ${act('mood',pic('sun')+'<span>情绪跑<small>按心情选节奏</small></span>','paper')}
       </div>
       <div class="line latest-head"><h2>最近跑步</h2>${newButton()}</div>
       ${rows().length?recordButton(rows()[0]):'<p class="no-personal">保存第一条跑步记录后，就能在这里看到。</p>'}
     </section>`
   }
-  function start(){
+  function planned(training,m){
+    if(draft())return live()
+    mode=m
+    // 训练的 200 米分段和同频圈长只对本次生效
+    start(training)
+  }
+  function start(training=null){
     if(draft())return live()
     const d=new Date(now())
     const r=account().active={
-      id:'r'+d.getTime()+'-'+Math.random().toString(36).slice(2,10),date:dateKey(d),start:dateTime(d),mode,unit:mode===0?lapSize:mode===1?1000:0,
-      meters:0,used:0,since:d.getTime(),marks:[],points:[],partial:false,inside:0,campus:Race.snapshot()
+      id:'r'+d.getTime()+'-'+Math.random().toString(36).slice(2,10),date:dateKey(d),start:dateTime(d),mode,unit:mode===0?(training?training.kind==='test'?200:400:lapSize):mode===1?1000:0,
+      training,meters:0,used:0,since:d.getTime(),marks:[],points:[],partial:false,inside:0,campus:Race.snapshot()
     }
     reader=Precision.gps(r.campus.rule.geo)
     MapStudent.begin(r)
@@ -4770,7 +5077,7 @@ const Running=(()=>{
     reader?.reset();currentPace=''
   }
   function checkSignal(r){
-    if(r.mode!==1||r.since==null||!r.fixAt||now()-r.fixAt<=12000)return
+    if(r.mode!==1||r.since==null||r.locationDenied||!r.fixAt||now()-r.fixAt<=12000)return
     r.partial=true
     MapStudent.signal(r,'lost')
     gpsText='定位已中断，等待恢复。断点不补算里程'
@@ -4784,6 +5091,7 @@ const Running=(()=>{
     MapStudent.signal(r,'wait')
     gpsText='定位中，已开始计时'
     r.fixAt=now()
+    r.locationDenied=false
     const mark=generation
     if(!window.isSecureContext||!navigator.geolocation){
       gpsText='当前环境不支持定位，结束时可补录里程'
@@ -4825,7 +5133,7 @@ const Running=(()=>{
     const onError=e=>{
       if(mark!==generation||r.since==null||r!==draft())return
       gpsText=e.code===1?'未授权定位，结束时可补录里程':'暂未获取位置，正在重试'
-      if(e.code===1)stopWatch()
+      if(e.code===1){r.locationDenied=true;stopWatch()}
       MapStudent.signal(r,e.code===1?'off':'lost')
       r.partial=true;currentPace='';paint()
     }
@@ -4854,32 +5162,33 @@ const Running=(()=>{
       <circle id="actualMarker" cx="0" cy="0" r="6" fill="#1874d1" stroke="#fff" stroke-width="3" visibility="hidden" data-scale="${scale}" data-x="${(minX+maxX)/2}" data-y="${(minY+maxY)/2}"/>
       </svg><small>GPS 相对轨迹 · 绿色起点 · 橙色终点</small></div>`
   }
-  const countLabel=r=>r.mode===0?'已完成 '+r.marks.length+' 圈 · 每圈 '+r.unit+' 米':r.mode===1?'户外跑 · GPS 测距':'室内跑 · 计时'
+  const countLabel=r=>r.training?.kind==='test'?'已记 '+r.marks.length+' / '+r.training.distance/200+' 段 · 每段 200 米':r.mode===0?'已完成 '+r.marks.length+' 圈 · 每圈 '+r.unit+' 米':r.mode===1?'户外跑 · GPS 测距':'室内跑 · 计时'
   function live(){
     const r=draft()
     if(!r)return go(5)
     clearInterval(interval)
-    const paused=r.since==null
-    const lap=act('rLap',icon('Flag',19)+'记一圈  +'+r.unit+' 米','lap-btn',paused?'disabled':'')
+    const paused=r.since==null,test=r.training?.kind==='test'
+    const lap=act('rLap',icon('Flag',19)+(r.training?.kind==='test'?'记一段  +':'记一圈  +')+r.unit+' 米','lap-btn',paused?'disabled':'')
     const undone=act('rUndo',icon('Undo2',16)+'撤销','link grey','id="rUndo"')
     show(`<div class="run-bar">${act('rFold',icon('ChevronDown',26),'run-back','aria-label="暂停并收起"')}
-      <h1>${modes[r.mode]}</h1>${act('gpsInfo','判定中','race-state','id="gpsBadge" aria-live="polite"')}</div>
+      <h1>${esc(Training.label(r)||modes[r.mode])}</h1>${act('gpsInfo','判定中','race-state','id="gpsBadge" aria-live="polite"')}</div>
       <section class="run-focus">
         <div class="focus-hero">${pic(schoolPicture(),'field-sky')}
-          <div class="focus-data"><small>${r.mode===2?'运动时长':'距离 / 公里'}</small>
+          <div class="focus-data"><small>${test?'用时 / 分秒':r.mode===2?'运动时长':'距离 / 公里'}</small>
             <strong id="runMain"></strong>
             <p id="runCaption">${countLabel(r)}</p></div>
         </div>
-        <div class="live-stats"><div><b id="runOther"></b><small>${r.mode===0?'运动时长':r.mode===1?'运动时长':'开始时间'}</small></div>
-          <div><b id="runAverage"></b><small>${r.mode===2?'运动日期':'平均配速 / 公里'}</small></div></div>
+        <div class="live-stats"><div><b id="runOther"></b><small>${test?'已记距离 / 米':r.mode!==2?'运动时长':'开始时间'}</small></div>
+          <div><b id="runAverage"></b><small>${r.mode===2?'运动日期':Training.quiet(r)?'配速已隐藏':'平均配速 / 公里'}</small></div></div>
         <div class="gps-qualification"><span class="state-pill ${paused?'pause':''}"><i></i>${paused?'已暂停':'跑步中'}</span><span id="gpsGrade"></span></div>
+        ${Training.live(r)}
         <div class="live-private">${icon('LockKeyhole',15)}个人轨迹不向教师和同校搭子分享</div>
-        ${r.mode===0?`<section class="laps-box"><div class="line">${lap}${undone}</div><div id="lastLaps"></div></section>`:
+        ${r.mode===0?`<section class="laps-box"><div class="line" ${Training.done(r)?'hidden':''}>${lap}${undone}</div><div id="lastLaps"></div></section>`:
           r.mode===1?`<div id="runGPS"></div>`:`<div class="indoor-info">${icon('Info',19)}<p>结束后填入跑步机显示的公里数，即可计算平均配速。</p></div>`}
       </section>
       <div class="stop-pad">
-        ${act(paused?'rResume':'rPause',icon(paused?'Play':'Pause',23,'solid')+(paused?'继续':'暂停'),'primary')}
-        ${act('rEnd','<span class="stop-icon"></span>结束','end-run')}
+        ${Training.done(r)?act('rUndo','撤销末段','secondary'):act(paused?'rResume':'rPause',icon(paused?'Play':'Pause',23,'solid')+(paused?'继续':'暂停'),'primary')}
+        ${act('rEnd',Training.done(r)?'保存成绩':'<span class="stop-icon"></span>结束',Training.done(r)?'primary':'end-run')}
       </div>`,'live-run')
     paint(true)
     if(!paused)interval=setInterval(()=>paint(),250)
@@ -4891,17 +5200,18 @@ const Running=(()=>{
     const ms=elapsed(r,now())
     checkSignal(r)
     Race.gpsLive(r,ms)
-    const indoor=r.mode===2
-    $('#runMain').textContent=indoor?displayTime(ms):km(r.meters)
-    $('#runOther').textContent=indoor?r.start:displayTime(ms)
-    $('#runAverage').textContent=indoor?r.date.slice(5).replace('-',' / '):pace(ms,Math.round(r.meters))
+    Training.paint(r,ms)
+    const indoor=r.mode===2,test=r.training?.kind==='test'
+    $('#runMain').textContent=test?displayTime(ms).replace(/^00:/,''):indoor?displayTime(ms):km(r.meters)
+    $('#runOther').textContent=test?r.meters:indoor?r.start:displayTime(ms)
+    $('#runAverage').textContent=Training.quiet(r)?'—':indoor?r.date.slice(5).replace('-',' / '):pace(ms,Math.round(r.meters))
     $('#runCaption').textContent=countLabel(r)
     if(r.mode===0&&force){
       $('#rUndo').disabled=!r.marks.length
       $('#lastLaps').innerHTML=r.marks.length?r.marks.slice(-3).map((v,i)=>{
         const index=Math.max(0,r.marks.length-3)+i,t=v-(r.marks[index-1]||0)
-        return `<div><span>第 ${index+1} 圈</span><b>${displayTime(t)}</b><span>${pace(t,r.unit)} / km</span></div>`
-      }).reverse().join(''):'<p>跑完第一圈后，点上面的按钮记圈</p>'
+        return `<div><span>第 ${index+1} ${r.training?.kind==='test'?'段':'圈'}</span><b>${displayTime(t)}</b><span>${Training.quiet(r)?'':pace(t,r.unit)+' / km'}</span></div>`
+      }).reverse().join(''):r.training?.kind==='test'?'<p>到达 200 米标记时，点上方按钮记段</p>':'<p>跑完第一圈后，点上面的按钮记圈</p>'
     }
     if(r.mode===1){
       const gps=$('#runGPS')
@@ -4910,22 +5220,27 @@ const Running=(()=>{
         plotSize=r.points.length
       }
       MapStudent.paint(r,pathPlot)
-      $('#fixText').textContent=r.since==null?'已暂停，定位已关闭':gpsText+(currentPace&&now()-lastGeo<12000?' · 当前 '+currentPace+'/km':'')
+      $('#fixText').textContent=r.since==null?'已暂停，定位已关闭':gpsText+(!Training.quiet(r)&&currentPace&&now()-lastGeo<12000?' · 当前 '+currentPace+'/km':'')
     }
     if(now()-savedAt>4000){savedAt=now();persist()}
   }
   function lap(){
     const r=draft()
-    if(!r||r.since==null||r.mode!==0)return
+    if(!r||r.since==null||r.mode!==0||Training.done(r))return
     const t=elapsed(r,now())
-    if(t-(r.marks.at(-1)||0)<1000){toast('请在完成下一圈后再记圈');return}
+    if(t-(r.marks.at(-1)||0)<1000){toast(r.training?.kind==='test'?'请完成下一段后再记段':'请在完成下一圈后再记圈');return}
     r.marks.push(t);r.meters=r.unit*r.marks.length
+    if(Training.done(r)){
+      pause();r.used=t;persist();live();toast('已自动停表，可保存或撤销末段');return
+    }
     persist();paint(true)
   }
   function undo(){
     const r=draft()
     if(r?.mode!==0||!r.marks.length)return
+    const wasDone=Training.done(r)
     r.marks.pop();r.meters=r.unit*r.marks.length
+    if(wasDone){persist();live();return toast('末段已撤销，点击继续可接着计时')}
     persist();paint(true)
   }
   function pause(){
@@ -4939,7 +5254,7 @@ const Running=(()=>{
   }
   function resume(){
     const r=draft()
-    if(!r||r.since!=null)return
+    if(!r||r.since!=null||Training.done(r))return
     r.since=now()
     if(r.campus)delete r.campus.stopped
     persist();live()
@@ -4962,7 +5277,7 @@ const Running=(()=>{
     const route=!manual&&r.mode===1&&r.points.length>1
     const base=!manual&&r.meters?Number((r.meters/1000).toFixed(3)):''
     const note=manual?'按跑步机、手表或已有跑步记录填写。':
-      r.mode===0?'可补上最后没有跑完的一圈。':'可按设备显示补录里程，也可以只保存时长。'
+      r.training?.kind==='test'?'按已记分段保存。完整记段且未改里程才参与个人最佳。':r.mode===0?'可补上最后没有跑完的一圈。':'可按设备显示补录里程，也可以只保存时长。'
     modal(manual?'补录跑步':'结束跑步',`
       ${manual?`<div class="manual-row">
           <label>日期<input type="date" id="rDate" max="${dateKey(d)}" value="${dateKey(d)}"></label>
@@ -4973,10 +5288,10 @@ const Running=(()=>{
           <label>分钟<input type="number" min="0" max="59" inputmode="numeric" id="rMins" placeholder="00"></label>
           <label>秒<input type="number" min="0" max="59" inputmode="numeric" id="rSecs" placeholder="00"></label>
         </div>`:
-        `<div class="finish-top"><small>${modes[r.mode]} · 已暂停</small><b>${displayTime(r.used)}</b>${act('rResume',icon('Play',16)+'继续跑','link')}</div>`}
+        `<div class="finish-top"><small>${modes[r.mode]} · 已暂停</small><b>${displayTime(r.used)}</b>${Training.done(r)?'已完成':act('rResume',icon('Play',16)+'继续跑','link')}</div>`}
       <label class="distance-label">距离（公里）<input id="rDistance" type="text" autocomplete="off" inputmode="decimal" placeholder="例如 2.40" value="${base}" maxlength="7"></label>
       <p class="run-hint" id="rHint">${note}</p>
-      ${route?`<label class="keep-route"><input type="checkbox" id="rKeep">保存相对轨迹，仅在这台设备查看</label>`:''}
+      ${route?`<label class="keep-route"><input type="checkbox" id="rKeep">保存${r.trackRestarted?'重新打开后的':''}相对轨迹，仅本机查看</label>`:''}
       <h3>跑完感觉怎么样？</h3>
       <div class="mood-result">${moodList.map((m,i)=>act('rMood:'+i,m,'option',pressed(false))).join('')}</div>
       <textarea id="rNote" maxlength="160" aria-label="跑步备注" placeholder="记下这次跑步（选填，仅自己可见）"></textarea>
@@ -4997,7 +5312,7 @@ const Running=(()=>{
       const date=$('#rDate').value,start=$('#rTime').value
       if(!date||!start||!$('#rDate').validity.valid||new Date(date+'T'+start).getTime()>Date.now())return {error:'请选择已经发生的日期和时间。'}
       if(!meters)return {error:'请补充这次跑步的距离。'}
-      return {date,start,ms,meters,mode:3,marks:[],unit:0,id:'m'+now()}
+      return {date,start,ms,meters,mode:3,marks:[],unit:0,id:'m'+now()+'-'+Math.random().toString(36).slice(2,8)}
     }
     if(!r||r.used<1000)return {error:'本次不足一秒，请继续跑步或放弃本次记录。'}
     const changed=meters!==Math.round(r.meters)
@@ -5006,8 +5321,8 @@ const Running=(()=>{
     if(r.mode===0&&meters>r.meters&&r.marks.at(-1)===r.used)return {error:'最后一圈后没有额外计时，无法添加里程。'}
     const keepMarks=r.mode===0||!changed
     const points=$('#rKeep')?.checked?r.points:[]
-    return {date:r.date,start:r.start,id:r.id,mode:r.mode,ms:r.used,meters,points,
-      marks:keepMarks?r.marks:[],unit:r.unit,edited:changed,partial:r.partial}
+    return {date:r.date,start:r.start,id:r.id,mode:r.mode,ms:r.used,meters,points,training:r.training,
+      marks:keepMarks?r.marks:[],unit:r.unit,edited:changed,partial:r.partial,trackRestarted:r.trackRestarted}
   }
   function feedback(manual){
     const r=values(manual),label=$('#rMessage')
@@ -5031,7 +5346,7 @@ const Running=(()=>{
   }
   function recordButton(r){
     return act('rDetails:'+r.id,`<span class="mini-sport">${icon(r.mode===3?'PencilLine':r.mode===1?'Navigation':'Activity',21)}</span>
-      <span class="run-row"><b>${names[r.mode]}　${r.meters?visibleKm(r.meters):'仅计时'}</b>
+      <span class="run-row"><b>${esc(Training.label(r)||names[r.mode])}　${r.meters?visibleKm(r.meters):'仅计时'}</b>
       <small>${titleDate(r)}</small></span><span class="run-row numeric push"><b>${displayTime(r.ms)}</b><small>${pace(r.ms,r.meters)} / km</small></span>${icon('ChevronRight',16)}`,'paper record-btn')
   }
   function filtered(){
@@ -5059,17 +5374,19 @@ const Running=(()=>{
     const splits=segments(r),maximum=Math.max(1,...splits.map(s=>s.ms/s.meters))
     show(head('跑步详情','runHistory',act('rAskDelete',icon('Trash2',20),'run-delete','aria-label="删除记录"'))+
     `<div class="paper record-total record-focus">
-       <small>${names[r.mode]}　·　${titleDate(r)}</small>
+       <small>${esc(Training.label(r)||names[r.mode])}　·　${titleDate(r)}</small>
        <strong>${r.meters?km(r.meters)+'<em> 公里</em>':'仅计时'}</strong>
        <div>${numbers([[displayTime(r.ms),'运动时长'],[pace(r.ms,r.meters),'平均配速 / 公里'],[r.meters?(r.meters*3600/r.ms).toFixed(1):'–','均速 km/h']])}</div>
      </div>
-     <p class="run-hint origin-hint">${r.mode===3?'手动补录':r.edited?'时长来自计时 · 里程由本人填写':r.mode===0?'操场手动计圈 · '+r.unit+' 米 / 圈':r.mode===1?'GPS 估算里程'+(r.partial?' · 存在信号中断':''):'室内计时'} · 仅本人可见</p>
+     <p class="run-hint origin-hint">${r.mode===3?'手动补录':r.edited?'时长来自计时 · 里程由本人填写':r.training?.kind==='test'?'手动记段 · 200 米 / 段':r.mode===0?'操场手动计圈 · '+r.unit+' 米 / 圈':r.mode===1?'GPS 估算里程'+(r.trackRestarted?' · 仅展示重开后的轨迹':'')+(r.partial?' · 存在信号中断':''):'室内计时'} · 仅本人可见</p>
      ${r.campusResult?'<div class="r-card"><div class="line">'+Race.tag(r.campusResult.pass)+'<p>'+esc(r.campusResult.reason)+'</p></div>'+act('raceLog','查看校园跑明细','link')+'</div>':'<p class="run-hint">个人运动已记录 · 本次不计入校园跑成绩</p>'}
+     ${Training.details(r)}
      ${recordedMap(r)}
-     ${splits.length?`<div class="paper pace-list"><h2>${r.mode===0?'分圈配速':'分段配速'}</h2>
+     ${splits.length?`<div class="paper pace-list"><h2>${r.mode===0&&r.training?.kind!=='test'?'分圈配速':'分段配速'}</h2>
        <div class="split-label"><span>距离</span><span>用时</span><span>配速 / 公里</span></div>
-       ${splits.map((s,i)=>`<div class="split-row"><span>${i<r.marks.length?(i+1)+(r.mode===0?' 圈':' km'):'余 '+s.meters+' m'}</span><b>${displayTime(s.ms)}</b><b>${pace(s.ms,s.meters)}</b><i style="width:${Math.min(100,100*(s.ms/s.meters)/maximum)}%"></i></div>`).join('')}</div>`:''}
+       ${splits.map((s,i)=>`<div class="split-row"><span>${i<r.marks.length?(i+1)+(r.mode===0?r.training?.kind==='test'?' 段':' 圈':' km'):'余 '+s.meters+' m'}</span><b>${displayTime(s.ms)}</b><b>${pace(s.ms,s.meters)}</b><i style="width:${Math.min(100,100*(s.ms/s.meters)/maximum)}%"></i></div>`).join('')}</div>`:''}
      ${r.mood||r.note?`<div class="paper my-note"><h2>跑后心情 ${r.mood?'<small>'+esc(r.mood)+'</small>':''}</h2><p>${esc(r.note)}</p></div>`:''}
+     ${act('jCard:'+r.id,icon('ImageDown',18)+'生成运动明信片','link wide j-share')}
      <div class="actions"><button class="secondary" data-act="runHistory">全部记录</button><button class="primary" data-act="nav:5">完成</button></div>`,'history-page')
   }
   document.addEventListener('input',e=>{
@@ -5083,6 +5400,7 @@ const Running=(()=>{
     $('#actualProgress').textContent=displayTime(sample[4])+'　·　'+visibleKm(sample[3])
   })
   function recordedMap(r){
+    if(r.training?.kind==='test')return ''
     if(r.mode===0&&r.meters>0)return `<section class="paper measured-track"><div class="line"><h2>操场路线</h2><small class="push">手动记圈示意</small></div>
       <svg viewBox="0 0 340 138" role="img" aria-label="环形跑道示意"><rect x="8" y="8" width="324" height="122" rx="61" fill="#f2a183"/>
         <rect x="26" y="26" width="288" height="86" rx="43" fill="#9adaaa"/>
@@ -5101,11 +5419,11 @@ const Running=(()=>{
   function askDelete(){
     const r=chosen()
     if(!r)return
-    modal('删除跑步记录？',`<p>${titleDate(r)} 的记录和相关备注将从本机删除。已导出的文件会保留。</p><div class="actions">${act('close','保留','secondary')+act('rDelete','确认删除','end-run')}</div>`)
+    modal('删除跑步记录？',`<p>${titleDate(r)} 的个人记录和相关备注将从本机删除。已计入的宿舍跑量、校园跑判定和已导出文件会保留。</p><div class="actions">${act('close','保留','secondary')+act('rDelete','确认删除','end-run')}</div>`)
   }
   function exportRows(){
-    const csv=[['日期','开始时间','项目','距离（米）','运动时长（秒）','平均配速（秒/公里）','手动里程','完整圈数'],
-      ...filtered().map(r=>[r.date,r.start,names[r.mode],r.meters,Math.floor(r.ms/1000),r.meters?Math.round(r.ms/r.meters):'',r.edited||r.mode===3?'是':'否',r.mode===0?r.marks.length:''])]
+    const csv=[['日期','开始时间','项目','距离（米）','运动时长（秒）','平均配速（秒/公里）','手动里程','完整圈数','训练分段数'],
+      ...filtered().map(r=>[r.date,r.start,r.training?.kind==='test'?r.training.distance+' 米训练':names[r.mode],r.meters,Math.floor(r.ms/1000),r.meters?Math.round(r.ms/r.meters):'',r.edited||r.mode===3?'是':'否',r.mode===0&&r.training?.kind!=='test'?r.marks.length:'',r.training?.kind==='test'?r.marks.length:''])]
     const url=URL.createObjectURL(new Blob(['\ufeff'+csv.map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
     const link=document.createElement('a')
     link.href=url;link.download='少年跑-跑步记录-'+dateKey(new Date())+'.csv'
@@ -5115,7 +5433,7 @@ const Running=(()=>{
   }
   Object.assign(actions,{
     rMode:i=>{if(!draft()){mode=i;refresh()}},rLength:n=>{if(!draft()){lapSize=n;refresh()}},
-    rStart:start,rOpen:live,rLap:lap,rUndo:undo,rFold:()=>{pause();go(5)},rPause:()=>{pause();live()},
+    rStart:()=>start(),rOpen:live,rLap:lap,rUndo:undo,rFold:()=>{pause();go(5)},rPause:()=>{pause();live()},
     geoStart:()=>{if(!draft())mode=1;start()},
     rResume:resume,rEnd:finish,rDiscard:discard,rDrop:()=>{clear();go(5)},
     runHistory:history,rRange:i=>{range=i;history()},rDetails:details,rManual:()=>{mood='';form(true)},
@@ -5135,7 +5453,7 @@ const Running=(()=>{
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&draft()?.mode===1)onLeave()
   })
-  return {home,summary,draft}
+  return {home,summary,draft,records:()=>rows().slice(),planned,checkpoint:persist}
 })()
 </script>
   <script>
@@ -5277,7 +5595,7 @@ function resetPage(){
   landmarks=mapSpots()
   landmarks[1].name=ground()
   query=Matching.defaults(0);hubTab=0;focusLandmark=2;moodIndex=0;soloMinutes=20;journal=0
-  intention={wish:db.wish,slot:db.slot}; filter={};currentLog=null;activeSeed=0;searchPool=[]
+  intention={wish:db.wish,slot:db.slot,date:db.wishDate}; filter={};currentLog=null;activeSeed=0;searchPool=[]
 }
 function schoolPicker(){
   modal('切换学校体验',`<p class="muted">每所学校都有自己的运动圈。选择一个模拟账号，体验不同学校的匹配、约局和好友。</p>
@@ -5288,6 +5606,7 @@ function schoolPicker(){
 }
 function changeSchool(id){
   if(id===schoolId)return dismiss()
+  if(Running.draft())return toast('请先保存当前运动，再切换学校')
   save();schoolId=id;db=loadSession();resetPage();save();go(0)
   toast('正在体验'+campus().name+'的运动圈')
 }
@@ -5301,6 +5620,7 @@ function privacy(){
 }
 function matchPanel(){
   const q=query, s=spec(q)
+  q.date||=StudentModel.appointmentDate(q.start)
   return `<section id="matchPanel" class="paper match-panel">
     <div class="line panel-top"><h2><span class="sync-logo">${icon('UsersRound',24)}</span>同校匹配</h2>
       <span class="anon-tag">${icon('ShieldCheck',15)} 匿名</span>${inlineRule()}
@@ -5313,7 +5633,7 @@ function matchPanel(){
         ${act('role:0','我想加入',selected(!q.host),pressed(!q.host))}
         ${act('role:1',q.sport?'组局缺人':'组队找人',selected(q.host),pressed(q.host))}
       </div>
-      ${act('filters:0',icon('Clock3',17)+'今晚 '+clock(q.start)+icon('ChevronDown',14),'match-select')}
+      ${act('filters:0',icon('Clock3',17)+Agenda.label(q)+' '+clock(q.start)+icon('ChevronDown',14),'match-select')}
       ${act('filters:1',icon('SlidersHorizontal',16)+(q.host?'缺 '+q.need+' 人 · '+s.formats[q.format]:modeText(q))+icon('ChevronDown',14),'match-select')}
     </div>
     ${CampusStudent.managed()?CampusStudent.menus(q):isLlu()?CampusGuide.venueButtons(q):''}
@@ -5328,7 +5648,7 @@ function reloadPanel(){
   if(panel)panel.outerHTML=matchPanel()
 }
 function selectSport(i){
-  if(i!==query.sport)query={...Matching.defaults(i),start:query.start,host:query.host}
+  if(i!==query.sport)query={...Matching.defaults(i),start:query.start,date:query.date,host:query.host}
   reloadPanel()
 }
 function optionsRow(list,sel,name){
@@ -5340,31 +5660,37 @@ function filterSheet(){
     ${pic(s.image)}<div><b>${q.host?'我来组局':'我想加入'} · ${s.name}</b><small>${schoolName()} · 本校匿名</small></div>
     ${act('flip',icon('ArrowLeftRight',15)+(q.host?'切换加入':'切换组局'),'link push')}
   </div>
-  <h3>今晚几点开始？</h3>${optionsRow(slots.map(clock),slots.indexOf(q.start),'filterTime')}
+    ${Agenda.times(q)}
   <h3>${q.sport?'比赛形式':'一起出发的人数'}</h3>
   ${optionsRow(s.formats,q.format,'format')}
   ${CampusStudent.managed()?CampusStudent.menus(q,true):q.sport===2?`<p class="llu-capacity">${icon('Goal',17)} ${venueInfo(q)[0]} · 每队 ${cap/2} 人，共 ${cap} 人</p>`:isLlu()?`<h3>在哪儿集合？</h3>${optionsRow(Luliang.venues[q.sport].map(v=>v[0]),Luliang.venueIndex(q),'filterVenue')}`:''}
   ${q.host?`<div class="line shortage"><div><b>还缺几人？</b><small>已有 ${cap-q.need} 人，凑齐 ${cap} 人</small></div><div class="stepper push">
     ${act('minus',icon('Minus',17),'','aria-label="少缺一人" '+(q.need===1?'disabled':''))}
     <b>${q.need}</b>${act('plus',icon('Plus',17),'','aria-label="多缺一人" '+(q.need>=cap-1?'disabled':''))}</div></div>`:''}
-  <h3>${q.sport?'水平偏好':'今晚的节奏'}</h3>
+  <h3>${q.sport?'水平偏好':'运动节奏'}</h3>
   ${optionsRow(s.habits,q.habit,'habit')}
   <p class="info">${icon('Clock3',17)} ${showTime(q)}　${q.host?'已有 '+(cap-q.need)+' 人，还需 '+q.need+' 人':s.notes[q.habit]}</p>
-  ${act('apply','确定条件','primary wide')}`,'filters')
+  <div class="ag-apply">${act('apply','确定条件','primary wide')}</div>`,'filters')
 }
-function editFilter(){filter={...query};filterSheet()}
-function withFilter(k,value){filter[k]=value;filter.need=Math.min(filter.need,capacity(filter)-1);filterSheet()}
+function editFilter(){Agenda.begin()}
+function withFilter(k,value){
+  const scroll=sheet.scrollTop
+  filter[k]=value;filter.need=Math.min(filter.need,capacity(filter)-1);filterSheet()
+  sheet.scrollTop=scroll
+}
 function waiting(label,caption,action){
   modal(label,`<div class="finding"><div class="pulse">${who(me(),86)}</div><b>${campus().name} · ${spec(query).name}</b><p>${caption}</p></div>${act('close','取消','secondary wide')}`,'waiting')
   pairingTimer=setTimeout(action,matchMedia('(prefers-reduced-motion:reduce)').matches?50:950)
 }
 function startSearch(){
+  if(Agenda.block(query))return
+  Agenda.ensure()
   if(!CampusStudent.attach(query))return CampusStudent.changed()
   const existing=Matching.conflict(query,db.rooms)
-  if(existing)return modal('这段时间已经有约了',`<p>今晚 ${showTime(existing)}，你有一场${spec(existing).name}约局。换个时段就可以继续匹配。</p>
+  if(existing)return modal('这段时间已经有约了',`<p>${Agenda.label(existing)} ${showTime(existing)}，你有一场${spec(existing).name}约局。换个时段就可以继续匹配。</p>
     <div class="actions">${act('room:'+existing.seed,'查看约局','secondary')+act('filters','换个时间','primary')}</div>`)
-  if(db.chosen&&query.start<db.start+db.minutes+5&&query.start+duration(query)>db.start){
-    return modal('这段时间已经约了好友',`<p>今晚 ${clock(db.start)} 已经和${people[db.chosen].name}约好同频跑。试试其他时段。</p><div class="actions">${act('hub:1','查看约定','secondary')+act('filters','换个时间','primary')}</div>`)
+  if(StudentModel.conflictFriend(query,db)){
+    return modal('这段时间已经约了好友',`<p>${Agenda.label({date:db.wishDate})} ${clock(db.start)} 已经和${people[db.chosen].name}约好同频跑。试试其他时段。</p><div class="actions">${act('hub:1','查看约定','secondary')+act('filters','换个时间','primary')}</div>`)
   }
   searchPool=Matching.search(query,schoolId,db.blocked)
   selectedPool=0
@@ -5374,9 +5700,9 @@ function matchSeed(){return schoolId*100+db.serial+1}
 function result(){
   if(!CampusStudent.valid(query))return CampusStudent.changed()
   if(!searchPool.length){
-    const next=slots.filter(t=>t!==query.start&&!Matching.conflict({...query,start:t},db.rooms)&&Matching.search({...query,start:t},schoolId,db.blocked).length)
+    const next=slots.filter(t=>t!==query.start&&StudentModel.canBook({...query,start:t})&&!StudentModel.conflictFriend({...query,start:t},db)&&!Matching.conflict({...query,start:t},db.rooms)&&Matching.search({...query,start:t},schoolId,db.blocked).length)
       .sort((a,b)=>Math.abs(a-query.start)-Math.abs(b-query.start))[0]
-    modal('暂时没凑齐',`<div class="empty-match">${pic('buddies')}<h3>今天 ${clock(query.start)} 的${spec(query).name}还没匹配上</h3><p>只在${schoolName()}圈内寻找，不自动放宽人数和时间。</p></div>
+    modal('暂时没凑齐',`<div class="empty-match">${pic('buddies')}<h3>${StudentModel.stamp(query)} 的${spec(query).name}还没匹配上</h3><p>只在${schoolName()}圈内寻找，不自动放宽人数和时间。</p></div>
       ${next?act('retry:'+next,'改到 '+clock(next)+' 再匹配','primary wide'):''}
       ${act('filters','修改匹配条件','link plain-run')}`)
     return
@@ -5388,7 +5714,7 @@ function result(){
   const count=q.host?'已有 '+known+' 人 + 新搭子 '+q.need+' 人':'已有 '+other.length+' 人，还缺 1 人'
   modal(copy,`<div class="match-ticket">
       <div class="line match-kind">${pic(s.image)}<div><h2>${s.name} · ${s.formats[q.format]}</h2><p>${schoolName()} · ${s.habits[option.habit]}</p></div></div>
-      <div class="ticket-row">${icon('Clock3',18)} 今晚 ${showTime(q)}</div>
+      <div class="ticket-row">${icon('Clock3',18)} ${Agenda.label(q)} ${showTime(q)}</div>
       <div class="ticket-row">${icon('MapPin',18)} ${venueInfo(q)[0]}<small>确认后显示集合点</small></div>
       <div class="ticket-row">${icon('UsersRound',18)} ${count}</div>
       <div class="ticket-people">${other.slice(0,5).map(o=>who(o,32)).join('')}<span>${other.length>1?other[0].label+' 等 '+other.length+' 人':other[0].label}</span></div>
@@ -5399,10 +5725,12 @@ function result(){
       ${act('agree',q.host?'确认组局':'确认加入','primary')}</div>`)
 }
 function agree(){
+  if(Agenda.block(query))return
   const choice=searchPool[selectedPool],q={...query}
   waiting('等待对方确认','演示中将模拟对方的选择，随时可以取消。',()=>{
     if(!CampusStudent.valid(q))return CampusStudent.changed()
-    if(Matching.conflict(q,db.rooms))return startSearch()
+    if(Agenda.block(q))return
+    if(Matching.conflict(q,db.rooms)||StudentModel.conflictFriend(q,db))return startSearch()
     const room=Matching.compose(q,schoolId,choice,matchSeed())
     db.serial++;db.rooms.unshift(room);db.read=false
     save();showHub(0);roomSheet(room.seed)
@@ -5410,7 +5738,7 @@ function agree(){
 }
 
 function showHub(tab){
-  hubTab=tab;intention={wish:db.wish,slot:db.slot};go(2)
+  hubTab=tab;intention={wish:db.wish,slot:db.slot,date:db.wishDate};go(2)
 }
 function activityHub(){
   const first=header('我的约局',schoolName()+' · 和本校同学约好下一次见面。',act('nav:0',icon('Plus',17)+'找搭子','secondary'))
@@ -5421,18 +5749,18 @@ function roomList(){
   const active=db.rooms.filter(r=>r.status==='active')
   const history=db.rooms.filter(r=>r.status!=='active')
   const friend=db.chosen?`<div class="paper event-card"><div class="line">${faces(db.team,36)}<span>${teamName(db.team)}</span></div>
-    <h2>和${people[db.chosen].name}同频跑</h2><p>今天 ${clock(db.start)} · ${ground()}</p>${act('sync','选择运动状态','secondary wide')}</div>`:''
+    <h2>和${people[db.chosen].name}同频跑</h2><p>${StudentModel.stamp({date:db.wishDate,start:db.start})} · ${ground()}</p>${act('sync','选择运动状态','secondary wide')}</div>`:''
   const card=r=>{
     const s=spec(r)
-    const label=r.status==='done'?'已结束':r.status==='left'?'已退出':r.here?'已到场':'已成局'
+    const label=r.status==='expired'?'已过期':r.status==='done'?'已结束':r.status==='left'?'已退出':r.here?'已到场':'已成局'
     return `<article class="paper event-card">
       <div class="line">${pic(s.image)}<h2>${s.name} · ${s.formats[r.format]}</h2>${wave(label,'push '+r.status)}</div>
-      <p>${icon('Clock3',17)} 今天 ${showTime(r)}</p>
+      <p>${icon('Clock3',17)} ${Agenda.label(r)} ${showTime(r)}</p>
       <p>${icon('MapPin',17)} ${venueInfo(r)[0]}</p>
       <div class="line event-foot">${who(r.members[0],30)}我的代号 · ${r.members[0].label}
-        ${r.status==='left'?'':act('room:'+r.seed,(r.status==='active'?'进入约局':'查看回忆')+icon('ChevronRight',16),'link push')}</div></article>`
+        ${r.status==='active'||r.status==='done'?act('room:'+r.seed,(r.status==='active'?'进入约局':'查看回忆')+icon('ChevronRight',16),'link push'):act('agRepeat:'+r.seed,'再约一次'+icon('ChevronRight',16),'link push')}</div></article>`
   }
-  const zero=`<div class="paper blank">${pic('buddies')}<h2>今晚，一起出门吗？</h2>
+  const zero=`<div class="paper blank">${pic('buddies')}<h2>${StudentModel.minute()<1260?'今晚':'明天'}，一起出门吗？</h2>
       <p>在本校圈子里找个跑步搭子，或给球队补个空位。</p>
       <div class="line">${sports.map((s,i)=>act('new:'+i,pic(s.image)+s.name,'secondary')).join('')}</div></div>`
   return (active.length||friend?`<div class="events">${friend}${active.map(card).join('')}</div>`:zero)+
@@ -5442,9 +5770,10 @@ function roomSheet(seed){
   activeSeed=seed
   const r=currentRoom()
   if(!r||r.status==='left')return dismiss()
+  if(r.status==='expired')return modal('这次约局已过期',act('agRepeat:'+seed,'再约一次','primary wide'))
   const done=r.status==='done',s=spec(r),me=r.members[0],first=r.members[r.known]
   const details=`<div class="room-summary">
-    <div class="line match-kind">${pic(s.image)}<div><h2>${s.name} · ${s.formats[r.format]}</h2><p>今晚 ${showTime(r)} · ${r.members.length} 人</p></div>${wave(done?'已结束':r.here?'已到场':'已成局','push')}</div>
+    <div class="line match-kind">${pic(s.image)}<div><h2>${s.name} · ${s.formats[r.format]}</h2><p>${Agenda.label(r)} ${showTime(r)} · ${r.members.length} 人</p></div>${wave(done?'已结束':r.here?'已到场':'已成局','push')}</div>
     <div class="ticket-row">${icon('MapPin',16)} ${placedAt(r)}</div>
     <div class="line room-code">${who(me,28)}你是<b>${me.label}</b><small>仅本局可见</small></div></div>`
   if(done){
@@ -5468,9 +5797,9 @@ function roomSheet(seed){
     <p class="fine">${icon('ShieldCheck',15)} 同校匿名 · 仅模拟对话，不共享实时位置</p>
     <div class="actions">
       ${r.here?act('endRoom','完成运动，去互选','primary'):act('arrive',icon('MapPin',17)+'模拟到场','secondary')}
-      ${!r.sport?act('anonSync',icon('Play',16)+'同频跑预演','primary'):''}
+      ${!r.sport?act(r.here?'trainRoom':'anonSync',icon('Play',16)+(r.here?'同频计时':'同频跑预演'),'primary'):''}
     </div>
-    <div class="exit-line">${act('safety','举报与屏蔽','link grey')+act('leave','退出约局','link grey')}</div>`,'room')
+    <div class="exit-line">${act('agCalendar','导出日历','link')+act('safety','举报与屏蔽','link grey')+act('leave','退出约局','link grey')}</div>`,'room')
   const history=$('#chat')
   history.scrollTop=history.scrollHeight
 }
@@ -5507,7 +5836,7 @@ function follow(i){
   const mutual=(i-r.known)%2===0
   if(mutual&&!db.friends.some(f=>f.id===m.id)){
     const nick=Matching.alias(85+schoolId,i+db.friends.length)
-    db.friends.push({...nick,id:m.id,sport:r.sport,format:r.format,venue:r.venue,habit:r.habit})
+    db.friends.push({...nick,id:m.id,sport:r.sport,format:r.format,venue:r.venue,fieldId:r.fieldId,habit:r.habit})
     save();refresh()
     modal('你们都想再约！',`<div class="friend-card">${who(nick,68)}<h2>${nick.label}</h2>
       <p>本局的「${m.label}」也选择了你。以后用搭子昵称联系，仍然不公开姓名和联系方式。</p></div>
@@ -5523,21 +5852,14 @@ function connections(){
     <div class="event-foot line">${act('unfriend:'+i,'移除搭子','link grey')+act('invite:'+i,'再约一次','secondary push')}</div></div>`).join('')}</div>`
 }
 let inviteFriend=-1
-function invite(i){
-  inviteFriend=i
-  const f=db.friends[i]
-  const free=slots.filter(t=>!Matching.conflict({...f,start:t},db.rooms)&&!(db.chosen&&t<db.start+db.minutes+5&&t+duration(f)>db.start))
-  modal('和'+f.label+'再约一次',`<p>${spec(f).name} · ${modeText(f)}。${capacity(f)>2?'搭子同意后，再匿名匹配剩下的同学。':'双方同意后生成双人计划。'}</p>
-    <h3>选一个时间</h3><div class="options">${free.map(t=>act('inviteAt:'+t,clock(t),'option')).join('')||'今天的时间已满了。'}</div>
-    <p class="info">本地演示会模拟搭子同意，不会向真人发送消息。</p>`)
-}
+function invite(i){Agenda.invite(i)}
 function inviteAt(start){
   const f=db.friends[inviteFriend]
-  const q={sport:f.sport,format:f.format,venue:f.venue,habit:f.habit,host:true,start,need:capacity(f)-2}
+  const q={sport:f.sport,format:f.format,venue:f.venue,habit:f.habit,host:true,start,date:Agenda.inviteDate(),fieldId:f.fieldId,need:capacity(f)-2}
   if(!CampusStudent.attach(q))return CampusStudent.changed()
   const matched=q.need?Matching.search(q,schoolId,[...db.blocked,f.id])[0]:{ids:[],habit:f.habit,area:0}
   if(!matched)return toast('这个时段其余队员还没凑齐，换个时间试试')
-  if(Matching.conflict(q,db.rooms))return
+  if(!StudentModel.canBook(q)||Matching.conflict(q,db.rooms)||StudentModel.conflictFriend(q,db))return invite(inviteFriend)
   const room=Matching.compose(q,schoolId,matched,matchSeed())
   room.known=1
   room.members[1].id=f.id
@@ -5568,7 +5890,8 @@ function leave(reason=-1){
   const r=currentRoom()
   if(reason>=0){
     const id=r.members[reportIndex].id
-    db.blocked.push(id);db.friends=db.friends.filter(f=>f.id!==id)
+    if(!db.blocked.includes(id))db.blocked.push(id)
+    db.friends=db.friends.filter(f=>f.id!==id)
     if(reason)db.reports.push({id,reason,room:r.seed})
   }
   if(r.status==='active'){r.status='left';r.messages=[]}
@@ -5577,7 +5900,7 @@ function leave(reason=-1){
 
 function roomState(){
   const room=currentRoom()
-  modal('同频跑 · 选择状态',`<p>今晚 ${clock(room.start)} 出发，${clock(room.start+20)} 集合。预演头像为模拟代号，其他同学看不到你的实际位置。</p>
+  modal('同频跑 · 选择状态',`<p>${StudentModel.stamp(room)} 出发，${clock(room.start+20)} 集合。预演头像为模拟代号，其他同学看不到你的实际位置。</p>
     <div class="efforts room-states">${profiles.map((p,i)=>act('runAs:'+i,pic(p.image)+p.name,'effort e'+i)).join('')}</div>`,'sync-sheet')
 }
 function runAs(index){
@@ -5598,7 +5921,7 @@ Object.assign(actions,{
   filterVenue:i=>withFilter('venue',i),
   venue:i=>{if(query.sport===2)query.format=i;else query.venue=i;query.need=Math.min(query.need,capacity(query)-1);reloadPanel()},
   minus:()=>withFilter('need',filter.need-1),plus:()=>withFilter('need',filter.need+1),
-  apply:()=>{query={...filter};dismiss();reloadPanel()},
+  apply:()=>Agenda.apply(),
   search:startSearch, retry:i=>{query.start=i;reloadPanel();startSearch()},
   swap:()=>{selectedPool=(selectedPool+1)%searchPool.length;result()},agree,
   hub:showHub,room:roomSheet,backRoom:()=>roomSheet(activeSeed),members:listMembers,
@@ -5740,7 +6063,7 @@ const HomeTeam=(()=>{
     const isLab=!!lab()
     const groups=g.members.map((m,i)=>{
       const n=st.daily[i],self=m.id===A.studentKey(s)
-      return `<div class="d-person">${avatar(m.face,35)}<div><b>${esc(m.name)}${self?'<em>我</em>':''}</b>${bar(n/10)}</div><span>${A.km(n)} km</span>${n>=1000?icon('CircleCheck',20,'done-mark'):'<small>还差 '+Math.ceil(1000-n)+' m</small>'}</div>`
+      return `<div class="d-person">${avatar(m.face,35)}<div><b>${esc(m.name)}${self?'<em>我</em>':''}</b>${bar(n/10)}</div><span>${n>=995&&n<1000?Math.floor(n)+' m':A.km(n)+' km'}</span>${n>=1000?icon('CircleCheck',20,'done-mark'):'<small>还差 '+Math.ceil(1000-n)+' m</small>'}</div>`
     }).join('')
     const weekStart=A.shift(g.date,-A.weekday(g.date))
     const week=Array.from({length:7},(_,j)=>{
@@ -5754,13 +6077,13 @@ const HomeTeam=(()=>{
       <div class="d-house">
         ${K.stage(g,st)}
         <div class="pet-tag">${act('dRename',esc(g.pet)+icon('PencilLine',14))}</div>
-        <div class="pet-say">${g.alive?(st.ok?'我们去吹吹风吧！':st.hp>=55?'等一位室友一起出发':'今天谁陪我跑呀？'):'再坚持 '+(3-g.rebirth)+' 天就能重生'}</div>
+        <div class="pet-say">${g.alive?(st.ok?'我们去吹吹风吧！':st.hp>=55?'等一位室友一起出发':'今天谁陪我跑呀？'):st.ok?(g.rebirth===2?'今天结算后就能重生':'今天达标啦，继续加油'):'再坚持 '+(3-g.rebirth)+' 天就能重生'}</div>
         <div class="pet-edit">${act('dLook:0',icon('Palette',18)+'装扮')+act('dLook:2',icon('House',18)+'家园')}</div>
         <div class="d-health"><div class="line"><h2>${icon('HeartPulse',19)} ${st.mood}</h2><b class="push">${g.alive?'健康值 '+st.hp+' / 100':'重生 '+g.rebirth+' / 3 天'}</b></div>
           ${bar(g.alive?st.hp:g.rebirth*100/3,!g.alive?'dim':'')}
-          <p>今日宿舍跑量 <b>${A.km(st.total)} km</b>　·　${g.alive?line(g,st):st.ok?'今日已达标，等待日结':'今天仍需两人各跑满 1 km'}</p></div>
+          <p>今日宿舍跑量 <b>${A.km(st.total)} km</b>　·　${!g.alive&&st.ok?'今日已达标，等待日结':!g.alive?'还差 '+(2-st.count)+' 人各满 1 km':line(g,st)}</p></div>
       </div>
-      ${isLab?'':`<div class="d-row">${act('sync',icon('UsersRound',17)+'宿舍同频跑','secondary')+act('nav:5',icon('Play',17,'solid')+'去跑步','primary')}</div>`}
+      ${isLab?'':`<div class="d-row">${act('sync',icon('UsersRound',17)+'同频跑计划','secondary')+act('nav:5',icon('Play',17,'solid')+'去跑步','primary')}</div>`}
       <div class="d-card"><div class="line"><h2>今日运动</h2><small class="push">${st.count} 人满 1 km</small></div>${groups}
       ${!isLab?`<div class="line dorm-links">${act('dManage',icon('UserRoundPlus',15)+'邀请室友','link')+act('dLab',icon('CalendarDays',15)+'试算死亡与重生','link push')}</div>`:''}</div>
       <div class="d-card">
@@ -6002,7 +6325,8 @@ const Race=(()=>{
     $('#trialElapsed').textContent=RunStats.displayTime(run.seconds*1000)
     $('#trialAvg').textContent=result.pace?A.mmss(Math.round(result.pace)):'—'
     $('#trialPct').textContent=Math.floor(result.ratio*100+1e-7)+'%'
-    $('#trialBadge').innerHTML=tag(result.pass,result.pass?'校园跑达标':'未达标')
+    const title=result.pass?'校园跑达标':'未达标'
+    if($('#trialBadge').textContent!==title)$('#trialBadge').innerHTML=tag(result.pass,title)
     $('#trialToggle').innerHTML=icon(pause?'Play':'Pause',21,'solid')+(pause?'继续':'暂停')
     $('#trialRate').textContent=pause?'已暂停':'60 倍速演示'
     $('#simCheck').className=result.pass?'ok':''
@@ -6083,14 +6407,16 @@ const Race=(()=>{
       ${r.simulated?makeMap(r.rule,r.route,true)+`<div class="replay-box"><div class="line">拖动回看模拟路线<b class="push" id="trialScrubText"></b></div>
         <input type="range" id="trialScrub" aria-label="回看模拟路线" min="0" step="any" max="${r.meters}" value="${r.meters}"></div>`:''}
       <div class="sim-stats"><div><b>${RunStats.displayTime(r.seconds*1000)}</b><small>运动时长</small></div><div><b>${A.mmss(Math.round(r.seconds*1000/r.meters))}</b><small>配速 / km</small></div><div><b>${Math.floor(100*r.inside/r.meters+1e-7)}%</b><small>区域内</small></div></div>
-      ${steps(r.rule,r)}<p class="race-fine">${r.pass?r.status==='done'?'演示成绩已同步到本浏览器的教师工作台。':'已在本地保存，后台排队中。离开页面不会丢失本次演示结果。':'本次已计入个人运动，未计入校园跑成绩。'}</p></div>
+      ${steps(r.rule,r)}<p class="race-fine">${r.pass?r.status==='done'?'演示成绩已同步到本浏览器的教师工作台。':'已在本地保存，后台排队中。离开页面不会丢失本次演示结果。':'本次未计入校园跑成绩。'}</p></div>
+      ${Review.link(r)}
       <div class="actions">${control('raceLog','全部明细')+act('nav:6','去看宠物','primary')}</div>
       ${act('faculty','进入教师工作台'+icon('ArrowUpRight',16),'link wide')}`,'history-page')
     replay(r)
   }
   function updateReceipt(){
     if($('#runReceipt')&&!sheet.open){
-      const s=data(),r=s.runs.find(r=>r.id===receipt)
+      const s=data(),r=s.runs.find(r=>r.id===receipt&&r.number===me(s))
+      if(r&&$('#rvStatus')&&$('#rvStatus').dataset.state!==Review.status(r))$('#rvStatus').outerHTML=Review.link(r)
       if(r&&r.status!==$('#runReceipt').dataset.status){
         $('#runReceipt').dataset.status=r.status
         $('#runReceipt .line small.push').textContent=(r.simulated?'模拟跑':'实跑')+' · '+status(r)
@@ -6103,8 +6429,8 @@ const Race=(()=>{
     const s=data(),rows=s.runs.filter(x=>x.number===me(s)),v=A.metrics(s,me(s)),total=rows.reduce((n,r)=>n+r.meters,0)
     viewer(`${top('校园跑记录','nav:7')}<div class="r-card" id="schoolLog"><h2>我的学期进度</h2>
      <div class="grade-money"><div><b>${v.times} / ${s.rule.quota}</b><small>已入账次数</small></div><div><b>${A.km(v.meters)}</b><small>学期有效公里</small></div></div>${bar(v.times,s.rule.quota)}
-     <p class="race-fine">含本学期模拟历史。下方本机记录中，个人运动 ${A.km(total)} km，已计入校园跑 ${A.km(rows.reduce((n,r)=>n+(r.pass&&r.status==='done'?r.meters:0),0))} km。</p></div>
-     <div class="r-feed">${rows.map(r=>act('raceDetail:'+r.id,`<span class="mini-sport">${icon(r.pass?'Flag':'Activity',20)}</span><span><b>${A.km(r.meters)} km · ${r.simulated?'模拟':'GPS'}</b><small>${r.date} ${A.stamp(r.start)}</small></span><span class="push">${status(r)}</span>${icon('ChevronRight',16)}`,'r-card')).join('')||'<p class="no-personal">还没有本机校园跑记录。</p>'}</div>
+     <p class="race-fine">含本学期模拟历史。下方记录含模拟试跑，共 ${A.km(total)} km，已计入校园跑 ${A.km(rows.reduce((n,r)=>n+(r.pass&&r.status==='done'?r.meters:0),0))} km。</p></div>
+     <div class="r-feed">${rows.map(r=>act('raceDetail:'+r.id,`<span class="mini-sport">${icon(r.pass?'Flag':'Activity',20)}</span><span><b>${A.km(r.meters)} km · ${r.simulated?'模拟':'GPS'}</b><small>${r.date} ${A.stamp(r.start)}</small></span><span class="push">${Review.status(r)||status(r)}</span>${icon('ChevronRight',16)}`,'r-card')).join('')||'<p class="no-personal">还没有本机校园跑记录。</p>'}</div>
      ${act('raceSetup','去试跑','primary wide')}
      <div class="r-links">${act('queueOffline',s.offline?'恢复模拟网络':'模拟上传断网','link')+act('retryGrade','重试同步','link')}</div>`,'history-page')
   }
@@ -6115,14 +6441,17 @@ const Race=(()=>{
   }
   function reading(r,ms,edit=false){
     const c=r.campus||snapshot(),rule=c.rule
-    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':GeoFence.isFence(rule.geo)?MapStudent.issue(r,rule):isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
+    const issue=r.mode!==1?'手动或室内跑不计校园跑':edit?'修改里程仅计个人':GeoFence.isFence(rule.geo)?MapStudent.issue(r,rule):isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
     const wall=Math.max(ms,(c.stopped??Date.now())-c.began)/1000
     return {id:r.id,number:c.number,rule,date:c.date||r.date,start:c.start??A.minutes(r.start),used:c.used,seconds:ms/1000,wall,inside:r.inside||0,meters:r.meters,issue,name:'户外定位跑',simulated:false}
   }
   function gpsLive(r,ms){
     const row=reading(r,ms),v=A.grade(row.rule,row)
-    if($('#gpsBadge'))$('#gpsBadge').innerHTML=tag(v.pass,row.issue?(r.mode===1&&row.rule.geo&&!r.exited?'待核验':'仅个人'):v.pass?'校园跑达标':'未达标')
-    if($('#gpsGrade'))$('#gpsGrade').textContent=row.issue||v.reason
+    const badge=$('#gpsBadge')
+    const text=row.issue?(r.mode===1&&row.rule.geo&&!r.exited&&!r.partial?'待核验':r.mode===1?'仅个人':'不计校园跑'):v.pass?'校园跑达标':'未达标'
+    if(badge&&badge.textContent!==text)badge.innerHTML=tag(v.pass,text)
+    const why=Training.quiet(r)&&!row.issue?'点击右上角查看判定':row.issue||v.reason
+    if($('#gpsGrade')&&$('#gpsGrade').textContent!==why)$('#gpsGrade').textContent=why
   }
   function record(r,raw){
     const s=data()
@@ -6166,15 +6495,16 @@ const Student=(()=>{
   function today(){
     const d=A.day(),n=Number(d.slice(5,7)),j=Number(d.slice(-2))
     if(isLlu())return `<span class="weather">${icon('MapPin',15)} 离石 · 新校区</span><i></i>${n}月${j}日　星期${'一二三四五六日'[A.weekday(d)]}`
-    return `<span class="weather">${icon('Sun',18)} 晴 18°C</span><i></i>${n}月${j}日　星期${'一二三四五六日'[A.weekday(d)]}`
+    return `<span class="weather">${icon('School',15)} 校园运动日历</span><i></i>${n}月${j}日　星期${'一二三四五六日'[A.weekday(d)]}`
   }
   function campusTile(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number),count=me?A.forDay(s,me.number,A.day()).length:0
     const active=CampusStudent.current(),gps=GeoFence.isFence(CampusStore.studentSchool(schoolId).rule.geo)
-    return act(gps?'geoInspect':'raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
+    const bindFirst=active&&(gps||active.live.areas.length)&&!me
+    return act(bindFirst?'bind':gps?'geoInspect':'raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
      <b>${!active?'地图待发布':!gps&&!active.live.areas.length?'跑区待发布':!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
     <em>${me?'本学期 '+v.times+' / '+s.rule.quota+' 次':'按教师名册绑定学籍'}</em>
-    <span>${gps?'GPS 跑区':'体验试跑'} ${icon('ArrowRight',14)}</span></div>
+    <span>${bindFirst?'去绑定':gps?'GPS 跑区':'体验试跑'} ${icon('ArrowRight',14)}</span></div>
     <svg class="y-lanes" viewBox="0 0 115 128" fill="none"><g transform="rotate(32 65 70)">${[0,1,2,3,4,5].map(i=>`<rect x="${15+i*7}" y="${6+i*7}" width="${94-i*14}" height="${180-i*14}" rx="${47-i*7}" stroke="currentColor" stroke-width="2"/>`).join('')}</g></svg>`,'y-tile y-campus')
   }
   function extras(){
@@ -6193,7 +6523,7 @@ const Student=(()=>{
        <div class="y-sums"><div><b>${v.times}<em> / ${s.rule.quota}</em></b><small>学期次数</small></div><div><b>${A.km(v.meters)}</b><small>有效公里</small></div><div><b>${v.pending}</b><small>待同步</small></div></div>
        ${act('raceLog','查看校园跑明细'+icon('ArrowRight',15),'secondary')}</div>
        ${Running.summary()}
-       <div class="y-list">${(isLlu()?item('lluGuide','MapPinned','吕院校园指南','新校区'):'')+item('nav:4','BookHeart','青春档案')+(CampusStudent.managed()?item('cmMap','Map','校园运动地图',CampusStudent.current()?.live.name||'待发布'):item('nav:1','Map','校园探索',db.lit.length+' 个地标'))+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('bell','Bell','消息提醒')}</div>
+       <div class="y-list">${(isLlu()?item('lluGuide','MapPinned','吕院校园指南','新校区'):'')+item('nav:4','BookHeart','青春档案')+(CampusStudent.managed()?item('cmMap','Map','校园运动地图',CampusStudent.current()?.live.name||'待发布'):item('nav:1','Map','校园探索',db.lit.length+' 个地标'))+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('agSafety','ShieldCheck','匿名与屏蔽',db.blocked.length?db.blocked.length+' 人':'')+item('bell','Bell','消息提醒',Review.hint(s))}</div>
        <div class="y-list">${item('faculty','NotebookTabs','教师工作台','切换端')+item('help','CircleHelp','演示指南')+item('campus','School','切换模拟学校',s.name)}</div>
        <p class="fine">少年跑 · 小程序交互演示。${isLlu()?'独立试点演示，学籍、成绩和约局均为模拟':'学校、匹配与校园试跑均为模拟'}，个人记录仅保存在本浏览器。</p></section>`
   }
@@ -6227,6 +6557,7 @@ const Student=(()=>{
      <p class="fine">院系或班级有误时，请让老师核对名册。</p><div class="actions">${act('bind','返回','secondary')+act('idConfirm','确认绑定','primary')}</div>`)
   }
   function apply(){
+    if(Running.draft())return toast('请先结束并保存当前运动，再绑定学籍')
     if(!confirm||confirm.school!==schoolId)return binding()
     try{
       A.change(schoolId,s=>A.bind(s,confirm.number,confirm.code))
@@ -6249,7 +6580,7 @@ const Student=(()=>{
     let lastDay=A.day()
     const sync=()=>{
       const changed=A.sync(schoolId)
-      if(!sheet.open&&$('.mast')&&(changed||lastDay!==A.day())){
+      if(!sheet.open&&$('.mast')&&(changed||lastDay!==A.day()||Agenda.due())){
         lastDay=A.day()
         refresh()
       }
@@ -6450,7 +6781,7 @@ const Faculty=(()=>{
   const A=Academy,W=Workbook
   const sections=[
    ['总览','House','教学总览'],['students','UsersRound','学生名册'],['standards','SlidersHorizontal','校园跑标准'],['region','MapPinned','有效跑步区域'],['results','FileDown','成绩与导出'],['queue','Activity','上传队列'],
-   ['school','School','学校入驻'],['campus','Map','校园地图管理'],['satellite','Radar','卫星地图标注']
+   ['school','School','学校入驻'],['campus','Map','校园地图管理'],['satellite','Radar','卫星地图标注'],['review','ListChecks','成绩复核']
   ]
   const sessionKey='shaonianpao.demo.facultySession'
   const startTab=()=>new URLSearchParams(location.search).get('map')==='1'?8:0
@@ -6568,7 +6899,7 @@ const Faculty=(()=>{
   function render(){
     const s=data()
     const date=A.day().split('-')
-    const links=[0,6,7,8,1,2,3,4,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
+    const links=[0,6,7,8,1,2,3,4,9,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
     $('#app').innerHTML=`<div class="f-shell">
      <aside class="f-side"><div class="f-sidehead">${logo()}<small>教师工作台</small></div>
       <div class="f-section">教学管理</div><div class="f-nav">${links}</div>
@@ -6577,7 +6908,7 @@ const Faculty=(()=>{
      </aside>
      <div class="f-stage"><header class="f-top">
        <div class="f-school">${icon('School',20)}<b>${esc(s.name)}</b>${CampusAdmin.switcher(s)}</div>
-       <span class="f-season">${Number(date[1])<8?'春季':'秋季'}学期</span>
+       <span class="f-season">${StudentModel.term(A.day()).title.split('年')[1]}</span>
        <span class="push f-date">${date[0]} 年 ${Number(date[1])} 月 ${Number(date[2])} 日　星期${'一二三四五六日'[A.weekday(A.day())]}</span>
        <span class="f-chip orange">本机演示</span>
        ${btn('student',icon('ArrowLeftRight',16)+'学生端','f-tools')+btn('logout',icon('LogOut',17),'f-tools','aria-label="退出登录"')}</header>
@@ -6591,6 +6922,7 @@ const Faculty=(()=>{
   function pageBody(){
     const s=data()
     const x=CampusAdmin.selected(s)
+    if(tab===9){$('#fMain').innerHTML=Review.teacher(s,{heading,btn,chip});return}
     if(tab===8)return MapTeacher.render(s,x)
     const manager=tab===7||tab===3&&(x.id!=='main'||!x.live||x.live.edited&&!isLlu(side))
     $('#fMain').innerHTML=manager?CampusAdmin.editor(s,tab===3):tab===6?CampusAdmin.schools(s):([dashboard,roster,standards,regionPage,results,queue])[tab](s)
@@ -6627,7 +6959,7 @@ const Faculty=(()=>{
     const groups=Array.from(new Set(rows.map(u=>u.group))).slice(0,5)
     const pending=s.runs.filter(r=>r.status!=='done').length
     return heading(isLlu(side)?'试点仅限塑胶田径场。名册、标准和成绩为演示数据，未接入校方系统。':'查看本学期的数据与校园跑执行情况。',btn('import',icon('UserRoundPlus',16)+'导入名册','f-btn')+btn('tab:4',icon('FileDown',16)+'导出成绩','f-btn f-primary'),'教学总览')+
-     `<div class="f-stats">
+     `${Review.pending(s)?btn('tab:9',icon('ListChecks',18)+Review.pending(s)+' 条成绩复核待处理'+icon('ChevronRight',15),'rv-alert'):''}<div class="f-stats">
        ${block('在册学生',n,'UsersRound',count+' 人已绑定　·　'+(n-count)+' 人待绑定')}
        ${block('有效跑步次数',rows.reduce((n,x)=>n+x.times,0),'Footprints','本学期累计 · 次','aqua')}
        ${block('学期达标率',pct(ok,n)+'<em>%</em>','Trophy',ok+' 人达标　·　目标 '+s.rule.quota+' 次','honey')}
@@ -6924,6 +7256,8 @@ const Faculty=(()=>{
     guest:()=>enter({name:'陈',school:side>=4?Luliang.id:side,guest:true,id:'guest'}),
     historyQuota:()=>{if(isLlu(side)&&$('#ruleForm')){$('#ruleForm [name="quota"]').value=30;toast('已填入参考次数，保存后生效')}},
     trial:()=>switchTo('raceSetup'),
+    rvReply:id=>{if(tab===9)Review.reply(data(),id,btn)},
+    rvAnswer:id=>{if(tab===9){Review.respond(side,staff,id);pageBody()}},
     logout:signOut,student:()=>switchTo('home'),toBind:()=>switchTo('bind'),
     tab:k=>navigate(+k),group:k=>{const g=Array.from(new Set(data().students.map(u=>u.group)))[Number(k)];navigate(4);filter.group=g;pageBody()},
     import:upload,close:dismiss,template:()=>W.download([W.columns,...(isLlu(side)?Luliang.sampleRows:sampleRows)],(isLlu(side)?'吕梁学院-演示-':'')+'学生名册模板'),
@@ -7003,7 +7337,7 @@ const Faculty=(()=>{
       if(e.target.id==='searchStudent'){filter.q=e.target.value;filter.page=0;drawTable()}
     })
     const reloadData=()=>{
-      if(!staff||sheet.open||tab===2||tab===3||tab>=6)return
+      if(!staff||sheet.open||tab===2||tab===3||tab>=6&&tab!==9)return
       if([1,4].includes(tab))drawTable()
       else{pageBody();if(tab===5)updatePressure()}
     }
@@ -7104,7 +7438,7 @@ const CampusGuide=(()=>{
     lluMeet:n=>{
       if(CampusStudent.managed())return CampusStudent.map()
       const sport=Math.floor(n/10),v=n%10
-      query={...Matching.defaults(sport),start:query.start,venue:v,format:sport===2?v:0}
+      query={...Matching.defaults(sport),start:query.start,date:query.date,venue:v,format:sport===2?v:0}
       go(0);$('#matchPanel').scrollIntoView({block:'center'})
     }
   })
@@ -7201,7 +7535,7 @@ const CampusStudent=(()=>{
   function meet(id){
     const x=current(),f=x?.live.fields.find(v=>v.id===id&&v.open)
     if(!f){toast('场地已更新，请重新选择');return map()}
-    query={...Matching.defaults(f.sport),start:query.start,fieldId:f.id,format:f.formats[0]}
+    query={...Matching.defaults(f.sport),start:query.start,date:query.date,fieldId:f.id,format:f.formats[0]}
     if(!managed()){
       if(isLlu()&&f.sport!==2)query.venue=x.live.fields.filter(v=>v.sport===f.sport).indexOf(f)
       delete query.fieldId
@@ -7247,7 +7581,7 @@ const CampusStudent=(()=>{
   }
   function changed(){
     dismiss()
-    query={...Matching.defaults(query.sport),start:query.start}
+    query={...Matching.defaults(query.sport),start:query.start,date:query.date}
     reloadPanel()
     modal('场地已更新',`<p>当前校区、球场规格或开放状态发生变化，请重新选择场地。</p><div class="actions">${act('close','重新选择','secondary')+act('cmMap','查看地图','primary')}</div>`)
   }
@@ -8393,7 +8727,7 @@ const MapStudent=(()=>{
   }
   function issue(r,rule){
     if(r.exited)return rule.school===A.pilotId?'已在田径场外定位，仅计个人运动':'有区外定位，仅计个人运动'
-    if(r.partial)return '定位存在中断，待核验'
+    if(r.partial)return '定位存在中断，本次不计校园跑'
     if(['weak','lost','off','wait'].includes(r.areaState))return labels[r.areaState]+'，等待有效定位'
     if(r.areaState==='edge')return '定位误差覆盖边界，待核验'
     if(!r.meters)return '等待有效位移'
@@ -8471,6 +8805,498 @@ const MapStudent=(()=>{
   }
   Object.assign(actions,{geoInspect:i=>inspect(i||0)})
   return {clear,begin,signal,fix,issue,paint,card,inspect,drawing}
+})()
+</script>
+  <script>
+// agenda.js
+// 同校活动的本地日程。只保存匿名代号和约好的时间，不申请设备日历或后台通知权限
+const Agenda=(()=>{
+  const M=StudentModel,A=Academy
+  const parts=['早上','白天','傍晚']
+  const period=t=>t<660?0:t<1080?1:2
+  const ordered=slots.slice().sort((a,b)=>a-b)
+  const label=q=>M.dayName(q.date||M.appointmentDate(q.start))
+  const free=(date,start)=>M.at(date,start)>Date.now()
+  let dayPart=2,inviteDate=''
+  function ensure(){
+    const changed=M.advance(db)
+    if(changed){save();intention={wish:db.wish,slot:db.slot,date:db.wishDate}}
+    const timedOut=!query.date||!M.canBook(query)
+    if(timedOut)query.date=M.appointmentDate(query.start)
+    return changed||timedOut
+  }
+  const syncDay=()=>label({date:db.chosen?db.wishDate:'',start:db.start})
+  let lastMinute=M.minute()
+  function due(){
+    if(lastMinute===M.minute())return false
+    lastMinute=M.minute()
+    return ensure()||!!$('.ag-upcoming')
+  }
+  function next(){
+    const room=db.rooms.filter(r=>r.status==='active').sort((a,b)=>M.at(a.date,a.start)-M.at(b.date,b.start))[0]
+    const friend=db.chosen&&{date:db.wishDate,start:db.start,sport:0}
+    const q=friend&&(!room||M.at(friend.date,friend.start)<M.at(room.date,room.start))?friend:room
+    if(!q)return ''
+    const minutes=Math.ceil((M.at(q.date,q.start)-Date.now())/60000)
+    const place=q===friend?ground():venueInfo(q)[0]
+    return act(q===friend?'hub:1':'room:'+q.seed,icon('CalendarCheck',20)+`<span><b>${M.stamp(q)} · ${q===friend?'好友同频跑':spec(q).name}</b><small>${esc(place)} · ${minutes<=0?'约定时段内':minutes<61?'还有 '+minutes+' 分钟':'查看集合安排'}</small></span>`+icon('ChevronRight',16,'push'),'ag-upcoming paper')
+  }
+  function dates(q,action){
+    const list=M.dates()
+    return `<div class="ag-days" aria-label="选择约局日期">${list.map((date,i)=>{
+      const past=!free(date,action==='agWish'?1260:1290)
+      const when=i<2?M.dayName(date):'周'+'一二三四五六日'[A.weekday(date)]
+      return act(action+':'+date,`<small>${when}</small><b>${Number(date.slice(-2))}</b>`,selected(q.date===date),pressed(q.date===date)+' aria-label="'+date+' '+when+'"'+(past?' disabled':''))
+    }).join('')}</div>`
+  }
+  function times(q){
+    return `<div class="ag-row"><h3>哪天有空？</h3><span>${q.date.slice(5).replace('-',' 月 ')} 日</span></div>${dates(q,'agDate')}
+      <div class="ag-parts">${parts.map((str,i)=>act('agPeriod:'+i,str,selected(dayPart===i),pressed(dayPart===i)+(ordered.some(t=>period(t)===i&&free(q.date,t))?'':' disabled'))).join('')}</div>
+      <div class="ag-times">${ordered.filter(t=>period(t)===dayPart).map(t=>act('filterTime:'+slots.indexOf(t),clock(t),'option '+selected(t===q.start),pressed(t===q.start)+(free(q.date,t)?'':' disabled'))).join('')}</div>`
+  }
+  function begin(){
+    ensure()
+    filter={...query}
+    dayPart=period(filter.start)
+    filterSheet()
+  }
+  function changeDay(date){
+    if(!M.dates().includes(date))return
+    const allowed=ordered.filter(t=>free(date,t))
+    if(!allowed.length)return
+    filter.date=date
+    if(!allowed.includes(filter.start))filter.start=allowed[0]
+    dayPart=period(filter.start)
+    filterSheet()
+  }
+  function changePeriod(i){
+    const found=ordered.find(t=>period(t)===i&&free(filter.date,t))
+    if(found==null)return
+    if(period(filter.start)!==i)filter.start=found
+    dayPart=i
+    filterSheet()
+  }
+  function apply(){
+    if(!M.canBook(filter))return toast('这个时间已过，请重选日期或时段')
+    query={...filter}
+    dismiss();reloadPanel()
+  }
+  function block(q){
+    if(!q.date)q.date=M.appointmentDate(q.start)
+    if(M.canBook(q))return false
+    begin();toast('所选时间已过，请确认新日期')
+    return true
+  }
+  function invite(i,date){
+    inviteFriend=i
+    const f=db.friends[i]
+    if(!f||db.blocked.includes(f.id))return toast('这位搭子已不在你的列表中')
+    inviteDate=date||M.appointmentDate(1200)
+    const slots=ordered.filter(start=>{
+      const q={...f,start,date:inviteDate}
+      return M.canBook(q)&&!Matching.conflict(q,db.rooms)&&!M.conflictFriend(q,db)
+    })
+    modal('和'+esc(f.label)+'再约一次',`<p>${spec(f).name} · ${modeText(f)}。${capacity(f)>2?'搭子同意后，再匿名匹配剩下的同学。':'双方同意后生成双人计划。'}</p>
+      ${dates({date:inviteDate},'agInvite')}
+      <div class="ag-times">${slots.map(t=>act('inviteAt:'+t,clock(t),'option')).join('')||'<p>这一天暂无可用时段，换个日期试试。</p>'}</div>
+      <p class="info">演示会模拟搭子同意，不会向真人发送消息。</p>`)
+  }
+  function wish(){
+    const date=intention.date||db.wishDate||M.appointmentDate(intention.slot)
+    intention.date=date
+    const data={date}
+    return `<h3>选一段空闲时间</h3>${dates(data,'agWish')}<div class="options times">
+    ${[1140,1200,1260].map(t=>act('slot:'+t,clock(t)+' – '+clock(t+30),'option '+selected(intention.slot===t),pressed(intention.slot===t)+(free(date,t)?'':' disabled'))).join('')}</div>`
+  }
+  function repeat(seed){
+    const r=db.rooms.find(x=>x.seed===seed)
+    if(!r)return
+    const {sport,format,habit,host,need,venue,start,fieldId}=r
+    query={sport,format,habit,host,need,venue,start,fieldId,date:M.appointmentDate(start)}
+    go(0)
+    $('#matchPanel').scrollIntoView({block:'center'})
+    begin()
+  }
+  function calendar(){
+    const r=currentRoom()
+    if(r?.status!=='active')return
+    const {from,to}=M.meetTime(r)
+    const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shaonianpao//Demo//ZH','CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT','UID:'+A.uid()+'@shaonianpao.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),
+      'DTSTART:'+from,'DTEND:'+to,'SUMMARY:少年跑 · '+spec(r).name+'（演示）',
+      'DESCRIPTION:请回到少年跑查看集合安排','BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:约运动即将开始','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+    const url=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}))
+    const a=document.createElement('a')
+    a.href=url;a.download='少年跑-约运动-'+r.date+'.ics'
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000)
+    toast('导入系统日历后提前 10 分钟提醒，文件不含成员或地点')
+  }
+  function privacy(){
+    const rows=db.blocked.map((id,i)=>{
+      const m=db.rooms.flatMap(r=>r.members).find(m=>m.id===id)
+      return `<div class="ag-blocked">${m?who(m):icon('Shield',20)}<span>${esc(m?.label||'已屏蔽的代号')}</span>${act('agAsk:'+i,'解除屏蔽','secondary push')}</div>`
+    })
+    modal('匿名与屏蔽',`<div class="ag-safety"><p>约局只展示本局代号，双方确认后才显示集合点。姓名、学号、跑后心情和个人轨迹不会显示给搭子。</p>
+      <h3>已屏蔽 · ${rows.length}</h3>${rows.join('')||'<p>目前没有屏蔽的同学。约局中可使用「举报与屏蔽」。</p>'}
+      <p class="fine">屏蔽仅影响当前账号的后续匹配。解除后不会自动加回搭子。举报只在本机演示，没有提交给学校。</p>
+      ${act('privacy','查看匿名匹配规则','link wide')}</div>`)
+  }
+  Object.assign(actions,{
+    agDate:changeDay,agPeriod:changePeriod,agRepeat:repeat,agCalendar:calendar,agSafety:privacy,
+    agInvite:d=>invite(inviteFriend,d),agWish:d=>{
+      if(!free(d,1260))return toast('这一天的好友意愿时段已结束')
+      intention.date=d
+      if(!free(d,intention.slot))intention.slot=[1140,1200,1260].find(t=>free(d,t))
+      refresh()
+    },
+    agAsk:i=>modal('解除屏蔽？',`<p>以后可能再次匹配到该同学。已结束的约局和举报记录不会改变。</p><div class="actions">${act('agSafety','取消','secondary')+act('agFree:'+i,'确认解除','primary')}</div>`),
+    agFree:i=>{db.blocked.splice(i,1);save();refresh();privacy();toast('已解除屏蔽')}
+  })
+  return {ensure,due,syncDay,next,times,begin,apply,block,invite,wish,label,inviteDate:()=>inviteDate}
+})()
+</script>
+  <script>
+// training.js
+// 训练使用同一个个人计时器。预演、模拟校园跑不写入这里的个人统计
+const Training=(()=>{
+  const A=Academy,M=StudentModel,R=RunStats
+  const goalKey=()=> 'weekly.'+socialKey()
+  const readGoal=()=>A.read(goalKey(),{meters:0,paused:false})
+  const time=ms=>R.displayTime(ms).replace(/^00:/,'')
+  const label=r=>r.training?.title||''
+  const done=r=>r.training?.kind==='test'&&r.marks.length>=r.training.distance/200
+  const quiet=r=>r.training?.kind==='mood'&&[0,5].includes(r.training.index)
+  let prepared=null,testDistance=800,targets={800:'04:00',1000:'05:00'}
+  function readiness(){
+    const s=CampusStore.studentSchool(schoolId),r=s.rule,u=A.bound(s),n=M.minute()
+    const covered=GeoFence.isFence(r.geo)||(!isLlu()&&!r.map?.custom&&r.geo?.radius>0),used=u?A.forDay(s,u.number,A.day()).length:0
+    const why=!u?'尚未绑定学籍':!r.active?'本校已暂停考核':!covered?'GPS 跑区未启用':
+      used>=r.perDay?'今日次数已满':n<r.start||n>=r.end?'当前不在考核时段':
+      !window.isSecureContext||!navigator.geolocation?'当前浏览器不支持定位':''
+    return {why,s,r,u,covered,used}
+  }
+  function credit(mode){
+    const {why}=readiness()
+    const can=mode===1&&!why
+    const text=mode===0?'手动记圈 · 不计校园跑':mode===2?'室内计时 · 不计校园跑':can?'可参与校园跑 · 全程定位判定':why+' · 仅计个人'
+    return act('trCheck',icon(can?'BadgeCheck':'Info',16)+`<span>${text}</span><b>查看要求</b>`,'tr-credit '+(can?'good':''))
+  }
+  function check(){
+    const {why,r,u,used,covered,s}=readiness()
+    const area=isLlu()?'全程在塑胶田径场内':'区内里程至少 '+r.coverage+'%'
+    modal('校园跑计入条件',`<div class="tr-check"><b>${esc(s.name)} · ${why||'可用户外定位跑'}</b>
+      <p>只有户外跑满足以下标准，才能计入校园跑。未达标也可保存个人记录。模拟试跑只用于体验规则。</p>
+      <div class="y-detail">${[['学籍',u?'已绑定':'未绑定'],['GPS 跑区',covered?r.geo.version?'已发布 · V'+r.geo.version:'圆形测试围栏':'未启用'],['有效范围',area],['时段',A.stamp(r.start)+' – '+A.stamp(r.end)],['距离','至少 '+A.km(r.min)+' km'],['每公里用时',A.mmss(r.fast)+' – '+A.mmss(r.slow)],['今日次数',used+' / '+r.perDay]].map(([a,b])=>`<p>${a}<b>${b}</b></p>`).join('')}</div>
+      <p class="fine">暂停期间不补里程。定位中断或修改距离可能影响判定。手动记圈也能为宿舍贡献，补录和改过的里程不计入宿舍。</p>
+      ${!u?act('bind','去绑定学籍','primary wide'):GeoFence.isFence(r.geo)?act('geoInspect','查看 GPS 跑区','primary wide'):act('raceSetup','体验模拟试跑','primary wide')}
+      </div>`)
+  }
+  function shortcuts(){
+    const w=M.week(Running.records()),g=readGoal(),done=g.meters&&w.meters>=g.meters
+    const sub=g.paused?'已暂停 · 随心动一动':g.meters?(done?'本周已完成 · ':'')+A.km(w.meters)+' / '+g.meters/1000+' km':'已跑 '+A.km(w.meters)+' km · 去设置'
+    return `<div class="tr-tools">
+    ${act('trTest',icon('Timer',21)+'<span><b>体测备考</b><small>800 / 1000 米</small></span>'+icon('ChevronRight',14,'push'),'paper')}
+    ${act('trGoal',icon('Target',21)+`<span><b>本周目标</b><small>${sub}</small></span>`+icon('ChevronRight',14,'push'),'paper')}</div>`
+  }
+  function goals(){
+    const w=M.week(Running.records()),g=readGoal(),max=Math.max(1,...w.days.map(d=>d.meters))
+    modal('本周目标',`<div class="tr-goal"><div class="tr-summary"><small>${w.start.slice(5)} 至 ${w.end.slice(5)} · 已运动 ${w.active} 天</small>
+       <strong>${R.km(w.meters)} <small>km</small></strong>
+       ${g.meters&&!g.paused?`<p>${w.meters>=g.meters?'目标达成，享受余下的时光':'距离本周目标还有 '+A.km(g.meters-w.meters)+' km'}</p>`:'<p>这周只看记录，不设压力。</p>'}
+       <div class="tr-days">${w.days.map((d,i)=>`<div title="${d.date}"><small>${d.meters?R.km(d.meters):'–'}</small><div><i style="height:${d.meters?Math.max(5,d.meters*100/max):0}%"></i></div>周${'一二三四五六日'[i]}</div>`).join('')}</div></div>
+       <p class="fine">每周一重新累计个人运动，含补录。目标可随时暂停，不影响校园跑成绩和宿舍规则。</p>
+       <div class="y-form"><label>每周公里数<input id="goalKm" inputmode="decimal" maxlength="5" value="${g.meters?g.meters/1000:''}" placeholder="例如 5.0"></label></div>
+       <div class="actions">${g.meters&&!g.paused?act('trRest','暂停目标','secondary'):''}${act('trSaveGoal',g.paused?'恢复目标':'保存目标','primary')}</div></div>`)
+  }
+  function saveGoal(rest){
+    try{
+      const meters=rest?readGoal().meters:M.goalFor($('#goalKm').value)
+      const saved=A.write(goalKey(),{meters,paused:rest})
+      dismiss();refresh();toast(!saved?'仅在本页临时保存':rest?'目标已暂停，个人记录照常保存':'本周目标已更新')
+    }catch(e){toast(e.message)}
+  }
+  function canStart(){
+    if(!Running.draft())return true
+    modal('还有一次运动未保存',`<p>先处理上次暂停的运动，就可以开始新训练。</p>${act('rOpen','查看上次运动','primary wide')}`)
+    return false
+  }
+  function test(d){
+    if(!canStart())return
+    if($('#trTarget'))targets[testDistance]=$('#trTarget').value.trim()
+    if(d)testDistance=d
+    const n=testDistance,best=M.best(Running.records(),n)
+    const history=Running.records().filter(r=>r.training?.kind==='test'&&r.training.distance===n).slice(0,4)
+    modal('体测备考',`<div class="tr-test"><div class="options">${[800,1000].map(x=>act('trTest:'+x,x+' 米','option '+selected(x===n),pressed(x===n))).join('')}</div>
+     <div class="tr-summary"><small>${n} 米 · 个人最好用时</small>
+     <strong>${best?time(best.ms):'– – : – –'}</strong><p>${best?'完成于 '+best.date:'完整记录每一段后，成绩会保存在这里。'}</p></div>
+     <div class="y-form"><label>目标用时（分:秒）<input id="trTarget" type="text" maxlength="5" value="${esc(targets[n])}" placeholder="04:30"></label></div>
+     <p id="trSplit" class="tr-split" role="status"></p>
+     <p>在已知距离的跑道上，每 200 米点一次记段。第 ${n/200} 段自动停表，误触可撤销。仅作个人训练，不计入校园跑。</p>
+     ${act('trBegin',icon('Play',18,'solid')+'开始 '+n+' 米计时','primary wide')}
+     ${history.length?'<h3>最近训练</h3>'+history.map(r=>act('rDetails:'+r.id,'<span>'+r.date+' · '+r.start+'</span><b>'+time(r.ms)+(M.validTest(r)?'':' · 未完成')+'</b>'+icon('ChevronRight',15),'tr-item')).join(''):''}</div>`)
+    const hint=()=>{
+      try{
+        const t=M.targetTime($('#trTarget').value)
+        $('#trSplit').textContent='每 200 米约 '+time(Math.round(t/(n/200)/1000)*1000)+' · 共 '+n/200+' 段'
+      }catch(e){$('#trSplit').textContent=e.message}
+    }
+    $('#trTarget').oninput=hint;hint()
+  }
+  function beginTest(){
+    if(!canStart())return
+    try{
+      const n=testDistance,text=$('#trTarget').value.trim(),target=M.targetTime(text)
+      targets[n]=text
+      Running.planned({kind:'test',distance:n,target,title:n+' 米训练'},0)
+    }catch(e){toast(e.message)}
+  }
+  function prepare(kind,index){
+    if(!canStart())return
+    let intro=''
+    if(kind==='mood'){
+      const [before,title,,,minutes]=moods[moodIndex]
+      prepared={kind,title,before,index:moodIndex,minutes}
+      intro=['跑步中隐藏配速，专心呼吸。','自由选择路线，保存时可选保留相对轨迹。','建议活动 12 分钟，到时会在屏幕上提醒你。','只显示运动数据，不显示约局提醒。','尝试 19 分钟完成 3 公里，按自己节奏调整。','不设距离目标，隐藏配速。'][moodIndex]
+    }else{
+      const room=kind==='room'?currentRoom():null
+      if(kind==='room'&&(!room||room.status!=='active'||room.sport!==0))return
+      if(room&&index==null)return modal('同频计时 · 选择状态',`<p>只记录自己的运动。约局伙伴看不到你的实时位置。</p><div class="efforts room-states">${profiles.map((p,i)=>act('trRoomProfile:'+i,pic(p.image)+p.name,'effort e'+i)).join('')}</div>`)
+      const profile=room?index:db.profile,minutes=room?20:db.minutes
+      const goal=plan({profile,minutes,team:[0]})[0].goal
+      const venue=room?venueInfo(room)[0]:ground()
+      prepared={kind:'sync',title:'同频跑',goal,initial:goal,minutes,before:profiles[profile].name,venue,room:room?.seed}
+      if(room||db.chosen){
+        const q=room||{date:db.wishDate,start:db.start}
+        const at=M.at(q.date,q.start)
+        if(Date.now()>=at&&Date.now()<at+minutes*60000)prepared.meetAt=at+minutes*60000
+        else prepared.outside=true
+      }
+      intro=`${esc(venue)} · ${profiles[profile].name}，预计 ${goal} 圈。${prepared.meetAt?'按约定在 '+A.stamp(M.minute(prepared.meetAt))+' 集合。':'从现在起 '+minutes+' 分钟后集合。'}最后一起走 1 圈。${prepared.outside?'现在不在约定出发时段，仅开启自己的练习，约局时间不变。':''}`
+    }
+    const {why}=readiness()
+    modal(prepared.title+' · 选择记录方式',`<div class="tr-mode"><p>${intro}</p>
+      ${act('trGo:0',icon('Flag',23)+'<span><b>操场手动记圈</b><small>每圈 400 米 · 不计校园跑</small></span>'+icon('ChevronRight',17,'push'),'')}
+      ${act('trGo:1',icon('Navigation',23)+`<span><b>户外定位跑</b><small>${why||'按校园跑标准实时判定'}</small></span>`+icon('ChevronRight',17,'push'),'')}
+      <p class="fine">点击方式即开始计时。选择户外跑时才使用定位，请保持页面在前台。只记录实际运动，提醒仅在本页显示。</p></div>`)
+  }
+  function beginPlan(mode){
+    if(!prepared||!canStart())return
+    const t=prepared
+    if(t.kind==='sync'){
+      if(t.room&&!db.rooms.some(r=>r.seed===t.room&&r.status==='active'&&M.at(r.date,r.start+duration(r))>Date.now()))return toast('约局已过期，请重新选择')
+      if(t.meetAt&&t.meetAt<=Date.now())return toast('约定集合时间已到，请重新选择')
+      if(!t.meetAt)t.meetAt=Date.now()+t.minutes*60000
+    }
+    prepared=null
+    Running.planned(t,mode)
+  }
+  function live(r){
+    if(!r.training)return ''
+    return `<section class="tr-live"><div><b id="trPhase" aria-live="polite"></b><span id="trPace"></span></div>
+      ${r.training.kind==='sync'?act('trLess',icon('Minus',15)+'少一圈','secondary','id="trLess"'):''}</section>`
+  }
+  function paint(r,ms){
+    const t=r.training,head=$('#trPhase'),text=$('#trPace')
+    if(!t||!head)return
+    let phase='',info=''
+    if(t.kind==='test'){
+      const n=r.marks.length,total=t.distance/200
+      const gap=n?Math.round((r.marks.at(-1)-t.target*n/total)/1000):0
+      phase=done(r)?'已完成 · 自动停表':'已记 '+n+' / '+total+' 段 · 剩 '+(t.distance-r.meters)+' 米'
+      info='目标 '+time(t.target)+' · '+(n===0?'每 200 米约 '+time(Math.round(t.target/total/1000)*1000):gap===0?'与目标同步':(gap<0?'快 ':'慢 ')+Math.abs(gap)+' 秒')
+    }else if(t.kind==='sync'){
+      const {left,phase:name}=M.syncStage(t)
+      phase=({free:'按自己的节奏',near:'准备回集合点',walk:'集合啦，最后一起走一圈',end:'同频计划已结束'})[name]
+      info=(left>0?'距集合 '+time(left+999):'按实际运动记里程')+' · 个人计划 '+t.goal+' 圈'
+      $('#trLess').disabled=left<=0||!t.goal||r.meters>(t.goal-1)*400
+    }else{
+      const left=t.minutes*60000-ms
+      phase=t.index===5?'散步没有距离目标':left<=0?'建议时间已到，可以慢慢收尾了':t.title+' · 建议剩余 '+time(left+999)
+      info=t.index===4?'3 公里挑战 · 还差 '+Math.max(0,Math.ceil(3000-r.meters))+' 米':t.before+' · '+(quiet(r)?'已隐藏配速':'按自己的节奏就好')
+    }
+    if(head.textContent!==phase)head.textContent=phase
+    if(text.textContent!==info)text.textContent=info
+  }
+  function details(r){
+    const t=r.training
+    if(!t)return ''
+    let detail=''
+    if(t.kind==='test'){
+      const ok=M.validTest(r),best=M.best(Running.records(),t.distance)
+      const gap=Math.round((r.ms-t.target)/1000)
+      detail=ok?('目标 '+time(t.target)+' · '+(gap===0?'与目标同步':(gap<0?'快 ':'慢 ')+Math.abs(gap)+' 秒')+(best?.id===r.id?' · 个人最佳':'')):'未完成全部原始分段，未计入个人最佳'
+    }else if(t.kind==='sync')detail='出发时想'+t.before+' · 计划 '+t.goal+' 圈'+(t.goal<t.initial?' · 已减量 '+(t.initial-t.goal)+' 圈':'')
+    else detail='出发时'+t.before+(r.mood?'，回来时'+r.mood:'')
+    return `<div class="tr-result paper"><b>${esc(t.title)}</b><p>${esc(detail)}</p>${t.kind==='test'?act('trTest:'+t.distance,'查看备考记录'+icon('ChevronRight',14),'link'):''}</div>`
+  }
+  Object.assign(actions,{
+    trCheck:check,trGoal:goals,trRest:()=>saveGoal(true),trSaveGoal:()=>saveGoal(false),
+    trTest:test,trBegin:beginTest,trainSync:()=>prepare('sync'),trainRoom:()=>prepare('room'),
+    trRoomProfile:i=>prepare('room',i),trainMood:()=>prepare('mood'),trGo:beginPlan,
+    trLess:()=>{
+      const r=Running.draft(),t=r?.training
+      if(t?.kind!=='sync'||!t.goal||r.meters>(t.goal-1)*400||t.meetAt<=Date.now())return
+      t.goal--;Running.checkpoint();paint(r,R.elapsed(r,Date.now()));toast('计划已减少一圈，集合时间不变')
+    }
+  })
+  return {credit,shortcuts,label,done,quiet,live,paint,details}
+})()
+</script>
+  <script>
+// journal.js
+// 青春档案只统计当前学校和身份的个人记录，地标、预演和校园跑试算单独展示
+const Journal=(()=>{
+  const A=Academy,M=StudentModel,R=RunStats
+  const name=r=>Training.label(r)||['手动记圈','户外跑','室内跑','手动补录'][r.mode]
+  const stamp=r=>r.date.replaceAll('-','.')+' · '+r.start
+  const km=r=>r.meters>0?R.km(r.meters)+' km':'仅计时'
+  const recorded=()=>Running.records()
+  const personal=id=>recorded().find(r=>r.id===id)
+  function banner(){
+    const s=M.summary(recorded())
+    return `<div class="memory-banner j-banner">
+      ${pic(schoolPicture(),'scene')}<div><small>${esc(campus().name)}　/　${s.first?s.first.date+' 起':'个人运动'}</small>
+      <h2>${s.first?'在这里走过的路':'从第一次出发开始'}</h2>
+      <div class="stats"><div><strong>${totalKm()}</strong> 公里</div><div><strong>${s.count}</strong> 次出发</div><div><strong>${s.days}</strong> 天运动</div></div>
+      <span>本机个人记录含补录，预演和模拟试跑单独保存</span></div></div>`
+  }
+  function milestones(){
+    const list=M.summary(recorded()).milestones
+    return list.slice().sort((a,b)=>stamp(b[1]).localeCompare(stamp(a[1]))).map(([title,r,i])=>`<div class="moment"><span>${icon(i,19)}</span>
+      <div><small>${stamp(r)}</small><h3>${title}</h3><p>${esc(name(r))} · ${km(r)}</p></div></div>`).join('')||
+      '<p class="fine">第一次记录运动、第一次跑满 1 公里或完成体测训练，都会留在这里。</p>'
+  }
+  function entries(){
+    const rows=recorded()
+    if(!rows.length)return `<div class="no-log">${pic('shoe')}<h3>今天想留下点什么？</h3><p>保存一次运动，就能在这里看到它。</p>${act('nav:5','去跑步','secondary')}</div>`
+    return rows.slice(0,5).map(r=>`<div class="entry j-entry">
+      <div class="line"><b>${esc(name(r))}</b><small class="push">${stamp(r)}</small></div>
+      <p>${km(r)}　${R.displayTime(r.ms)}${r.training?.kind==='mood'?'　'+esc(r.training.before):''}${r.mood?'　→ '+esc(r.mood):''}</p>
+      ${r.note?`<p class="entry-note">${esc(r.note)}</p>`:''}
+      <div class="line">${act('jCard:'+r.id,icon('Image',16)+'运动明信片','link')+act('rDetails:'+r.id,'查看详情'+icon('ChevronRight',14),'link push')}</div></div>`).join('')+
+      Running.summary()
+  }
+  function report(album,day=A.day()){
+    const term=M.term(day),all=recorded()
+    const rows=album?all:all.filter(r=>r.date>=term.from&&r.date<=term.to)
+    const s=M.summary(rows),first=s.first
+    const tabs=[...new Set([A.day(),...all.map(r=>r.date)].map(d=>M.term(d).from))]
+    const nav=album||tabs.length<2?'':`<div class="j-terms">${tabs.map(t=>act('jTerm:'+t,M.term(t).title,'option '+selected(term.from===t),pressed(term.from===t))).join('')}</div>`
+    const paragraph=first?`<p>${album?'从 '+first.date+' 开始，':'这学期，'}你在 ${s.days} 天里出发了 ${s.count} 次，共走过 ${R.km(s.meters)} 公里。</p>
+      <p>累计用时 ${R.displayTime(s.ms)}。${s.longest?'最远的一次是 '+s.longest.date+' 的 '+km(s.longest)+'。':''}</p>
+      ${s.evenings?`<p>其中有 ${s.evenings} 次，你选择在傍晚出发。</p>`:''}
+      ${s.moods?`<p>你记录了 ${s.moods} 次跑后的心情，日记里留着那一天的你。</p>`:''}`:
+      '<p>这里还没有个人运动记录。去散散步，或者跑一圈，回来再看看。</p>'
+    modal(album?'大学四年纪念册':'学期报告',nav+`<div class="intro-art">${pic(schoolPicture())}</div><div class="letter">
+      <h2>${album?esc(campus().name)+'，少年跑。':term.title}</h2>${paragraph}
+      <p class="fine">${album?'汇总本机全部个人记录。':term.from+' 至 '+term.to+'，按秋季 9 月、春季 2 月分组。'}含补录，预演和模拟试跑除外。</p></div>
+      ${first?act('close','收好这段回忆','primary wide'):act('nav:5','去跑步','primary wide')}`)
+  }
+  function card(id,save=false){
+    const r=personal(id)
+    if(!r)return toast('找不到这条记录')
+    const title=r.training?.kind==='sync'?'和你一起，走完最后一圈。':r.start>='17:00'&&r.start<'20:00'?'又收集了一个校园傍晚。':'今天，我又出发了。'
+    const line=(r.mode===3?'补录　/　':r.edited?'自填距离　/　':'')+km(r)+'　/　'+R.displayTime(r.ms)
+    if(save)return drawCard(r.date,title,line)
+    modal('运动明信片',`<div class="postcard">${pic(schoolPicture(),'photo')}
+    <div><small>${esc(campus().name)}　·　${r.date.replaceAll('-','.')}</small><h2>${title}</h2><p>${line}</p>
+    <div class="post-sign"><img src="assets/logo.svg" alt="">少年跑</div></div></div>
+    <p class="fine">${icon('Lock',14)} 图片只展示学校、日期与运动摘要。姓名、搭子、路线和心情留在本机。</p>
+    <div class="actions">${act('close','返回','secondary')+act('jDownload:'+id,icon('Download',18)+'保存图片','primary')}</div>`)
+  }
+  Object.assign(actions,{jCard:id=>card(id),jDownload:id=>card(id,true),jTerm:day=>report(false,day)})
+  return {entries,banner,milestones,report}
+})()
+</script>
+  <script>
+// review.js
+// 复核只附加本人申请和教师回复。校验所用规则、原始判定和成绩均不改动
+const Review=(()=>{
+  const A=Academy,M=StudentModel
+  const requested=s=>s.runs.filter(r=>r.review&&M.reviewable(s,r))
+  const mine=s=>requested(s).filter(r=>r.number===A.bound(s)?.number)
+  const when=n=>A.day(n)+' '+A.stamp(M.minute(n))
+  const status=r=>!r.review?'':r.review.state==='pending'?'待复核':'已回复'
+  const options=list=>list.map((text,i)=>`<option value="${i}">${text}</option>`).join('')
+  const state=()=>A.school(schoolId)
+  const pending=s=>requested(s).filter(r=>r.review.state==='pending').length
+  function reason(r){
+    const q=r.review
+    return `<div class="rv-text"><b>${esc(q.reason)}</b><small>${when(q.created)} 申请</small>
+      ${q.detail?`<p>${esc(q.detail)}</p>`:''}</div>`
+  }
+  function answer(r){
+    const q=r.review
+    return `<div class="rv-text rv-response"><b>${esc(q.decision)}</b><small>${when(q.answered)} 教师回复</small><p>${esc(q.reply)}</p></div>`
+  }
+  function link(r){
+    const s=state()
+    if(!M.reviewable(s,r)||A.bound(s)?.number!==r.number)return ''
+    const q=r.review
+    return `<section id="rvStatus" class="rv-box" data-state="${status(r)}">
+     <div class="line"><h2>${q?'成绩复核':'对判定有疑问？'}</h2>
+     ${q?`<b class="push">${status(r)}</b>`:act('rvAsk:'+r.id,'申请复核'+icon('ChevronRight',16),'link push')}</div>
+     ${q?reason(r)+(q.state==='answered'?answer(r):'<p>已交给本机教师工作台。可在「我的 → 消息提醒」查看回复。</p>'):'<p>可请老师对照当时的标准核查。个人轨迹和日记不会随申请提交。</p>'}</section>`
+  }
+  function notices(){
+    return mine(state()).sort((a,b)=>(b.review.answered||b.review.created)-(a.review.answered||a.review.created)).map(r=>
+      act('raceDetail:'+r.id,icon('ListChecks',22)+`<div><b>校园跑复核 · ${status(r)}</b><p>${r.date} · ${esc(r.review.decision||r.review.reason)}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')
+  }
+  function hint(s){
+    const receipts=mine(s)
+    const waiting=receipts.filter(r=>r.review.state==='pending').length
+    return waiting?waiting+' 条待复核':receipts.length?'复核已回复':''
+  }
+  function ask(id){
+    const s=state(),r=s.runs.find(x=>x.id===id)
+    if(!M.reviewable(s,r)||r.number!==A.bound(s)?.number||r.review)return actions.raceLog()
+    modal('申请成绩复核',`<div class="y-form rv-form">
+      <p>${r.date} · ${A.km(r.meters)} km · ${esc(r.reason)}</p>
+      <label>想请老师核对什么<select id="rvReason">${options(M.questions)}</select></label>
+      <label>补充说明（选填）<textarea id="rvNote" maxlength="120" placeholder="描述当时的情况，请勿填写联系方式或精确位置"></textarea></label>
+      <p class="fine">仅同一浏览器的本校教师演示端可查看学籍、运动摘要和本次说明。每条记录可提交一次，回复不自动改分。</p>
+      ${act('rvSend:'+id,'确认提交','primary wide')}</div>`)
+  }
+  function send(id){
+    try{
+      A.change(schoolId,s=>M.requestReview(s,id,+$('#rvReason').value,$('#rvNote').value))
+      actions.raceDetail(id);$('#rvStatus')?.scrollIntoView({block:'center'})
+      toast(A.failed()?'仅在本页暂存，无法跨页面查看':'已提交到本机教师工作台')
+    }catch(e){toast(e.message)}
+  }
+  function summary(r){
+    const rule=r.rule,covered=r.meters?Math.floor(100*r.inside/r.meters+1e-7):0
+    return `<div class="rv-facts"><span>${r.simulated?'模拟试跑':'户外定位'} · ${r.date} ${A.stamp(r.start)}</span>
+      <span>${A.km(r.meters)} km · ${RunStats.pace(r.seconds*1000,r.meters)}/km · 区内 ${covered}%</span>
+      <span>原判定　${esc(r.reason)}</span>
+      <span>当次标准 V${rule.version} · ${A.km(rule.min)} km · ${A.mmss(rule.fast)} – ${A.mmss(rule.slow)}/km</span>
+      <span>${A.stamp(rule.start)} – ${A.stamp(rule.end)} · 区内至少 ${rule.coverage}% · 每天 ${rule.perDay} 次</span>
+      <span>${esc(rule.map?.name||'本校区')}${!r.simulated&&rule.geo?.version?' · GPS V'+rule.geo.version:''}</span></div>`
+  }
+  function teacher(s,{heading,btn,chip}){
+    const rows=requested(s).sort((a,b)=>Number(b.review.state==='pending')-Number(a.review.state==='pending')||b.review.created-a.review.created)
+    return heading('按运动发生时的规则核对。回复只在本浏览器内同步，保留原始判定。',chip(pending(s)+' 条待复核',pending(s)?'orange':''))+
+      (rows.length?`<div class="rv-list">${rows.map(r=>{
+        const u=s.students.find(x=>x.number===r.number),open=r.review.state==='pending'
+        return `<article class="rv-article"><header><div><b>${esc(u.name)}　${esc(u.number)}</b><small>${esc(u.dept)} · ${esc(u.group)}</small></div>${chip(status(r),open?'orange':'')}</header>
+         <div class="rv-pair">${summary(r)}<div>${reason(r)}${open?btn('rvReply:'+r.id,'核对并回复','f-btn f-primary'):answer(r)}</div></div></article>`
+      }).join('')}</div>`:`<div class="rv-empty">${icon('ListChecks',38)}<h2>暂时没有复核申请</h2><p>学生可在未达标的校园跑明细中提交申请。这里只显示本校申请，不展示个人轨迹或日记。</p>${btn('trial','去学生端体验试跑','f-btn')}</div>`)
+  }
+  function reply(s,id,btn){
+    const r=requested(s).find(x=>x.id===id)
+    if(r?.review.state!=='pending')return toast('这条申请已处理或已失效')
+    modal('核对并回复',`<div class="rv-form y-form">${summary(r)}${reason(r)}
+       <label>复核意见<select id="rvChoice">${options(M.replies)}</select></label>
+       <label>给学生的说明<textarea id="rvReply" maxlength="160" placeholder="请说明原因，并给出下一次跑步的建议"></textarea></label>
+       <p class="fine">本次回复不修改原始成绩。确认后学生可在本机查看。</p>
+       ${btn('rvAnswer:'+id,'提交回复','f-btn f-primary')}</div>`)
+  }
+  function respond(side,staff,id){
+    A.change(side,s=>M.answerReview(s,staff,id,+$('#rvChoice').value,$('#rvReply').value))
+    dismiss();toast(A.failed()?'仅在本页暂存，无法跨页面查看':'已回复，原判定与成绩均保留')
+  }
+  Object.assign(actions,{rvAsk:ask,rvSend:send})
+  return {link,status,notices,hint,pending,teacher,reply,respond}
 })()
 </script>
   <script>

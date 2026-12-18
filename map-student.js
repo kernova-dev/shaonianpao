@@ -25,7 +25,7 @@ const MapStudent=(()=>{
   }
   function issue(r,rule){
     if(r.exited)return rule.school===A.pilotId?'已在田径场外定位，仅计个人运动':'有区外定位，仅计个人运动'
-    if(r.partial)return '定位存在中断，待核验'
+    if(r.partial)return '定位存在中断，本次不计校园跑'
     if(['weak','lost','off','wait'].includes(r.areaState))return labels[r.areaState]+'，等待有效定位'
     if(r.areaState==='edge')return '定位误差覆盖边界，待核验'
     if(!r.meters)return '等待有效位移'

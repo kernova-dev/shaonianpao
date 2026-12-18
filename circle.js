@@ -15,7 +15,7 @@ function resetPage(){
   landmarks=mapSpots()
   landmarks[1].name=ground()
   query=Matching.defaults(0);hubTab=0;focusLandmark=2;moodIndex=0;soloMinutes=20;journal=0
-  intention={wish:db.wish,slot:db.slot}; filter={};currentLog=null;activeSeed=0;searchPool=[]
+  intention={wish:db.wish,slot:db.slot,date:db.wishDate}; filter={};currentLog=null;activeSeed=0;searchPool=[]
 }
 function schoolPicker(){
   modal('切换学校体验',`<p class="muted">每所学校都有自己的运动圈。选择一个模拟账号，体验不同学校的匹配、约局和好友。</p>
@@ -26,6 +26,7 @@ function schoolPicker(){
 }
 function changeSchool(id){
   if(id===schoolId)return dismiss()
+  if(Running.draft())return toast('请先保存当前运动，再切换学校')
   save();schoolId=id;db=loadSession();resetPage();save();go(0)
   toast('正在体验'+campus().name+'的运动圈')
 }
@@ -39,6 +40,7 @@ function privacy(){
 }
 function matchPanel(){
   const q=query, s=spec(q)
+  q.date||=StudentModel.appointmentDate(q.start)
   return `<section id="matchPanel" class="paper match-panel">
     <div class="line panel-top"><h2><span class="sync-logo">${icon('UsersRound',24)}</span>同校匹配</h2>
       <span class="anon-tag">${icon('ShieldCheck',15)} 匿名</span>${inlineRule()}
@@ -51,7 +53,7 @@ function matchPanel(){
         ${act('role:0','我想加入',selected(!q.host),pressed(!q.host))}
         ${act('role:1',q.sport?'组局缺人':'组队找人',selected(q.host),pressed(q.host))}
       </div>
-      ${act('filters:0',icon('Clock3',17)+'今晚 '+clock(q.start)+icon('ChevronDown',14),'match-select')}
+      ${act('filters:0',icon('Clock3',17)+Agenda.label(q)+' '+clock(q.start)+icon('ChevronDown',14),'match-select')}
       ${act('filters:1',icon('SlidersHorizontal',16)+(q.host?'缺 '+q.need+' 人 · '+s.formats[q.format]:modeText(q))+icon('ChevronDown',14),'match-select')}
     </div>
     ${CampusStudent.managed()?CampusStudent.menus(q):isLlu()?CampusGuide.venueButtons(q):''}
@@ -66,7 +68,7 @@ function reloadPanel(){
   if(panel)panel.outerHTML=matchPanel()
 }
 function selectSport(i){
-  if(i!==query.sport)query={...Matching.defaults(i),start:query.start,host:query.host}
+  if(i!==query.sport)query={...Matching.defaults(i),start:query.start,date:query.date,host:query.host}
   reloadPanel()
 }
 function optionsRow(list,sel,name){
@@ -78,31 +80,37 @@ function filterSheet(){
     ${pic(s.image)}<div><b>${q.host?'我来组局':'我想加入'} · ${s.name}</b><small>${schoolName()} · 本校匿名</small></div>
     ${act('flip',icon('ArrowLeftRight',15)+(q.host?'切换加入':'切换组局'),'link push')}
   </div>
-  <h3>今晚几点开始？</h3>${optionsRow(slots.map(clock),slots.indexOf(q.start),'filterTime')}
+    ${Agenda.times(q)}
   <h3>${q.sport?'比赛形式':'一起出发的人数'}</h3>
   ${optionsRow(s.formats,q.format,'format')}
   ${CampusStudent.managed()?CampusStudent.menus(q,true):q.sport===2?`<p class="llu-capacity">${icon('Goal',17)} ${venueInfo(q)[0]} · 每队 ${cap/2} 人，共 ${cap} 人</p>`:isLlu()?`<h3>在哪儿集合？</h3>${optionsRow(Luliang.venues[q.sport].map(v=>v[0]),Luliang.venueIndex(q),'filterVenue')}`:''}
   ${q.host?`<div class="line shortage"><div><b>还缺几人？</b><small>已有 ${cap-q.need} 人，凑齐 ${cap} 人</small></div><div class="stepper push">
     ${act('minus',icon('Minus',17),'','aria-label="少缺一人" '+(q.need===1?'disabled':''))}
     <b>${q.need}</b>${act('plus',icon('Plus',17),'','aria-label="多缺一人" '+(q.need>=cap-1?'disabled':''))}</div></div>`:''}
-  <h3>${q.sport?'水平偏好':'今晚的节奏'}</h3>
+  <h3>${q.sport?'水平偏好':'运动节奏'}</h3>
   ${optionsRow(s.habits,q.habit,'habit')}
   <p class="info">${icon('Clock3',17)} ${showTime(q)}　${q.host?'已有 '+(cap-q.need)+' 人，还需 '+q.need+' 人':s.notes[q.habit]}</p>
-  ${act('apply','确定条件','primary wide')}`,'filters')
+  <div class="ag-apply">${act('apply','确定条件','primary wide')}</div>`,'filters')
 }
-function editFilter(){filter={...query};filterSheet()}
-function withFilter(k,value){filter[k]=value;filter.need=Math.min(filter.need,capacity(filter)-1);filterSheet()}
+function editFilter(){Agenda.begin()}
+function withFilter(k,value){
+  const scroll=sheet.scrollTop
+  filter[k]=value;filter.need=Math.min(filter.need,capacity(filter)-1);filterSheet()
+  sheet.scrollTop=scroll
+}
 function waiting(label,caption,action){
   modal(label,`<div class="finding"><div class="pulse">${who(me(),86)}</div><b>${campus().name} · ${spec(query).name}</b><p>${caption}</p></div>${act('close','取消','secondary wide')}`,'waiting')
   pairingTimer=setTimeout(action,matchMedia('(prefers-reduced-motion:reduce)').matches?50:950)
 }
 function startSearch(){
+  if(Agenda.block(query))return
+  Agenda.ensure()
   if(!CampusStudent.attach(query))return CampusStudent.changed()
   const existing=Matching.conflict(query,db.rooms)
-  if(existing)return modal('这段时间已经有约了',`<p>今晚 ${showTime(existing)}，你有一场${spec(existing).name}约局。换个时段就可以继续匹配。</p>
+  if(existing)return modal('这段时间已经有约了',`<p>${Agenda.label(existing)} ${showTime(existing)}，你有一场${spec(existing).name}约局。换个时段就可以继续匹配。</p>
     <div class="actions">${act('room:'+existing.seed,'查看约局','secondary')+act('filters','换个时间','primary')}</div>`)
-  if(db.chosen&&query.start<db.start+db.minutes+5&&query.start+duration(query)>db.start){
-    return modal('这段时间已经约了好友',`<p>今晚 ${clock(db.start)} 已经和${people[db.chosen].name}约好同频跑。试试其他时段。</p><div class="actions">${act('hub:1','查看约定','secondary')+act('filters','换个时间','primary')}</div>`)
+  if(StudentModel.conflictFriend(query,db)){
+    return modal('这段时间已经约了好友',`<p>${Agenda.label({date:db.wishDate})} ${clock(db.start)} 已经和${people[db.chosen].name}约好同频跑。试试其他时段。</p><div class="actions">${act('hub:1','查看约定','secondary')+act('filters','换个时间','primary')}</div>`)
   }
   searchPool=Matching.search(query,schoolId,db.blocked)
   selectedPool=0
@@ -112,9 +120,9 @@ function matchSeed(){return schoolId*100+db.serial+1}
 function result(){
   if(!CampusStudent.valid(query))return CampusStudent.changed()
   if(!searchPool.length){
-    const next=slots.filter(t=>t!==query.start&&!Matching.conflict({...query,start:t},db.rooms)&&Matching.search({...query,start:t},schoolId,db.blocked).length)
+    const next=slots.filter(t=>t!==query.start&&StudentModel.canBook({...query,start:t})&&!StudentModel.conflictFriend({...query,start:t},db)&&!Matching.conflict({...query,start:t},db.rooms)&&Matching.search({...query,start:t},schoolId,db.blocked).length)
       .sort((a,b)=>Math.abs(a-query.start)-Math.abs(b-query.start))[0]
-    modal('暂时没凑齐',`<div class="empty-match">${pic('buddies')}<h3>今天 ${clock(query.start)} 的${spec(query).name}还没匹配上</h3><p>只在${schoolName()}圈内寻找，不自动放宽人数和时间。</p></div>
+    modal('暂时没凑齐',`<div class="empty-match">${pic('buddies')}<h3>${StudentModel.stamp(query)} 的${spec(query).name}还没匹配上</h3><p>只在${schoolName()}圈内寻找，不自动放宽人数和时间。</p></div>
       ${next?act('retry:'+next,'改到 '+clock(next)+' 再匹配','primary wide'):''}
       ${act('filters','修改匹配条件','link plain-run')}`)
     return
@@ -126,7 +134,7 @@ function result(){
   const count=q.host?'已有 '+known+' 人 + 新搭子 '+q.need+' 人':'已有 '+other.length+' 人，还缺 1 人'
   modal(copy,`<div class="match-ticket">
       <div class="line match-kind">${pic(s.image)}<div><h2>${s.name} · ${s.formats[q.format]}</h2><p>${schoolName()} · ${s.habits[option.habit]}</p></div></div>
-      <div class="ticket-row">${icon('Clock3',18)} 今晚 ${showTime(q)}</div>
+      <div class="ticket-row">${icon('Clock3',18)} ${Agenda.label(q)} ${showTime(q)}</div>
       <div class="ticket-row">${icon('MapPin',18)} ${venueInfo(q)[0]}<small>确认后显示集合点</small></div>
       <div class="ticket-row">${icon('UsersRound',18)} ${count}</div>
       <div class="ticket-people">${other.slice(0,5).map(o=>who(o,32)).join('')}<span>${other.length>1?other[0].label+' 等 '+other.length+' 人':other[0].label}</span></div>
@@ -137,10 +145,12 @@ function result(){
       ${act('agree',q.host?'确认组局':'确认加入','primary')}</div>`)
 }
 function agree(){
+  if(Agenda.block(query))return
   const choice=searchPool[selectedPool],q={...query}
   waiting('等待对方确认','演示中将模拟对方的选择，随时可以取消。',()=>{
     if(!CampusStudent.valid(q))return CampusStudent.changed()
-    if(Matching.conflict(q,db.rooms))return startSearch()
+    if(Agenda.block(q))return
+    if(Matching.conflict(q,db.rooms)||StudentModel.conflictFriend(q,db))return startSearch()
     const room=Matching.compose(q,schoolId,choice,matchSeed())
     db.serial++;db.rooms.unshift(room);db.read=false
     save();showHub(0);roomSheet(room.seed)
@@ -148,7 +158,7 @@ function agree(){
 }
 
 function showHub(tab){
-  hubTab=tab;intention={wish:db.wish,slot:db.slot};go(2)
+  hubTab=tab;intention={wish:db.wish,slot:db.slot,date:db.wishDate};go(2)
 }
 function activityHub(){
   const first=header('我的约局',schoolName()+' · 和本校同学约好下一次见面。',act('nav:0',icon('Plus',17)+'找搭子','secondary'))
@@ -159,18 +169,18 @@ function roomList(){
   const active=db.rooms.filter(r=>r.status==='active')
   const history=db.rooms.filter(r=>r.status!=='active')
   const friend=db.chosen?`<div class="paper event-card"><div class="line">${faces(db.team,36)}<span>${teamName(db.team)}</span></div>
-    <h2>和${people[db.chosen].name}同频跑</h2><p>今天 ${clock(db.start)} · ${ground()}</p>${act('sync','选择运动状态','secondary wide')}</div>`:''
+    <h2>和${people[db.chosen].name}同频跑</h2><p>${StudentModel.stamp({date:db.wishDate,start:db.start})} · ${ground()}</p>${act('sync','选择运动状态','secondary wide')}</div>`:''
   const card=r=>{
     const s=spec(r)
-    const label=r.status==='done'?'已结束':r.status==='left'?'已退出':r.here?'已到场':'已成局'
+    const label=r.status==='expired'?'已过期':r.status==='done'?'已结束':r.status==='left'?'已退出':r.here?'已到场':'已成局'
     return `<article class="paper event-card">
       <div class="line">${pic(s.image)}<h2>${s.name} · ${s.formats[r.format]}</h2>${wave(label,'push '+r.status)}</div>
-      <p>${icon('Clock3',17)} 今天 ${showTime(r)}</p>
+      <p>${icon('Clock3',17)} ${Agenda.label(r)} ${showTime(r)}</p>
       <p>${icon('MapPin',17)} ${venueInfo(r)[0]}</p>
       <div class="line event-foot">${who(r.members[0],30)}我的代号 · ${r.members[0].label}
-        ${r.status==='left'?'':act('room:'+r.seed,(r.status==='active'?'进入约局':'查看回忆')+icon('ChevronRight',16),'link push')}</div></article>`
+        ${r.status==='active'||r.status==='done'?act('room:'+r.seed,(r.status==='active'?'进入约局':'查看回忆')+icon('ChevronRight',16),'link push'):act('agRepeat:'+r.seed,'再约一次'+icon('ChevronRight',16),'link push')}</div></article>`
   }
-  const zero=`<div class="paper blank">${pic('buddies')}<h2>今晚，一起出门吗？</h2>
+  const zero=`<div class="paper blank">${pic('buddies')}<h2>${StudentModel.minute()<1260?'今晚':'明天'}，一起出门吗？</h2>
       <p>在本校圈子里找个跑步搭子，或给球队补个空位。</p>
       <div class="line">${sports.map((s,i)=>act('new:'+i,pic(s.image)+s.name,'secondary')).join('')}</div></div>`
   return (active.length||friend?`<div class="events">${friend}${active.map(card).join('')}</div>`:zero)+
@@ -180,9 +190,10 @@ function roomSheet(seed){
   activeSeed=seed
   const r=currentRoom()
   if(!r||r.status==='left')return dismiss()
+  if(r.status==='expired')return modal('这次约局已过期',act('agRepeat:'+seed,'再约一次','primary wide'))
   const done=r.status==='done',s=spec(r),me=r.members[0],first=r.members[r.known]
   const details=`<div class="room-summary">
-    <div class="line match-kind">${pic(s.image)}<div><h2>${s.name} · ${s.formats[r.format]}</h2><p>今晚 ${showTime(r)} · ${r.members.length} 人</p></div>${wave(done?'已结束':r.here?'已到场':'已成局','push')}</div>
+    <div class="line match-kind">${pic(s.image)}<div><h2>${s.name} · ${s.formats[r.format]}</h2><p>${Agenda.label(r)} ${showTime(r)} · ${r.members.length} 人</p></div>${wave(done?'已结束':r.here?'已到场':'已成局','push')}</div>
     <div class="ticket-row">${icon('MapPin',16)} ${placedAt(r)}</div>
     <div class="line room-code">${who(me,28)}你是<b>${me.label}</b><small>仅本局可见</small></div></div>`
   if(done){
@@ -206,9 +217,9 @@ function roomSheet(seed){
     <p class="fine">${icon('ShieldCheck',15)} 同校匿名 · 仅模拟对话，不共享实时位置</p>
     <div class="actions">
       ${r.here?act('endRoom','完成运动，去互选','primary'):act('arrive',icon('MapPin',17)+'模拟到场','secondary')}
-      ${!r.sport?act('anonSync',icon('Play',16)+'同频跑预演','primary'):''}
+      ${!r.sport?act(r.here?'trainRoom':'anonSync',icon('Play',16)+(r.here?'同频计时':'同频跑预演'),'primary'):''}
     </div>
-    <div class="exit-line">${act('safety','举报与屏蔽','link grey')+act('leave','退出约局','link grey')}</div>`,'room')
+    <div class="exit-line">${act('agCalendar','导出日历','link')+act('safety','举报与屏蔽','link grey')+act('leave','退出约局','link grey')}</div>`,'room')
   const history=$('#chat')
   history.scrollTop=history.scrollHeight
 }
@@ -245,7 +256,7 @@ function follow(i){
   const mutual=(i-r.known)%2===0
   if(mutual&&!db.friends.some(f=>f.id===m.id)){
     const nick=Matching.alias(85+schoolId,i+db.friends.length)
-    db.friends.push({...nick,id:m.id,sport:r.sport,format:r.format,venue:r.venue,habit:r.habit})
+    db.friends.push({...nick,id:m.id,sport:r.sport,format:r.format,venue:r.venue,fieldId:r.fieldId,habit:r.habit})
     save();refresh()
     modal('你们都想再约！',`<div class="friend-card">${who(nick,68)}<h2>${nick.label}</h2>
       <p>本局的「${m.label}」也选择了你。以后用搭子昵称联系，仍然不公开姓名和联系方式。</p></div>
@@ -261,21 +272,14 @@ function connections(){
     <div class="event-foot line">${act('unfriend:'+i,'移除搭子','link grey')+act('invite:'+i,'再约一次','secondary push')}</div></div>`).join('')}</div>`
 }
 let inviteFriend=-1
-function invite(i){
-  inviteFriend=i
-  const f=db.friends[i]
-  const free=slots.filter(t=>!Matching.conflict({...f,start:t},db.rooms)&&!(db.chosen&&t<db.start+db.minutes+5&&t+duration(f)>db.start))
-  modal('和'+f.label+'再约一次',`<p>${spec(f).name} · ${modeText(f)}。${capacity(f)>2?'搭子同意后，再匿名匹配剩下的同学。':'双方同意后生成双人计划。'}</p>
-    <h3>选一个时间</h3><div class="options">${free.map(t=>act('inviteAt:'+t,clock(t),'option')).join('')||'今天的时间已满了。'}</div>
-    <p class="info">本地演示会模拟搭子同意，不会向真人发送消息。</p>`)
-}
+function invite(i){Agenda.invite(i)}
 function inviteAt(start){
   const f=db.friends[inviteFriend]
-  const q={sport:f.sport,format:f.format,venue:f.venue,habit:f.habit,host:true,start,need:capacity(f)-2}
+  const q={sport:f.sport,format:f.format,venue:f.venue,habit:f.habit,host:true,start,date:Agenda.inviteDate(),fieldId:f.fieldId,need:capacity(f)-2}
   if(!CampusStudent.attach(q))return CampusStudent.changed()
   const matched=q.need?Matching.search(q,schoolId,[...db.blocked,f.id])[0]:{ids:[],habit:f.habit,area:0}
   if(!matched)return toast('这个时段其余队员还没凑齐，换个时间试试')
-  if(Matching.conflict(q,db.rooms))return
+  if(!StudentModel.canBook(q)||Matching.conflict(q,db.rooms)||StudentModel.conflictFriend(q,db))return invite(inviteFriend)
   const room=Matching.compose(q,schoolId,matched,matchSeed())
   room.known=1
   room.members[1].id=f.id
@@ -306,7 +310,8 @@ function leave(reason=-1){
   const r=currentRoom()
   if(reason>=0){
     const id=r.members[reportIndex].id
-    db.blocked.push(id);db.friends=db.friends.filter(f=>f.id!==id)
+    if(!db.blocked.includes(id))db.blocked.push(id)
+    db.friends=db.friends.filter(f=>f.id!==id)
     if(reason)db.reports.push({id,reason,room:r.seed})
   }
   if(r.status==='active'){r.status='left';r.messages=[]}
@@ -315,7 +320,7 @@ function leave(reason=-1){
 
 function roomState(){
   const room=currentRoom()
-  modal('同频跑 · 选择状态',`<p>今晚 ${clock(room.start)} 出发，${clock(room.start+20)} 集合。预演头像为模拟代号，其他同学看不到你的实际位置。</p>
+  modal('同频跑 · 选择状态',`<p>${StudentModel.stamp(room)} 出发，${clock(room.start+20)} 集合。预演头像为模拟代号，其他同学看不到你的实际位置。</p>
     <div class="efforts room-states">${profiles.map((p,i)=>act('runAs:'+i,pic(p.image)+p.name,'effort e'+i)).join('')}</div>`,'sync-sheet')
 }
 function runAs(index){
@@ -336,7 +341,7 @@ Object.assign(actions,{
   filterVenue:i=>withFilter('venue',i),
   venue:i=>{if(query.sport===2)query.format=i;else query.venue=i;query.need=Math.min(query.need,capacity(query)-1);reloadPanel()},
   minus:()=>withFilter('need',filter.need-1),plus:()=>withFilter('need',filter.need+1),
-  apply:()=>{query={...filter};dismiss();reloadPanel()},
+  apply:()=>Agenda.apply(),
   search:startSearch, retry:i=>{query.start=i;reloadPanel();startSearch()},
   swap:()=>{selectedPool=(selectedPool+1)%searchPool.length;result()},agree,
   hub:showHub,room:roomSheet,backRoom:()=>roomSheet(activeSeed),members:listMembers,

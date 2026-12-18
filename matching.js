@@ -15,7 +15,8 @@ const Matching = (() => {
     {name:'足球',verb:'踢球',image:'football',formats:['5 人制','7 人制','11 人制'],sizes:[10,14,22],minutes:60,
       habits:['休闲局','新手局','进阶局'],notes:['一起踢一会儿，轮流守门，不记比分。','欢迎第一次上场的同学，先练短传。','现场分队，记得带好护腿板。']}
   ]
-  const slots=[1080,1110,1140,1170,1200,1230,1260,1290]
+  // 晚间保留原有顺序，其他时段在筛选页分组展示
+  const slots=[1080,1110,1140,1170,1200,1230,1260,1290,390,420,450,480,540,600,690,720,750,780,900,960,990,1020,1050]
   const identities=[
     ['松果','TreePine','#09815d','#d9f5e7'],['橘子','Citrus','#cf670b','#ffebc9'],
     ['海风','Wind','#2963bd','#ddecff'],['月亮','Moon','#8353c6','#f0e6ff'],
@@ -29,7 +30,7 @@ const Matching = (() => {
   const defaults = sport=>({sport,format:0,habit:0,start:1200,host:false,need:sport===0?1:2})
   const capacity = q=>sports[q.sport].sizes[q.format]
   const duration = q=>sports[q.sport].minutes
-  const overlaps = (a,b)=>a.start<b.start+duration(b)&&b.start<a.start+duration(a)
+  const overlaps = (a,b)=>(!a.date||!b.date||a.date===b.date)&&a.start<b.start+duration(b)&&b.start<a.start+duration(a)
   const conflict = (q,rooms)=>rooms.find(r=>r.status==='active' && overlaps(q,r))
   function alias(seed,index) {
     const [label,icon,tone,bg]=identities[(seed*3+index*5)%identities.length]
@@ -39,7 +40,8 @@ const Matching = (() => {
   function fixtures() {
     const pool=[]
     schools.forEach((s,school)=>sports.forEach((sp,sport)=>{
-      for(const start of slots.slice(0,-1)){
+      for(const start of slots){
+        if(start===1290)continue
         for(const format of sp.sizes.keys()){
           const cap=sp.sizes[format]
           const alternatives=school===pilot.id&&sport!==2?2:1
@@ -72,6 +74,7 @@ const Matching = (() => {
         .map(x=>({...x,school,where:q.where,id:local(x.id),roster:x.roster?.map(local)}))
     }
     const eligible=pool.filter(x=>x.school===school && x.sport===q.sport && x.format===q.format &&
+      (!x.date||x.date===q.date) &&
       (q.where?x.where===q.where:!x.where&&(school!==pilot.id||pilot.venueIndex(x)===pilot.venueIndex(q))) &&
       x.from<=q.start && x.to>=q.start+duration(q) && x.group===!q.host && x.seats>=1 &&
       !blocked.includes(x.id) && !(x.roster||[]).some(id=>blocked.includes(id)) &&

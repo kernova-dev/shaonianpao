@@ -86,7 +86,7 @@ const CampusStudent=(()=>{
   function meet(id){
     const x=current(),f=x?.live.fields.find(v=>v.id===id&&v.open)
     if(!f){toast('场地已更新，请重新选择');return map()}
-    query={...Matching.defaults(f.sport),start:query.start,fieldId:f.id,format:f.formats[0]}
+    query={...Matching.defaults(f.sport),start:query.start,date:query.date,fieldId:f.id,format:f.formats[0]}
     if(!managed()){
       if(isLlu()&&f.sport!==2)query.venue=x.live.fields.filter(v=>v.sport===f.sport).indexOf(f)
       delete query.fieldId
@@ -132,7 +132,7 @@ const CampusStudent=(()=>{
   }
   function changed(){
     dismiss()
-    query={...Matching.defaults(query.sport),start:query.start}
+    query={...Matching.defaults(query.sport),start:query.start,date:query.date}
     reloadPanel()
     modal('场地已更新',`<p>当前校区、球场规格或开放状态发生变化，请重新选择场地。</p><div class="actions">${act('close','重新选择','secondary')+act('cmMap','查看地图','primary')}</div>`)
   }

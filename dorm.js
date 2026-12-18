@@ -36,7 +36,7 @@ const HomeTeam=(()=>{
     const isLab=!!lab()
     const groups=g.members.map((m,i)=>{
       const n=st.daily[i],self=m.id===A.studentKey(s)
-      return `<div class="d-person">${avatar(m.face,35)}<div><b>${esc(m.name)}${self?'<em>我</em>':''}</b>${bar(n/10)}</div><span>${A.km(n)} km</span>${n>=1000?icon('CircleCheck',20,'done-mark'):'<small>还差 '+Math.ceil(1000-n)+' m</small>'}</div>`
+      return `<div class="d-person">${avatar(m.face,35)}<div><b>${esc(m.name)}${self?'<em>我</em>':''}</b>${bar(n/10)}</div><span>${n>=995&&n<1000?Math.floor(n)+' m':A.km(n)+' km'}</span>${n>=1000?icon('CircleCheck',20,'done-mark'):'<small>还差 '+Math.ceil(1000-n)+' m</small>'}</div>`
     }).join('')
     const weekStart=A.shift(g.date,-A.weekday(g.date))
     const week=Array.from({length:7},(_,j)=>{
@@ -50,13 +50,13 @@ const HomeTeam=(()=>{
       <div class="d-house">
         ${K.stage(g,st)}
         <div class="pet-tag">${act('dRename',esc(g.pet)+icon('PencilLine',14))}</div>
-        <div class="pet-say">${g.alive?(st.ok?'我们去吹吹风吧！':st.hp>=55?'等一位室友一起出发':'今天谁陪我跑呀？'):'再坚持 '+(3-g.rebirth)+' 天就能重生'}</div>
+        <div class="pet-say">${g.alive?(st.ok?'我们去吹吹风吧！':st.hp>=55?'等一位室友一起出发':'今天谁陪我跑呀？'):st.ok?(g.rebirth===2?'今天结算后就能重生':'今天达标啦，继续加油'):'再坚持 '+(3-g.rebirth)+' 天就能重生'}</div>
         <div class="pet-edit">${act('dLook:0',icon('Palette',18)+'装扮')+act('dLook:2',icon('House',18)+'家园')}</div>
         <div class="d-health"><div class="line"><h2>${icon('HeartPulse',19)} ${st.mood}</h2><b class="push">${g.alive?'健康值 '+st.hp+' / 100':'重生 '+g.rebirth+' / 3 天'}</b></div>
           ${bar(g.alive?st.hp:g.rebirth*100/3,!g.alive?'dim':'')}
-          <p>今日宿舍跑量 <b>${A.km(st.total)} km</b>　·　${g.alive?line(g,st):st.ok?'今日已达标，等待日结':'今天仍需两人各跑满 1 km'}</p></div>
+          <p>今日宿舍跑量 <b>${A.km(st.total)} km</b>　·　${!g.alive&&st.ok?'今日已达标，等待日结':!g.alive?'还差 '+(2-st.count)+' 人各满 1 km':line(g,st)}</p></div>
       </div>
-      ${isLab?'':`<div class="d-row">${act('sync',icon('UsersRound',17)+'宿舍同频跑','secondary')+act('nav:5',icon('Play',17,'solid')+'去跑步','primary')}</div>`}
+      ${isLab?'':`<div class="d-row">${act('sync',icon('UsersRound',17)+'同频跑计划','secondary')+act('nav:5',icon('Play',17,'solid')+'去跑步','primary')}</div>`}
       <div class="d-card"><div class="line"><h2>今日运动</h2><small class="push">${st.count} 人满 1 km</small></div>${groups}
       ${!isLab?`<div class="line dorm-links">${act('dManage',icon('UserRoundPlus',15)+'邀请室友','link')+act('dLab',icon('CalendarDays',15)+'试算死亡与重生','link push')}</div>`:''}</div>
       <div class="d-card">

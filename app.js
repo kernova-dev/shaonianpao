@@ -117,6 +117,7 @@ function go(n) {
   window.scrollTo(0,0)
 }
 function render() {
+  Agenda.ensure()
   document.documentElement.classList.toggle('llu',isLlu())
   const navId=page===3?6:[1,4].includes(page)?7:page
   $('#app').innerHTML=`<header class="mast"><div class="wrap bar">
@@ -130,11 +131,13 @@ function render() {
   <main class="wrap">${[home,explore,activityHub,island,archive,Running.home,HomeTeam.pageView,Student.mine][page]()}</main>`
 }
 function home(){
+  const upcoming=Agenda.next(),minute=StudentModel.minute()
+  const hello=minute<360?'天还没亮，':minute<660?(isLlu()?'吕院的清晨，':'晨光正好，'):minute<1020?'课间歇一歇，':minute<1320?(isLlu()?'吕院的晚风，':'傍晚的风不错，'):'今天辛苦了，'
   return `<section class="hero">
     <picture><source media="(max-width:570px)" srcset="${img(schoolPicture('sports-mobile'))}">${pic(schoolPicture('sports'),'scene',isLlu()?'吕梁学院逸夫图书馆与田径场主题插画':'跑步和打球的同学在傍晚的校园操场相遇')}</picture>
     <div class="hero-copy">
       <div class="today">${Student.today()}</div>
-      <h1>${isLlu()?'吕院的晚风，':'傍晚的风不错，'}<br>${isLlu()?'陪你跑':'一起去'}<span>${isLlu()?'两圈':'操场'}<svg viewBox="0 0 178 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q72 -2 171 8Q119 6 57 17" fill="none" stroke="#ffb632" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></span>${isLlu()?'。':'吧！'}</h1>
+      <h1>${hello}<br>${minute<360||minute>=1320?'早点':'要不要跑'}<span>${minute<360||minute>=1320?'休息':'两圈'}<svg viewBox="0 0 178 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q72 -2 171 8Q119 6 57 17" fill="none" stroke="#ffb632" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></span>${minute<360||minute>=1320?'吧。':'？'}</h1>
       <div class="hero-actions">
         ${act('nav:5',icon('Play',18,'solid')+(Running.draft()?'继续跑步':'开始跑步'),'primary')}
         ${act('sync',icon('UsersRound',21)+'同频跑','glass')}
@@ -142,9 +145,10 @@ function home(){
     </div>
   </section>
   <div class="deck">
-    ${CampusStudent.strip()}
+    ${upcoming||CampusStudent.strip()}
     <div class="y-tiles">${Student.campusTile()}${HomeTeam.tile()}</div>
     ${matchPanel()}
+    ${upcoming?CampusStudent.strip():''}
     ${Student.extras()}
   </div>`
 }
@@ -156,7 +160,7 @@ function openSync(){
       </div>
       <button class="team-line" data-act="setup" aria-label="设置同频跑队友和时间">
         ${faces(db.team,36)}<b>${teamName(db.team)}</b>
-        <span class="team-info">${icon('Clock3',16)}今晚 ${clock(db.start)}<span class="dot">·</span>${db.minutes+together} 分钟</span>
+        <span class="team-info">${icon('Clock3',16)}${Agenda.syncDay()} ${clock(db.start)}<span class="dot">·</span>${db.minutes+together} 分钟</span>
         <span class="team-info place">${icon('MapPin',16)}${ground()}</span>
         <span class="edit push">${icon('PencilLine',17)}</span>
       </button>
@@ -171,7 +175,7 @@ function shortcuts(){
       <button class="feature wish" data-act="hub:1">
         ${pic('buddies','birds')}
         <h2>有人去，我就去</h2>
-        <p>${db.chosen?'今晚 '+clock(db.start)+'，'+ground()+'见':db.wish<0?'彼此都想去，才会收到提醒':intents[db.wish]}</p>
+        <p>${db.chosen?Agenda.syncDay()+' '+clock(db.start)+'，'+ground()+'见':db.wish<0?'彼此都想去，才会收到提醒':intents[db.wish]}</p>
         <strong>${db.wish<0?'选择意愿':db.chosen?'查看约定':'查看意愿'} ${icon('ChevronRight',16)}</strong>
       </button>
       <button class="feature discover island-entry" data-act="nav:3">
@@ -185,33 +189,34 @@ function shortcuts(){
 function updateTarget(){
   const {goal}=plan(db)[0]
   $('#target').innerHTML=`<div class="target-text">${icon('Flag',19)}<span>预计${db.profile===0?'走':db.profile===1?'跑走':'跑'} <b>${goal}</b> 圈<span class="sep">+</span>一起走 <b>1</b> 圈</span></div>
-    ${act('preview',icon('CirclePlay',20)+'预演同频跑','primary preview-btn')}`
+    <div class="tr-actions">${act('preview',icon('CirclePlay',18)+'预演同频跑','secondary preview-btn')+act('trainSync',icon('Timer',18)+'开始计时','primary')}</div>`
 }
 function how() {
   modal('同频跑怎么玩？',`<div class="intro-art">${pic(schoolPicture())}</div>
     <div class="steps">
-      <div><b>一起出发</b><p>选好室友和出发时间。今晚 ${clock(db.start)}，${ground()}白线见。</p></div>
+      <div><b>一起出发</b><p>选好室友和出发时间。${Agenda.syncDay()} ${clock(db.start)}，${ground()}白线见。</p></div>
       <div><b>各自跑，累了随时少一圈</b><p>${db.minutes} 分钟里，各自按状态跑或走。一圈按 400 米估算，余下时间留给慢走和休息。</p></div>
       <div><b>最后一圈，一起走</b><p>${clock(db.start+db.minutes)} 回到白线，留 5 分钟一起走完最后一圈。</p></div>
-    </div><p class="fine">此处为校园跑道预演，头像位置由圈数推算，不读取定位。</p>
+    </div><p class="fine">预演按圈数推算头像位置。选择计时后才记录个人运动，户外定位跑需要定位授权。</p>
     ${act('preview','试试预演','primary wide')}`)
 }
 function setup(){
   const times=[1110,1140,1170,1200,1230,1260]
   modal('同频跑安排',`<p class="muted">${campus().name}${ground()} · 每圈 400 米</p>
     <h3>一起出发的人</h3><div class="team-edit">${people.map((p,i)=>act('person:'+i,avatar(i,45)+(i?p.name:'我'),'option '+selected(draft.team.includes(i)), i===0?'disabled':pressed(draft.team.includes(i)))).join('')}</div>
-    <h3>今晚几点出发？</h3><div class="options">${times.map(x=>act('time:'+x,clock(x),'option '+selected(draft.start===x),pressed(draft.start===x))).join('')}</div>
+    <h3>计划几点出发？</h3><div class="options">${times.map(x=>act('time:'+x,clock(x),'option '+selected(draft.start===x),pressed(draft.start===x))).join('')}</div>
     <h3>自由活动时长</h3><div class="options">${[15,20,25].map(x=>act('duration:'+x,x+' 分钟','option '+selected(draft.minutes===x),pressed(draft.minutes===x))).join('')}</div>
-    <p class="info">${icon('Flag',18)} ${clock(draft.start+draft.minutes)} 集合，再一起走 5 分钟</p>
+    <p class="info">${icon('Flag',18)} ${StudentModel.dayName(db.chosen?db.wishDate:StudentModel.appointmentDate(draft.start))} ${clock(draft.start+draft.minutes)} 集合，再一起走 5 分钟</p>
+    <p class="fine">${db.chosen?'已确认的好友约定需先取消才可更改。':'这里设置本机预演计划。开始计时按实际出发时刻计算，不会自动邀请同学。'}</p>
     ${act('arrange','保存安排','primary wide',draft.team.length<2?'disabled':'')}`,'settings')
 }
 function messages(){
   db.read=true; save(); refresh()
   const current=db.rooms.filter(r=>r.status==='active')
-  modal('消息提醒',`<div class="feed">${current.map(r=>act('room:'+r.seed,icon('CalendarCheck',22)+`<div><b>${spec(r).name}约局已成局</b><p>${showTime(r)} · ${venueInfo(r)[0]}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')}
-    <div class="notice">${icon('Clock3',24)}<div><b>${db.chosen?'好友约定':'同频跑示例'} · ${teamName(db.team)}</b><p>${clock(db.start)} ${ground()}白线出发，${clock(db.start+db.minutes)} 回来集合。最后一圈一起走。</p></div></div>
+  modal('消息提醒',`<div class="feed">${Review.notices()}${current.map(r=>act('room:'+r.seed,icon('CalendarCheck',22)+`<div><b>${spec(r).name}约局已成局</b><p>${Agenda.label(r)} ${showTime(r)} · ${venueInfo(r)[0]}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')}
+    <div class="notice">${icon('Clock3',24)}<div><b>${db.chosen?'好友约定':'同频跑示例'} · ${teamName(db.team)}</b><p>${Agenda.syncDay()} ${clock(db.start)} ${ground()}白线出发，${clock(db.start+db.minutes)} 回来集合。最后一圈一起走。</p></div></div>
     <div class="notice">${icon('TreePalm',24)}<div><b>共建小岛</b><p>小岛还剩 ${db.leaves} 片叶子。散步和跑步都能为小岛添绿。</p></div></div></div>
-    ${act('preview','预演今晚的同频跑','primary wide')}`)
+    ${act('preview','预演同频跑','primary wide')}`)
 }
 function profile(){
   modal('我的少年跑',`${Student.identity()}
@@ -279,21 +284,20 @@ function buddies(){
   let result=`<h2>等一个同样想出门的人</h2><p>只有你和好友的意愿、时段都合适，才会互相提醒。其他人看不到你的选择。</p>`
   if(w>=0){
     if(partner){
-      result=`<h2>今晚，${ground()}见</h2><p>你和${people[partner].name}约好 ${clock(db.start)} 出发，${clock(db.start+db.minutes)} 在白线集合。</p>
+      result=`<h2>${Agenda.syncDay()}，${ground()}见</h2><p>你和${people[partner].name}约好 ${clock(db.start)} 出发，${clock(db.start+db.minutes)} 在白线集合。</p>
       ${act('sync','去选运动状态','primary wide')}`
     } else if(pals.length){
-      result=`<h2>刚好，${pals.length===1?people[pals[0].id].name:'大家'}也想去！</h2><p>今晚 ${clock(db.slot)} — ${clock(db.slot+30)} 都有空</p>
+      result=`<h2>刚好，${pals.length===1?people[pals[0].id].name:'大家'}也想去！</h2><p>${StudentModel.stamp({date:db.wishDate,start:db.slot})} — ${clock(db.slot+30)} 都有空</p>
         <div class="matches">${pals.map(p=>`<div class="line">${avatar(p.id,38)}<b>${people[p.id].name}</b>${act('pair:'+p.id,'一起出发','secondary push')}</div>`).join('')}</div>`
     } else result=`<h2>暂时还没碰上</h2><p>意愿会安静地留在这里。可以换个时间，也可以今天自己走走。</p>${act('mood','试试情绪跑','secondary')}`
     result+=act('cancelWish',partner?'取消约定':'撤回意愿','link grey retract')
   }
   return `<div class="split pals">
       <section class="paper detail">
-        <h2>今晚，你想怎么过？</h2>
+        <h2>你想怎么过？</h2>
         <div class="intent">${intents.map((name,i)=>act('wish:'+i,icon(wishIcons[i])+name+icon(draft.wish===i?'CircleCheck':'Circle',20,'push'),'option '+selected(draft.wish===i),pressed(draft.wish===i))).join('')}</div>
-        <h3>选一段空闲时间</h3>
-        <div class="options times">${[1140,1200,1260].map(t=>act('slot:'+t,clock(t)+' – '+clock(t+30),'option '+selected(draft.slot===t),pressed(draft.slot===t))).join('')}</div>
-        ${act('match',w===-1?'留下今晚的意愿':'更新我的意愿','primary wide',draft.wish<0?'disabled':'')}
+        ${Agenda.wish()}
+        ${act('match',w===-1?'留下意愿':'更新我的意愿','primary wide',draft.wish<0?'disabled':'')}
       </section>
       <section class="paper match-result">
         ${pic('buddies','friends')}
@@ -320,31 +324,20 @@ function island(){
       </section></div>
       <div class="paper unlock"><div class="line">${icon('Sprout',26)}<div><h3>每次出门，都有收获</h3><p>完成跑走 +10 叶，与室友同频 +5 叶，首次点亮地标 +5 叶。休息不扣叶子。</p></div></div>${act('nav:0','去运动','secondary')}</div>`
 }
-const firsts=[
-  ['2023.09.08','第一次在校园跑步',isLlu()?'从文华苑跑到田径场，绕了一圈，回怡丁轩吃晚饭。':'从宿舍园到操场，绕了一圈就去吃了晚饭。','Flag'],
-  ['2024.04.16','第一次跑完三公里','小唐在白线旁等我，手里拿着两瓶水。','Trophy'],
-  ['2025.10.20','第一次和室友夜跑','跑完没人急着回去，我们在看台上聊到熄灯前。','Moon'],
-  ['2026.09.01','大四的第一个傍晚','开学第一天，大家说好毕业前再多走几圈。','Sunset']
-]
-const totalKm=()=>(486.7+db.logs.reduce((sum,l)=>sum+l.km,0)).toFixed(1)
+const totalKm=()=>RunStats.km(RunStats.combine(Running.records()).meters)
 function archive(){
   const count=db.logs.length
-  let items=''
-  if(journal===0)items=firsts.slice().reverse().map(([date,title,note,sym])=>`<div class="moment"><span>${icon(sym,19)}</span><div><small>${date}</small><h3>${title}</h3><p>${note}</p></div></div>`).join('')
+  let items=Journal.milestones()
   if(journal===1)items=db.lit.map(i=>`<div class="moment"><span>${icon('Award',20)}</span><div><small>${landmarks[i].name}</small><h3>${landmarks[i].badge}</h3></div></div>`).join('')+
     (db.lit.length===6?'<div class="moment"><span>'+icon('Trophy')+'</span><h3>绕学校一周的人</h3></div>':'')
   return header('青春档案','今天的记录，毕业时的回忆。',act('album',icon('BookOpen',18)+'四年纪念册','secondary'))+
-    Running.summary()+`<div class="memory-banner">
-      ${pic(schoolPicture(),'scene')}<div><small>2023 年入学　/　${campus().name}</small><h2>在这里走过的路</h2>
-        <div class="stats"><div><strong>${totalKm()}</strong> 公里</div><div><strong>${126+count}</strong> 次出发</div><div><strong>${db.lit.length}</strong> 个地标</div></div>
-        <span>校园示例与预演 · 不计入个人跑量</span>
-      </div>
-    </div>
+    Journal.banner()+`
     <div class="split journal">
       <section class="paper detail diary">
         <div class="line"><h2>运动日记</h2>${act('report','学期报告'+icon('ChevronRight',15),'link push')}</div>
-        <p class="fine">${icon('LockKeyhole',14)} 心情和日记仅自己可见</p>
-        ${count===0?`<div class="no-log">${pic('shoe')}<h3>今天想留下点什么？</h3><p>完成一次预演，记下出门前后的心情。</p>${act('nav:0','去操场','secondary')}</div>`:
+        <p class="fine">${icon('LockKeyhole',14)} 仅在本机保存，心情和日记仅自己可见</p>
+        ${Journal.entries()}
+        ${count===0?'':'<h3 class="j-sim">预演日记 · 不计入个人跑量</h3>'+
           db.logs.map((l,i)=>`<div class="entry"><div class="line"><b>${esc(l.name)}</b><small class="push">${esc((l.date||Academy.day()).slice(5).replace('-','.'))} · ${clock(l.start)}</small></div>
             <p>${l.km.toFixed(1)} km　${l.minutes} 分钟　${esc(l.before)} → ${esc(l.after)}</p>
             ${l.note?`<p class="entry-note">${esc(l.note)}</p>`:''}
@@ -354,22 +347,14 @@ function archive(){
         <div class="timeline">${items}</div></section>
     </div>`
 }
-function report(album) {
-  const km=(22.4+db.logs.reduce((sum,l)=>sum+l.km,0)).toFixed(1)
-  modal(album?'大学四年纪念册':'大四 · 秋季学期报告',`<div class="intro-art">${pic(schoolPicture())}</div><div class="letter">
-    ${album?`<h2>${campus().name}，少年跑。</h2><p>从 2023 年的秋天起，你在这里走过 ${totalKm()} 公里，和 12 位朋友一起运动过。</p>
-      <p>还记得第一次在学校跑步吗？那天，你从${isLlu()?'文华苑':'宿舍园'}走到了${ground()}。现在，地图上有了 ${db.lit.length} 个熟悉的地方。</p>
-      <p>${db.logs.length?'最近一次出门，你用 '+esc(db.logs[0].name)+' 留下了 '+db.logs[0].km.toFixed(1)+' 公里的足迹。':'毕业前，记得再约一次室友，去走最后一圈。'}</p>`:
-    `<h2>这是你的第七个学期</h2><p>这一学期，你出门 ${8+db.logs.length} 次，总共走过 ${km} 公里。有 ${2+db.logs.filter(l=>l.group).length} 次，身边还有同学。</p><p>${db.logs.length?'最近你记下的心情是「'+esc(db.logs[0].after)+'」。':'最熟悉的地方依旧是'+ground()+'。'}</p>`}
-    <p class="fine">演示档案含预置历史，最新记录来自本机。</p></div>${act('close','收好这段回忆','primary wide')}`)
-}
+function report(album){Journal.report(album)}
 
 const moods=[
   ['有点焦虑','放空跑','Wind','隐藏配速，听听自己的脚步。',15,2],
-  ['心情很好','自由跑','Sun','沿一条校园路线，试着点亮新地标。',16,2.4],
+  ['心情很好','自由跑','Sun','随心选择路线，预演可以点亮新地标。',16,2.4],
   ['学累了','课间跑','Coffee','留 12 分钟给自己，回来再翻下一页。',12,1.2],
   ['不想社交','独处跑','Headphones','只留自己的计时，运动中不显示社交提醒。',15,2],
-  ['想挑战自己','突破跑','Zap','试着用 19 分钟完成 3 公里，上次用时 20 分钟。',19,3],
+  ['想挑战自己','突破跑','Zap','试着用 19 分钟完成 3 公里，量力而行。',19,3],
   ['单纯想出门','散步模式','Leaf','没有距离目标，跟着脚步慢慢走。',15,1.2]
 ]
 let moodIndex=0, soloMinutes=20
@@ -377,7 +362,7 @@ function moodPicker(){
   modal('今天心情怎么样？',`<p class="muted">选个状态，给自己一点出门的时间。</p>
     <div class="moods">${moods.map(([name,mode,sym],i)=>act('feeling:'+i,icon(sym,24)+`<div><b>${name}</b><small>${mode}</small></div>`,'option '+selected(i===moodIndex),pressed(i===moodIndex))).join('')}</div>
     <p class="info">${moods[moodIndex][3]}</p>
-    ${act('moodGo','体验'+moods[moodIndex][1],'primary wide')}
+    <div class="tr-actions">${act('moodGo','预演'+moods[moodIndex][1],'secondary')+act('trainMood',icon('Timer',18)+'开始计时','primary')}</div>
     ${act('solo','按时长开始单人跑'+icon('ChevronRight',16),'link plain-run')}`)
 }
 function soloSetup(){
@@ -559,32 +544,37 @@ function postcard(i){
   const log=db.logs[i]
   modal('运动明信片',`<div class="postcard">
     ${pic(schoolPicture(),'photo')}
-    <div><small>${campus().name}　·　${Academy.day().replaceAll('-','.')} </small>
-      <h2>${log.group?'最后一圈，我们一起走。':'又收集了一个校园傍晚。'}</h2>
-      <p>${log.place||landmarks[log.site].name}　/　${log.km.toFixed(2)} km　/　${log.minutes} 分钟</p>
+    <div><small>${esc(campus().name)}　·　${(log.date||Academy.day()).replaceAll('-','.')} · 预演</small>
+      <h2>${log.group?'最后一圈，我们一起走。':'又收集了一段校园时光。'}</h2>
+      <p>${esc(log.place||landmarks[log.site].name)}　/　${log.km.toFixed(2)} km　/　${log.minutes} 分钟</p>
       <div class="post-sign"><img src="assets/logo.svg" alt="">少年跑</div>
     </div></div>
     <p class="fine">${icon('Lock',14)} 明信片不含心情、私密日记或好友信息</p>
     <div class="actions">${(log.roomSeed?act('room:'+log.roomSeed,'搭子互选','secondary'):act('nav:4','我的档案','secondary'))+act('download:'+i,icon('Download',18)+'保存图片','primary')}</div>`)
 }
 async function download(i){
-  const log=db.logs[i], canvas=document.createElement('canvas')
+  const log=db.logs[i]
+  return drawCard(log.date||Academy.day(),log.group?'最后一圈，我们一起走。':'又收集了一段校园时光。',
+    (log.place||landmarks[log.site].name)+'　/　'+log.km.toFixed(2)+' km　/　'+log.minutes+' 分钟',true)
+}
+async function drawCard(date,headline,description,preview=false){
+  const canvas=document.createElement('canvas')
   canvas.width=1200;canvas.height=920
   const ctx=canvas.getContext('2d')
   ctx.fillStyle='#fffdf1';ctx.fillRect(0,0,1200,920)
   const hero=new Image()
   hero.src=(isLlu()?window.lluPostcardImage:window.postcardImage)||img(schoolPicture())
-  await hero.decode()
+  try{await hero.decode()}catch{return toast('插画加载失败，请稍后再试')}
   const imageHeight=hero.width/3
   if(isLlu())ctx.drawImage(hero,0,hero.height-imageHeight,hero.width,imageHeight,0,0,1200,400)
   else ctx.drawImage(hero,0,0,1200,400)
   function write(line,y,size,color,bold=false){
     ctx.fillStyle=color;ctx.font=(bold?'bold ':'')+size+'px "Noto Sans SC", "Microsoft YaHei", sans-serif'
-    ctx.fillText(line,72,y)
+    ctx.fillText(line,72,y,1050)
   }
-  write(campus().name+'　·　'+Academy.day().replaceAll('-','.'),505,32,'#587566')
-  write(log.group?'最后一圈，我们一起走。':'又收集了一个校园傍晚。',620,68,'#103c2c',true)
-  write((log.place||landmarks[log.site].name)+'　/　'+log.km.toFixed(2)+' km　/　'+log.minutes+' 分钟',715,40,'#247751')
+  write(campus().name+'　·　'+date.replaceAll('-','.')+(preview?'　·　预演':''),505,32,'#587566')
+  write(headline,620,68,'#103c2c',true)
+  write(description,715,40,'#247751')
   write('少年跑',850,43,'#009b62',true)
   const a=document.createElement('a')
   a.href=canvas.toDataURL('image/png');a.download='少年跑-运动明信片.png';a.click()
@@ -596,8 +586,11 @@ function editPlan(){
 }
 function setWish(){
   const draft=intention
-  if(db.wish!==draft.wish || db.slot!==draft.slot){
-    if(db.chosen) resetTeam()
+  const date=draft.date||db.wishDate||StudentModel.appointmentDate(draft.slot)
+  if(!StudentModel.canBook({date,start:draft.slot}))return toast('这个时段已过，请重选日期')
+  if(db.wish!==draft.wish || db.slot!==draft.slot||db.wishDate!==date){
+    if(db.chosen)return toast('请先取消已有约定，再更新意愿')
+    db.wishDate=draft.date=date
     db.wish=draft.wish; db.slot=draft.slot
   }
   save();refresh()
@@ -608,7 +601,8 @@ function resetTeam(){
 }
 function pair(i){
   if(!match(db.wish,db.slot).some(p=>p.id===i)) return
-  if(Matching.conflict({sport:0,start:db.slot},db.rooms))return toast('这段时间已有约局，请换个时段')
+  if(!StudentModel.canBook({date:db.wishDate,start:db.slot}))return toast('该时段已过，请重选日期')
+  if(Matching.conflict({sport:0,start:db.slot,date:db.wishDate},db.rooms))return toast('这段时间已有约局，请换个时段')
   db.chosen=i; db.team=[0,i]; db.minutes=20;db.start=db.slot
   if(db.wish===1)db.profile=0
   if(db.wish===4||db.wish===3)db.profile=2
@@ -626,10 +620,11 @@ function guide(){
     <div><b>试跑与达标</b><p>点首页「体验试跑」，选${isLlu()?'田径场':'操场'}环跑，开始后点「跑到目标」。点右上角标记可看每项条件。结束并保存后可以对比个人和校园跑里程。</p></div>
     <div><b>和室友养猫</b><p>进入「宿舍」装扮宠物和家园。点「试算死亡与重生」，先试不足两人，再尝试连续三天达标。</p></div>
     <div><b>从教师端看成绩</b><p>在「我的」打开教师工作台，注册演示账号或一键体验。导入虚构名册、设置标准、标记有效区域并导出成绩。两端仅在同一浏览器里联动。</p></div>
-    <div><b>记录一次跑步</b><p>首页点「开始跑步」，用操场模式记圈、暂停、结束并保存。到「跑步记录」查看里程和每圈配速。</p></div>
+    <div><b>记录一次跑步</b><p>首页点「开始跑步」，选择手动记圈、暂停、结束并保存。到「跑步记录」查看里程和每圈配速。</p></div>
+    <div><b>备考和复核</b><p>「跑步 → 体测备考」可自测 800 米或 1000 米。校园跑未达标，可在该次明细提交复核，到教师端「成绩复核」回复。</p></div>
     <div><b>替球局补两位同学</b><p>首页选篮球、组局缺人，试试 3 对 3 缺 2 人。确认匹配后，用本局代号打个招呼。</p></div>
     <div><b>先运动，再决定要不要认识</b><p>模拟到场、完成运动，选一位想再约的同学。只有互选才会建立搭子关系。</p></div>
-    <div><b>试试宿舍同频跑</b><p>点首页「同频跑」，切换个人状态。预演时减一圈，跳到集合，四人一起走完最后一圈。</p></div>
+    <div><b>试试宿舍同频跑</b><p>点首页「同频跑」，切换个人状态。可先预演，再选「开始计时」记录运动。减一圈不会推迟集合时间。</p></div>
   </div><p class="fine">只有主动开启户外定位跑时申请 GPS。点右上角「···」可重置社交与探索演示，个人跑步记录保留。</p>${act('nav:0','去试试看','primary wide')}`)
 }
 const actions={
@@ -644,9 +639,9 @@ const actions={
   duration:i=>{draft.minutes=i;setup()},
   arrange:()=>{
     if(draft.team.length<2)return
-    if(db.chosen && (draft.team.length!==2||!draft.team.includes(db.chosen)||draft.start!==db.start)) db.chosen=null
+    if(db.chosen&&(draft.team.length!==2||!draft.team.includes(db.chosen)||draft.start!==db.start||draft.minutes!==db.minutes))return toast('请先在好友意愿中取消原约定，再修改安排')
     Object.assign(db,draft);save();dismiss()
-    refresh();openSync();toast('安排已保存，今晚 '+clock(db.start)+' 见')
+    refresh();openSync();toast('安排已保存，'+Agenda.syncDay()+' '+clock(db.start)+' 见')
   },
   preview, playback:()=>seek(game.t===game.total?0:game.t,!game.playing), less:decrease, next,
   solo:soloSetup,soloTime:i=>{soloMinutes=i;soloSetup()},soloGo:()=>solo(),
@@ -659,7 +654,7 @@ const actions={
   wish:i=>{intention.wish=i;refresh()}, slot:i=>{intention.slot=i;refresh()},match:setWish, pair,
   cancelWish:()=>{
     if(db.chosen)resetTeam()
-    intention.wish=db.wish=-1;save();refresh();toast('意愿已撤回')
+    intention.date=db.wishDate='';intention.wish=db.wish=-1;save();refresh();toast('意愿已撤回')
   },
   spot:i=>{focusLandmark=i;refresh()},build,journal:i=>{journal=i;refresh()},
   album:()=>report(true), report:()=>report(false),
@@ -672,6 +667,9 @@ document.addEventListener('click',e=>{
   clearTimeout(toastTimer)
   $('#toast').classList.remove('show')
   const [name,value]=btn.dataset.act.split(':')
+  if(['say','arrive','endRoom','members','anonSync','trainRoom','agCalendar'].includes(name)&&Agenda.ensure()&&currentRoom()?.status!=='active'){
+    showHub(0);toast('约局已过期，可以重新选时间');return
+  }
   actions[name](/^\d+$/.test(value)?Number(value):value,btn)
 })
 document.addEventListener('input',e=>{

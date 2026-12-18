@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="campus-guide.css">
   <link rel="stylesheet" href="campus-manager.css">
   <link rel="stylesheet" href="map-live.css">
+  <link rel="stylesheet" href="student-flow.css">
 </head>
 <body>
   <div id="app"><div style="min-height:72vh;display:grid;place-content:center;justify-items:center;gap:14px;color:#00885a;font-weight:700">
@@ -53,6 +54,7 @@
   <script src="cat.js"></script>
   <script src="precision.js"></script>
   <script src="run-model.js"></script>
+  <script src="student-model.js"></script>
   <script src="app.js"></script>
   <script src="running.js"></script>
   <script src="routes.js"></script>
@@ -68,6 +70,10 @@
   <script src="campus-admin.js"></script>
   <script src="map-teacher.js"></script>
   <script src="map-student.js"></script>
+  <script src="agenda.js"></script>
+  <script src="training.js"></script>
+  <script src="journal.js"></script>
+  <script src="review.js"></script>
   <script src="phone.js"></script>
 </body>
 </html>

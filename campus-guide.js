@@ -87,7 +87,7 @@ const CampusGuide=(()=>{
     lluMeet:n=>{
       if(CampusStudent.managed())return CampusStudent.map()
       const sport=Math.floor(n/10),v=n%10
-      query={...Matching.defaults(sport),start:query.start,venue:v,format:sport===2?v:0}
+      query={...Matching.defaults(sport),start:query.start,date:query.date,venue:v,format:sport===2?v:0}
       go(0);$('#matchPanel').scrollIntoView({block:'center'})
     }
   })

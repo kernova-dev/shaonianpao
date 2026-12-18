@@ -159,7 +159,8 @@ const Race=(()=>{
     $('#trialElapsed').textContent=RunStats.displayTime(run.seconds*1000)
     $('#trialAvg').textContent=result.pace?A.mmss(Math.round(result.pace)):'—'
     $('#trialPct').textContent=Math.floor(result.ratio*100+1e-7)+'%'
-    $('#trialBadge').innerHTML=tag(result.pass,result.pass?'校园跑达标':'未达标')
+    const title=result.pass?'校园跑达标':'未达标'
+    if($('#trialBadge').textContent!==title)$('#trialBadge').innerHTML=tag(result.pass,title)
     $('#trialToggle').innerHTML=icon(pause?'Play':'Pause',21,'solid')+(pause?'继续':'暂停')
     $('#trialRate').textContent=pause?'已暂停':'60 倍速演示'
     $('#simCheck').className=result.pass?'ok':''
@@ -240,14 +241,16 @@ const Race=(()=>{
       ${r.simulated?makeMap(r.rule,r.route,true)+`<div class="replay-box"><div class="line">拖动回看模拟路线<b class="push" id="trialScrubText"></b></div>
         <input type="range" id="trialScrub" aria-label="回看模拟路线" min="0" step="any" max="${r.meters}" value="${r.meters}"></div>`:''}
       <div class="sim-stats"><div><b>${RunStats.displayTime(r.seconds*1000)}</b><small>运动时长</small></div><div><b>${A.mmss(Math.round(r.seconds*1000/r.meters))}</b><small>配速 / km</small></div><div><b>${Math.floor(100*r.inside/r.meters+1e-7)}%</b><small>区域内</small></div></div>
-      ${steps(r.rule,r)}<p class="race-fine">${r.pass?r.status==='done'?'演示成绩已同步到本浏览器的教师工作台。':'已在本地保存，后台排队中。离开页面不会丢失本次演示结果。':'本次已计入个人运动，未计入校园跑成绩。'}</p></div>
+      ${steps(r.rule,r)}<p class="race-fine">${r.pass?r.status==='done'?'演示成绩已同步到本浏览器的教师工作台。':'已在本地保存，后台排队中。离开页面不会丢失本次演示结果。':'本次未计入校园跑成绩。'}</p></div>
+      ${Review.link(r)}
       <div class="actions">${control('raceLog','全部明细')+act('nav:6','去看宠物','primary')}</div>
       ${act('faculty','进入教师工作台'+icon('ArrowUpRight',16),'link wide')}`,'history-page')
     replay(r)
   }
   function updateReceipt(){
     if($('#runReceipt')&&!sheet.open){
-      const s=data(),r=s.runs.find(r=>r.id===receipt)
+      const s=data(),r=s.runs.find(r=>r.id===receipt&&r.number===me(s))
+      if(r&&$('#rvStatus')&&$('#rvStatus').dataset.state!==Review.status(r))$('#rvStatus').outerHTML=Review.link(r)
       if(r&&r.status!==$('#runReceipt').dataset.status){
         $('#runReceipt').dataset.status=r.status
         $('#runReceipt .line small.push').textContent=(r.simulated?'模拟跑':'实跑')+' · '+status(r)
@@ -260,8 +263,8 @@ const Race=(()=>{
     const s=data(),rows=s.runs.filter(x=>x.number===me(s)),v=A.metrics(s,me(s)),total=rows.reduce((n,r)=>n+r.meters,0)
     viewer(`${top('校园跑记录','nav:7')}<div class="r-card" id="schoolLog"><h2>我的学期进度</h2>
      <div class="grade-money"><div><b>${v.times} / ${s.rule.quota}</b><small>已入账次数</small></div><div><b>${A.km(v.meters)}</b><small>学期有效公里</small></div></div>${bar(v.times,s.rule.quota)}
-     <p class="race-fine">含本学期模拟历史。下方本机记录中，个人运动 ${A.km(total)} km，已计入校园跑 ${A.km(rows.reduce((n,r)=>n+(r.pass&&r.status==='done'?r.meters:0),0))} km。</p></div>
-     <div class="r-feed">${rows.map(r=>act('raceDetail:'+r.id,`<span class="mini-sport">${icon(r.pass?'Flag':'Activity',20)}</span><span><b>${A.km(r.meters)} km · ${r.simulated?'模拟':'GPS'}</b><small>${r.date} ${A.stamp(r.start)}</small></span><span class="push">${status(r)}</span>${icon('ChevronRight',16)}`,'r-card')).join('')||'<p class="no-personal">还没有本机校园跑记录。</p>'}</div>
+     <p class="race-fine">含本学期模拟历史。下方记录含模拟试跑，共 ${A.km(total)} km，已计入校园跑 ${A.km(rows.reduce((n,r)=>n+(r.pass&&r.status==='done'?r.meters:0),0))} km。</p></div>
+     <div class="r-feed">${rows.map(r=>act('raceDetail:'+r.id,`<span class="mini-sport">${icon(r.pass?'Flag':'Activity',20)}</span><span><b>${A.km(r.meters)} km · ${r.simulated?'模拟':'GPS'}</b><small>${r.date} ${A.stamp(r.start)}</small></span><span class="push">${Review.status(r)||status(r)}</span>${icon('ChevronRight',16)}`,'r-card')).join('')||'<p class="no-personal">还没有本机校园跑记录。</p>'}</div>
      ${act('raceSetup','去试跑','primary wide')}
      <div class="r-links">${act('queueOffline',s.offline?'恢复模拟网络':'模拟上传断网','link')+act('retryGrade','重试同步','link')}</div>`,'history-page')
   }
@@ -272,14 +275,17 @@ const Race=(()=>{
   }
   function reading(r,ms,edit=false){
     const c=r.campus||snapshot(),rule=c.rule
-    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':GeoFence.isFence(rule.geo)?MapStudent.issue(r,rule):isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
+    const issue=r.mode!==1?'手动或室内跑不计校园跑':edit?'修改里程仅计个人':GeoFence.isFence(rule.geo)?MapStudent.issue(r,rule):isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
     const wall=Math.max(ms,(c.stopped??Date.now())-c.began)/1000
     return {id:r.id,number:c.number,rule,date:c.date||r.date,start:c.start??A.minutes(r.start),used:c.used,seconds:ms/1000,wall,inside:r.inside||0,meters:r.meters,issue,name:'户外定位跑',simulated:false}
   }
   function gpsLive(r,ms){
     const row=reading(r,ms),v=A.grade(row.rule,row)
-    if($('#gpsBadge'))$('#gpsBadge').innerHTML=tag(v.pass,row.issue?(r.mode===1&&row.rule.geo&&!r.exited?'待核验':'仅个人'):v.pass?'校园跑达标':'未达标')
-    if($('#gpsGrade'))$('#gpsGrade').textContent=row.issue||v.reason
+    const badge=$('#gpsBadge')
+    const text=row.issue?(r.mode===1&&row.rule.geo&&!r.exited&&!r.partial?'待核验':r.mode===1?'仅个人':'不计校园跑'):v.pass?'校园跑达标':'未达标'
+    if(badge&&badge.textContent!==text)badge.innerHTML=tag(v.pass,text)
+    const why=Training.quiet(r)&&!row.issue?'点击右上角查看判定':row.issue||v.reason
+    if($('#gpsGrade')&&$('#gpsGrade').textContent!==why)$('#gpsGrade').textContent=why
   }
   function record(r,raw){
     const s=data()

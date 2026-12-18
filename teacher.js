@@ -3,7 +3,7 @@ const Faculty=(()=>{
   const A=Academy,W=Workbook
   const sections=[
    ['总览','House','教学总览'],['students','UsersRound','学生名册'],['standards','SlidersHorizontal','校园跑标准'],['region','MapPinned','有效跑步区域'],['results','FileDown','成绩与导出'],['queue','Activity','上传队列'],
-   ['school','School','学校入驻'],['campus','Map','校园地图管理'],['satellite','Radar','卫星地图标注']
+   ['school','School','学校入驻'],['campus','Map','校园地图管理'],['satellite','Radar','卫星地图标注'],['review','ListChecks','成绩复核']
   ]
   const sessionKey='shaonianpao.demo.facultySession'
   const startTab=()=>new URLSearchParams(location.search).get('map')==='1'?8:0
@@ -121,7 +121,7 @@ const Faculty=(()=>{
   function render(){
     const s=data()
     const date=A.day().split('-')
-    const links=[0,6,7,8,1,2,3,4,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
+    const links=[0,6,7,8,1,2,3,4,9,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
     $('#app').innerHTML=`<div class="f-shell">
      <aside class="f-side"><div class="f-sidehead">${logo()}<small>教师工作台</small></div>
       <div class="f-section">教学管理</div><div class="f-nav">${links}</div>
@@ -130,7 +130,7 @@ const Faculty=(()=>{
      </aside>
      <div class="f-stage"><header class="f-top">
        <div class="f-school">${icon('School',20)}<b>${esc(s.name)}</b>${CampusAdmin.switcher(s)}</div>
-       <span class="f-season">${Number(date[1])<8?'春季':'秋季'}学期</span>
+       <span class="f-season">${StudentModel.term(A.day()).title.split('年')[1]}</span>
        <span class="push f-date">${date[0]} 年 ${Number(date[1])} 月 ${Number(date[2])} 日　星期${'一二三四五六日'[A.weekday(A.day())]}</span>
        <span class="f-chip orange">本机演示</span>
        ${btn('student',icon('ArrowLeftRight',16)+'学生端','f-tools')+btn('logout',icon('LogOut',17),'f-tools','aria-label="退出登录"')}</header>
@@ -144,6 +144,7 @@ const Faculty=(()=>{
   function pageBody(){
     const s=data()
     const x=CampusAdmin.selected(s)
+    if(tab===9){$('#fMain').innerHTML=Review.teacher(s,{heading,btn,chip});return}
     if(tab===8)return MapTeacher.render(s,x)
     const manager=tab===7||tab===3&&(x.id!=='main'||!x.live||x.live.edited&&!isLlu(side))
     $('#fMain').innerHTML=manager?CampusAdmin.editor(s,tab===3):tab===6?CampusAdmin.schools(s):([dashboard,roster,standards,regionPage,results,queue])[tab](s)
@@ -180,7 +181,7 @@ const Faculty=(()=>{
     const groups=Array.from(new Set(rows.map(u=>u.group))).slice(0,5)
     const pending=s.runs.filter(r=>r.status!=='done').length
     return heading(isLlu(side)?'试点仅限塑胶田径场。名册、标准和成绩为演示数据，未接入校方系统。':'查看本学期的数据与校园跑执行情况。',btn('import',icon('UserRoundPlus',16)+'导入名册','f-btn')+btn('tab:4',icon('FileDown',16)+'导出成绩','f-btn f-primary'),'教学总览')+
-     `<div class="f-stats">
+     `${Review.pending(s)?btn('tab:9',icon('ListChecks',18)+Review.pending(s)+' 条成绩复核待处理'+icon('ChevronRight',15),'rv-alert'):''}<div class="f-stats">
        ${block('在册学生',n,'UsersRound',count+' 人已绑定　·　'+(n-count)+' 人待绑定')}
        ${block('有效跑步次数',rows.reduce((n,x)=>n+x.times,0),'Footprints','本学期累计 · 次','aqua')}
        ${block('学期达标率',pct(ok,n)+'<em>%</em>','Trophy',ok+' 人达标　·　目标 '+s.rule.quota+' 次','honey')}
@@ -477,6 +478,8 @@ const Faculty=(()=>{
     guest:()=>enter({name:'陈',school:side>=4?Luliang.id:side,guest:true,id:'guest'}),
     historyQuota:()=>{if(isLlu(side)&&$('#ruleForm')){$('#ruleForm [name="quota"]').value=30;toast('已填入参考次数，保存后生效')}},
     trial:()=>switchTo('raceSetup'),
+    rvReply:id=>{if(tab===9)Review.reply(data(),id,btn)},
+    rvAnswer:id=>{if(tab===9){Review.respond(side,staff,id);pageBody()}},
     logout:signOut,student:()=>switchTo('home'),toBind:()=>switchTo('bind'),
     tab:k=>navigate(+k),group:k=>{const g=Array.from(new Set(data().students.map(u=>u.group)))[Number(k)];navigate(4);filter.group=g;pageBody()},
     import:upload,close:dismiss,template:()=>W.download([W.columns,...(isLlu(side)?Luliang.sampleRows:sampleRows)],(isLlu(side)?'吕梁学院-演示-':'')+'学生名册模板'),
@@ -556,7 +559,7 @@ const Faculty=(()=>{
       if(e.target.id==='searchStudent'){filter.q=e.target.value;filter.page=0;drawTable()}
     })
     const reloadData=()=>{
-      if(!staff||sheet.open||tab===2||tab===3||tab>=6)return
+      if(!staff||sheet.open||tab===2||tab===3||tab>=6&&tab!==9)return
       if([1,4].includes(tab))drawTable()
       else{pageBody();if(tab===5)updatePressure()}
     }

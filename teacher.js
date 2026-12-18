@@ -2,7 +2,8 @@
 const Faculty=(()=>{
   const A=Academy,W=Workbook
   const sections=[
-   ['总览','House','教学总览'],['students','UsersRound','学生名册'],['standards','SlidersHorizontal','校园跑标准'],['region','MapPinned','有效跑步区域'],['results','FileDown','成绩与导出'],['queue','Activity','上传队列']
+   ['总览','House','教学总览'],['students','UsersRound','学生名册'],['standards','SlidersHorizontal','校园跑标准'],['region','MapPinned','有效跑步区域'],['results','FileDown','成绩与导出'],['queue','Activity','上传队列'],
+   ['school','School','学校入驻'],['campus','Map','校园地图管理']
   ]
   const sessionKey='shaonianpao.demo.facultySession'
   let staff=null,side=schoolId,tab=0,mode='in',pendingId='',draftRows=null,form=null,region=null
@@ -49,7 +50,8 @@ const Faculty=(()=>{
           <button class="f-btn f-primary" type="submit">${sign?'注册并提交审核':'登录工作台'}${icon('ArrowRight',18)}</button>
          </form>
          <div class="f-alt">${sign?'已有账号？':'还没有账号？'}${btn(sign?'loginMode':'register',sign?'返回登录':'注册教师账号','f-text')}</div>
-         ${sign?'':btn('guest',icon('CirclePlay',18)+'一键体验示例教师','f-btn f-ghost')}`}
+         <button type="button" class="f-btn cm-apply" data-cm="apply">${icon('School',18)}学校入驻 <small>创建学校与首个校区</small>${icon('ChevronRight',15)}</button>
+         ${sign?'':btn('guest',icon('CirclePlay',18)+(side>=4?'体验吕梁学院示例教师':'一键体验示例教师'),'f-btn f-ghost')}`}
          ${note('本地交互演示，账号和名册仅保存在当前浏览器。请勿填写真实密码或真实学生信息。')}
        </div>
      </div>
@@ -78,6 +80,7 @@ const Faculty=(()=>{
       pendingId=id;mode='pending';auth();return
     }
     if(!user||await digest(pwd,user.salt)!==user.hash)throw Error('账号或密码不正确。')
+    if(!user.approved&&user.institution)return CampusAdmin.review(user)
     if(!user.approved){pendingId=id;mode='pending';auth();return}
     enter(user)
   }
@@ -99,11 +102,16 @@ const Faculty=(()=>{
     auth()
   }
   function switchTo(route='home'){
-    if(staff)try{localStorage.setItem(schoolKey,String(side))}catch{}
+    if(staff)try{
+      localStorage.setItem(schoolKey,String(side))
+      const x=CampusAdmin.selected(data())
+      if(x.live)CampusStore.select(side,x.id)
+    }catch{}
     window.location.hash=route
   }
   const title=()=>sections[tab][2]
   function navigate(i){
+    CampusAdmin.reset()
     clearInterval(stressTimer);stress=null
     dismiss();tab=i;form=null;region=null;plotting=false;draftRows=null
     filter={dept:'',group:'',flag:'',q:'',page:0}
@@ -112,7 +120,7 @@ const Faculty=(()=>{
   function render(){
     const s=data()
     const date=A.day().split('-')
-    const links=sections.map(([key,ic,label],i)=>btn('tab:'+i,icon(ic,19)+label,tab===i?'on':'')).join('')
+    const links=[0,6,7,1,2,3,4,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
     $('#app').innerHTML=`<div class="f-shell">
      <aside class="f-side"><div class="f-sidehead">${logo()}<small>教师工作台</small></div>
       <div class="f-section">教学管理</div><div class="f-nav">${links}</div>
@@ -120,7 +128,7 @@ const Faculty=(()=>{
       <div class="f-user"><span>${esc(staff.name.slice(0,1))}</span><div><b>${esc(staff.name)}老师</b><small>${staff.guest?'示例账号':'已模拟审核'}</small></div>${btn('logout',icon('LogOut',18),'push','aria-label="退出登录" title="退出登录"')}</div></div>
      </aside>
      <div class="f-stage"><header class="f-top">
-       <div class="f-school">${icon('School',20)}<b>${s.name}${isLlu(side)?' · 新校区':''}</b></div>
+       <div class="f-school">${icon('School',20)}<b>${esc(s.name)}</b>${CampusAdmin.switcher(s)}</div>
        <span class="f-season">${Number(date[1])<8?'春季':'秋季'}学期</span>
        <span class="push f-date">${date[0]} 年 ${Number(date[1])} 月 ${Number(date[2])} 日　星期${'一二三四五六日'[A.weekday(A.day())]}</span>
        <span class="f-chip orange">本机演示</span>
@@ -134,7 +142,10 @@ const Faculty=(()=>{
   }
   function pageBody(){
     const s=data()
-    $('#fMain').innerHTML=([dashboard,roster,standards,regionPage,results,queue])[tab](s)
+    const x=CampusAdmin.selected(s)
+    const manager=tab===7||tab===3&&(x.id!=='main'||!x.live||x.live.edited&&!isLlu(side))
+    $('#fMain').innerHTML=manager?CampusAdmin.editor(s,tab===3):tab===6?CampusAdmin.schools(s):([dashboard,roster,standards,regionPage,results,queue])[tab](s)
+    if(manager)CampusAdmin.fit()
     if(tab===1||tab===4)drawTable()
   }
   const heading=(sub,tools='',name=title())=>`<div class="f-heading"><div><h1>${name}</h1><p>${sub}</p></div><div class="f-action">${tools}</div></div>`
@@ -143,6 +154,7 @@ const Faculty=(()=>{
   const all=s=>s.students.map(u=>({...u,...A.metrics(s,u.number)}))
   const pct=(n,total)=>total?Math.round(100*n/total):0
   function zoneMap(rule,draft=false){
+    if(!draft&&rule.map?.custom)return CampusAdmin.preview(rule)
     if(isLlu(rule.school)){
       return `<div class="llu-track-preview">${CampusGuide.map(1,'llu-track-card','塑胶田径场跑道外沿内为唯一有效区域',CampusGuide.trackHighlight())}
         <div>${icon('LockKeyhole',17)}<strong>塑胶田径场</strong><span>全程场内 · 100%</span></div></div>`
@@ -155,9 +167,10 @@ const Faculty=(()=>{
     return `<div class="f-map ${draft?'f-map-editor':''} ${draft&&plotting?'drawing':''}">${pic('map','','校区插画底图')}<svg viewBox="0 0 1100 668" preserveAspectRatio="none" aria-label="校园跑有效区域" ${draft?'id="zoneCanvas"':''}>${content}${labels}${draft?rule.custom.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#7847ca" stroke="white" stroke-width="4"/>`).join(''):''}</svg></div>`
   }
   function dashboard(s){
+    const shown=CampusStore.ruleFor(s,CampusAdmin.selected(s).id)
     const rows=all(s),n=rows.length,count=rows.filter(x=>x.bound).length,ok=rows.filter(x=>x.complete).length
     const periods=Array.from({length:7},(_,j)=>A.shift(A.day(),j-6))
-    const totals=periods.map((d,i)=>[21,25,19,30,25,29,17][i]+s.runs.filter(r=>r.date===d&&r.status==='done'&&r.pass).length)
+    const totals=periods.map((d,i)=>(side>=4?0:[21,25,19,30,25,29,17][i])+s.runs.filter(r=>r.date===d&&r.status==='done'&&r.pass).length)
     const base=Math.ceil((Math.max(...totals)+2)/8)*8
     const chart=`<div class="f-chart"><div class="f-yaxis">${[4,3,2,1,0].map(v=>'<span>'+base*v/4+'</span>').join('')}</div><div class="f-bars">
       ${totals.map((v,i)=>`<div><i style="height:${100*v/base}%"><b>${v}</b></i><small>${i===6?'今天':periods[i].slice(5).replace('-','/')}</small></div>`).join('')}
@@ -173,10 +186,10 @@ const Faculty=(()=>{
      </div>
      <div class="f-overview">
       <section class="f-panel"><div class="f-line"><h2>有效跑步趋势</h2><small class="push">近 7 天　/　次</small></div>${chart}
-       <p class="f-caption">示例历史与本机新增达标记录</p></section>
+       <p class="f-caption">${side>=4?'本机新增达标记录':'示例历史与本机新增达标记录'}</p></section>
       <section class="f-panel f-dash-rule"><div class="f-line"><h2>生效中的标准</h2>${btn('tab:2','调整'+icon('ChevronRight',14),'f-text push')}</div>
-      ${zoneMap(s.rule)}<div class="f-line"><b>${s.rule.active?'每次至少 '+A.km(s.rule.min)+' 公里':'校园跑已暂停'}</b>${chip('V'+s.rule.version)}</div>
-      <p>${A.stamp(s.rule.start)} – ${A.stamp(s.rule.end)}　·　${A.selected(s.rule).map(z=>z.name).join('、')}</p></section>
+      ${zoneMap(shown)}<div class="f-line"><b>${s.rule.active?'每次至少 '+A.km(s.rule.min)+' 公里':'校园跑已暂停'}</b>${chip('V'+s.rule.version)}</div>
+      <p>${A.stamp(s.rule.start)} – ${A.stamp(s.rule.end)}　·　${esc(A.selected(shown).map(z=>z.name).join('、')||'等待校区地图发布')}</p></section>
      </div>
      <section class="f-panel"><div class="f-line"><h2>班级达标情况</h2>${btn('tab:4','全部成绩'+icon('ChevronRight',14),'f-text push')}</div><div class="f-twrap"><table>
      <thead><tr><th>班级</th><th>在册人数</th><th>已绑定</th><th>学期达标</th><th>达标率</th><th></th></tr></thead>
@@ -249,7 +262,7 @@ const Faculty=(()=>{
     const runs=s.runs.filter(r=>r.number===n&&r.pass)
     modal('学生信息',`<h2>${esc(u.name)}　${chip(u.bound?'已绑定':'待绑定',u.bound?'':'orange')}</h2>
      <div class="y-detail">${[['学号',u.number],['系部',u.dept],['班级',u.group],...(!u.bound?[['六位绑定码',u.code]]:[]),['达标进度',u.times+' / '+s.rule.quota+' 次'],['有效里程',A.km(u.meters)+' km']].map(([k,v])=>'<p>'+k+'<b>'+esc(v)+'</b></p>').join('')}</div>
-     <h3>本机新增达标记录</h3><div class="f-detail-lines">${runs.map(r=>`<p>${r.date} · V${r.rule.version} · ${A.km(r.meters)} km · ${r.status==='done'?'已入账':'待同步'}</p>`).join('')||'<p>暂无新增记录。</p>'}</div>
+     <h3>本机新增达标记录</h3><div class="f-detail-lines">${runs.map(r=>`<p>${r.date} · ${r.rule.map?esc(r.rule.map.name)+' 地图 V'+r.rule.map.version+' · ':''}标准 V${r.rule.version} · ${A.km(r.meters)} km · ${r.status==='done'?'已入账':'待同步'}</p>`).join('')||'<p>暂无新增记录。</p>'}</div>
      <p class="fine">历史示例 ${u.base} 次，${A.km(u.baseM)} km。只展示达标汇总，不展示个人轨迹。</p>
      ${!u.bound?btn('toBind','去学生端体验绑定','f-btn f-primary f-wide'):''}`,'f-modal')
   }
@@ -310,11 +323,12 @@ const Faculty=(()=>{
     }catch(e){importError(e)}
   }
   function standards(s){
+    const shown=CampusStore.ruleFor(s,CampusAdmin.selected(s).id)
     if(!form)form=A.copy(s.rule)
     const r=form
     const field=(label,name,value,more='',type='number')=>`<label>${label}<input type="${type}" required name="${name}" value="${value}" ${more}></label>`
     const paceOptions=n=>Array.from({length:57},(_,j)=>opt(120+j*30,A.mmss(120+j*30),n)).join('')
-    return heading('保存的规则只对新开始的运动生效，已入账成绩保留原判定版本。',chip('当前版本 V'+s.rule.version))+
+    return heading('全校区共用标准，各校区独立划定跑区。仅对新开始的运动生效。',chip('当前版本 V'+s.rule.version))+
     `<form id="ruleForm" class="f-config"><section class="f-panel f-form">
       <div class="f-line"><h2>单次有效条件</h2><label class="f-check push"><input type="checkbox" name="active" ${r.active?'checked':''}>启用校园跑</label></div>
       <div class="f-grid2">
@@ -330,7 +344,7 @@ const Faculty=(()=>{
       <p class="f-error" id="ruleMessage"></p>
       <div class="f-action">${btn('resetRules','撤销更改','f-btn')}<button type="submit" class="f-btn f-primary">保存标准</button></div></section>
       <div class="f-stack"><section class="f-panel"><div class="f-line"><h2>当前有效跑区</h2>${btn('tab:3',(isLlu(side)?'查看范围':'去编辑')+icon('ChevronRight',14),'f-text push')}</div>
-      ${zoneMap(s.rule)}<p>${A.selected(s.rule).map(z=>z.name).join('、')}</p></section>
+      ${zoneMap(shown)}<p>${esc(A.selected(shown).map(z=>z.name).join('、')||'等待校区地图发布')}</p></section>
       <section class="f-panel"><h2>学生看到的判定</h2>
       <div class="f-badges">${Race.tag(false)}${Race.tag(true)}</div><p>任一条件不满足都只记个人运动。已达标后若配速、时间或区域占比发生变化，标记会重新计算。</p></section></div></form>`
   }
@@ -353,7 +367,7 @@ const Faculty=(()=>{
     try{saveRule(r)}catch(e){$('#ruleMessage').textContent=e.message}
   }
   function regionPage(s){
-    if(isLlu(side))return heading('吕梁学院新校区只启用塑胶田径场，绿色边界沿跑道外缘绘制。',chip('试点固定范围'))+
+    if(isLlu(side))return heading('吕梁学院新校区只启用塑胶田径场，绿色边界沿跑道外缘绘制。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn f-primary'))+
       `<div class="f-config llu-region"><section class="f-panel">
         <div class="f-line"><h2>新校区示意图</h2><small class="push">上北下南 · 非导航</small></div>
         ${CampusGuide.campusMap(true)}</section>
@@ -367,7 +381,7 @@ const Faculty=(()=>{
         </div></div>`
     if(!region)region=A.copy(s.rule)
     const r=region
-    return heading('选择预设区域或依次点按地图绘制多边形。多个区域按并集计算，相交部分只计一次。',chip('当前版本 V'+r.version))+
+    return heading('选择预设区域或点按地图绘制多边形。发布新版校区地图后，在地图管理中编辑跑区。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn f-primary'))+
      `<div class="f-config f-region">
       <div class="f-stack"><section class="f-panel">
        <div class="f-line"><h2>校园示意图</h2><small class="push">模拟坐标 · 不用于导航</small></div>
@@ -458,7 +472,7 @@ const Faculty=(()=>{
   }
   const actions={
     register:()=>{mode='new';auth()},loginMode:()=>{mode='in';auth()},approve,
-    guest:()=>enter({name:'陈',school:side,guest:true,id:'guest'}),
+    guest:()=>enter({name:'陈',school:side>=4?Luliang.id:side,guest:true,id:'guest'}),
     historyQuota:()=>{if(isLlu(side)&&$('#ruleForm')){$('#ruleForm [name="quota"]').value=30;toast('已填入参考次数，保存后生效')}},
     trial:()=>switchTo('raceSetup'),
     logout:signOut,student:()=>switchTo('home'),toBind:()=>switchTo('bind'),
@@ -492,11 +506,12 @@ const Faculty=(()=>{
     redraw()
   }
   function boot(){
+    CampusAdmin.init({staff:()=>staff,side:()=>side,tab:()=>tab,people,digest,enter,navigate,render,pageBody,switchTo,heading,note,chip,btn})
     document.documentElement.classList.add('faculty')
     document.title='少年跑 · 教师工作台'
     try{
       const user=JSON.parse(sessionStorage.getItem(sessionKey))
-      if(user?.guest===true)staff={guest:true,name:'陈',school:schoolId,id:'guest'}
+      if(user?.guest===true)staff={guest:true,name:'陈',school:schoolId>=4?Luliang.id:schoolId,id:'guest'}
       else if(user)staff=people().find(t=>t.id===user.id&&t.approved)
     }catch{}
     if(staff){side=staff.school;A.sync(side);navigate(0)}
@@ -521,6 +536,7 @@ const Faculty=(()=>{
     document.addEventListener('submit',async e=>{
       e.preventDefault()
       const f=e.target,submitButton=f.querySelector('[type="submit"]')
+      if(!['authForm','ruleForm'].includes(f.id))return
       if(!submitButton||submitButton.disabled)return
       submitButton.disabled=true
       try{
@@ -538,7 +554,7 @@ const Faculty=(()=>{
       if(e.target.id==='searchStudent'){filter.q=e.target.value;filter.page=0;drawTable()}
     })
     const reloadData=()=>{
-      if(!staff||sheet.open||tab===2||tab===3)return
+      if(!staff||sheet.open||tab===2||tab===3||tab>=6)return
       if([1,4].includes(tab))drawTable()
       else{pageBody();if(tab===5)updatePressure()}
     }

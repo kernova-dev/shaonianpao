@@ -8,8 +8,9 @@ const Student=(()=>{
   }
   function campusTile(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number),count=me?A.forDay(s,me.number,A.day()).length:0
+    const active=CampusStudent.current()
     return act('raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
-    <b>${!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
+     <b>${!active?'地图待发布':!active.live.areas.length?'跑区待发布':!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
     <em>${me?'本学期 '+v.times+' / '+s.rule.quota+' 次':'按教师名册绑定学籍'}</em>
     <span>体验试跑 ${icon('ArrowRight',14)}</span></div>
     <svg class="y-lanes" viewBox="0 0 115 128" fill="none"><g transform="rotate(32 65 70)">${[0,1,2,3,4,5].map(i=>`<rect x="${15+i*7}" y="${6+i*7}" width="${94-i*14}" height="${180-i*14}" rx="${47-i*7}" stroke="currentColor" stroke-width="2"/>`).join('')}</g></svg>`,'y-tile y-campus')
@@ -30,7 +31,7 @@ const Student=(()=>{
        <div class="y-sums"><div><b>${v.times}<em> / ${s.rule.quota}</em></b><small>学期次数</small></div><div><b>${A.km(v.meters)}</b><small>有效公里</small></div><div><b>${v.pending}</b><small>待同步</small></div></div>
        ${act('raceLog','查看校园跑明细'+icon('ArrowRight',15),'secondary')}</div>
        ${Running.summary()}
-       <div class="y-list">${(isLlu()?item('lluGuide','MapPinned','吕院校园指南','新校区'):'')+item('nav:4','BookHeart','青春档案')+item('nav:1','Map','校园探索',db.lit.length+' 个地标')+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('bell','Bell','消息提醒')}</div>
+       <div class="y-list">${(isLlu()?item('lluGuide','MapPinned','吕院校园指南','新校区'):'')+item('nav:4','BookHeart','青春档案')+(CampusStudent.managed()?item('cmMap','Map','校园运动地图',CampusStudent.current()?.live.name||'待发布'):item('nav:1','Map','校园探索',db.lit.length+' 个地标'))+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('bell','Bell','消息提醒')}</div>
        <div class="y-list">${item('faculty','NotebookTabs','教师工作台','切换端')+item('help','CircleHelp','演示指南')+item('campus','School','切换模拟学校',s.name)}</div>
        <p class="fine">少年跑 · 小程序交互演示。${isLlu()?'独立试点演示，学籍、成绩和约局均为模拟':'学校、匹配与校园试跑均为模拟'}，个人记录仅保存在本浏览器。</p></section>`
   }
@@ -76,7 +77,7 @@ const Student=(()=>{
       if(!sheet.open)toast('请先保存、暂停并收起或结束本次运动')
       return
     }
-    const allowed={guide:()=>isLlu()?CampusGuide.open():schoolPicker(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
+    const allowed={guide:()=>isLlu()&&!CampusStudent.managed()?CampusGuide.open():CampusStudent.map(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
     if(Object.hasOwn(allowed,code))allowed[code]()
   }
   function start(){
@@ -94,11 +95,12 @@ const Student=(()=>{
     }
     setInterval(sync,1400)
     addEventListener('storage',e=>{
-      if(e.key==='shaonianpao.v1.school'+schoolId){
+      if(e.key==='shaonianpao.v1.school'+schoolId||e.key==='shaonianpao.v1.site.'+schoolId){
         if(activeSocial!==socialKey())return location.reload()
         if($('#simStage')||$('#runMain'))return
         if(!sheet.open&&$('.mast'))refresh()
         if(sheet.classList.contains('race-setup')&&sheet.open)Race.setup()
+        if(sheet.classList.contains('cs-map')&&sheet.open)CampusStudent.map()
         Race.updateReceipt()
       }
     })

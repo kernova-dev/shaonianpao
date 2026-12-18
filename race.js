@@ -1,13 +1,17 @@
 // 校园跑：体验路线沿校园图分段采样，真实户外跑只使用教师另设的定位围栏
 const Race=(()=>{
-  const A=Academy,data=()=>A.school(schoolId)
+  const A=Academy,C=CampusStore,data=()=>C.studentSchool(schoolId)
+  const pilot=r=>r.school===Luliang.id&&(!r.map||r.map.id==='main')
+  const mapKey=r=>[r.school,r.map?.id,r.map?.version,r.version].join('/')
+  let shown=''
   let option={route:1,pace:360,start:1110},run=null,course=null,timer=0,pause=true,tickAt=0,receipt='',limitHit=false
   const activeKey=()=> 'trial.'+schoolId+'.'+A.studentKey(data())
   const me=s=>A.studentKey(s)
   const label=r=>A.km(r.min)+' km · '+A.mmss(r.fast)+' – '+A.mmss(r.slow)+'/km'
-  function routePlan(i){
-    if(isLlu()&&i===7)return {title:Luliang.trialTitles[7],loop:true,legs:[{meters:400,path:Luliang.course},{meters:600,path:Luliang.exitPath}]}
-    return CampusRoutes.describe(i)
+  function routePlan(i,r){
+    if(r.map?.custom)return C.trials(r,Math.floor((i-8)/3))[(i-8)%3]
+    if(pilot(r)&&i===7)return {title:Luliang.trialTitles[7],loop:true,legs:[{meters:400,path:Luliang.course},{meters:600,path:Luliang.exitPath}]}
+    return CampusRoutes.describe(i,pilot(r))
   }
   const tag=(pass,caption)=>`<span class="grade-badge ${pass?'yes':'no'}">${icon(pass?'BadgeCheck':'Flag',16)}${caption||(pass?'校园跑达标':'未达标')}</span>`
   const bar=(value,total)=>`<div class="grade-progress"><i style="width:${Math.min(100,value/total*100)}%"></i></div>`
@@ -27,18 +31,26 @@ const Race=(()=>{
   }
   function setup(){
     const s=data(),r=s.rule,b=A.bound(s),saved=A.read(activeKey(),null)
-    const choices=isLlu()?[1,7,3]:[1,3,2]
-    if(!choices.includes(option.route))option.route=1
+    if(!r.map.ready)return CampusStudent.waiting()
+    if(shown!==mapKey(r))option.route=r.map.custom?8:1
+    shown=mapKey(r)
+    const idx=r.map.custom?Math.max(0,Math.min(Math.floor((option.route-8)/3),r.areas.length-1)):0
+    const plans=r.map.custom?C.trials(r,idx):[]
+    const choices=r.map.custom?plans.map((v,j)=>8+idx*3+j):isLlu()?[1,7,3]:[1,3,2]
+    if(!choices.includes(option.route))option.route=choices[0]
     const r0=option.route
     modal('体验校园跑',`<section class="race-config">
       <div class="race-school"><h3>${s.name} · ${isLlu()?'演示标准':'校园跑标准'} <em>V${r.version}</em></h3>
+       ${r.map.custom?act('cmMap',icon('MapPin',15)+esc(r.map.name)+' · 地图 V'+r.map.version+icon('ChevronRight',15),'link'):''}
        <p>${r.active?label(r):'暂停考核 · 仅计个人'}<br>${A.stamp(r.start)} – ${A.stamp(r.end)}　每天最多 ${r.perDay} 次</p>
        <p>${isLlu()?'<strong>仅限塑胶田径场 · 须全程在场内</strong>':A.selected(r).map(z=>z.name).join('、')+' · 范围内至少 '+r.coverage+'%'}</p>
        ${b?act('bind',icon('UserRoundCheck',15)+esc(b.group)+' · 已绑定','link'):act('bind',icon('School',15)+'未绑定学籍，去绑定','link')}</div>
-       ${saved?`<div class="race-resume"><b>有一次未完成的试跑</b><p>${saved.name} · ${A.km(saved.meters)} 公里</p><div class="actions">${act('raceDiscard','放弃','secondary')+act('raceResume','继续试跑','primary')}</div></div>`:
+       ${saved?`<div class="race-resume"><b>有一次未完成的试跑</b><p>${saved.rule.map?esc(saved.rule.map.name)+' · 地图 V'+saved.rule.map.version+' · ':''}${saved.name} · ${A.km(saved.meters)} 公里</p><div class="actions">${act('raceDiscard','放弃','secondary')+act('raceResume','继续试跑','primary')}</div></div>`:
        `<div class="line"><h3>${isLlu()?'试跑场景':'选择路线'}</h3><small class="push">${isLlu()&&r0!==1?'含场外路段，整次仅计个人':'绿色阴影为有效区域'}</small></div>
+        ${r.map.custom&&r.areas.length>1?`<div class="cs-tabs">${r.areas.map((a,j)=>act('raceTrack:'+(8+j*3),esc(a.name),selected(j===idx),pressed(j===idx))).join('')}</div>`:''}
         <div class="race-route">${makeMap(r,r0)}</div>
-        <div class="race-options">${choices.map((id,j)=>act('raceTrack:'+id,(isLlu()?['田径场环跑','中途离场','东区场外']:['操场环跑','星月湖环线','穿越校园'])[j],selected(id===r0),pressed(id===r0))).join('')}</div>
+        <div class="race-options">${choices.map((id,j)=>act('raceTrack:'+id,r.map.custom?plans[j].title:(isLlu()?['田径场环跑','中途离场','东区场外']:['操场环跑','星月湖环线','穿越校园'])[j],selected(id===r0),pressed(id===r0))).join('')}</div>
+        ${r.map.custom?`<p class="race-fine">按教师划定的边界生成测试轨迹，模拟里程不代表实地距离。${plans.length===1?'未找到合适的区外测试点。':''}</p>`:''}
         ${isLlu()?`<p class="llu-trial-hint">${r0===1?'每圈 400 米，场内跑满目标后还需满足配速等条件。':r0===7?'先在田径场跑一圈，再出场折返。含场外路段，整次仅计个人运动。':'弘智楼与弘礼楼之间的绿地小环线，全程在田径场外。'}</p>`:''}
         <div class="race-controls"><label>配速 / 公里<select id="trialPace">${[180,240,300,330,360,390,420,480,540,600,660,720].map(n=>`<option value="${n}" ${n===option.pace?'selected':''}>${A.mmss(n)}</option>`).join('')}</select></label>
         <label>模拟出发时间<input id="trialTime" type="time" value="${A.stamp(option.start)}"></label></div>
@@ -55,21 +67,22 @@ const Race=(()=>{
     return A.selected(r).map(z=>`<polygon points="${z.pts.map(p=>p.join(',')).join(' ')}" fill="#05b277" fill-opacity=".19" stroke="#0c8753" stroke-width="6" stroke-dasharray="13 9"/>`).join('')
   }
   function makeMap(r,i,live=false){
-    const desc=routePlan(i)
+    const desc=routePlan(i,r)
     const route=(i===1?[desc.legs[0]]:desc.legs).map(l=>l.path).join(' ')
-    const drawing=`<svg viewBox="0 0 ${isLlu()?'1080 1480':'1100 668'}" stroke-linecap="round" stroke-linejoin="round">
+    const drawing=`<svg viewBox="0 0 ${r.map?r.map.width+' '+r.map.height:pilot(r)?'1080 1480':'1100 668'}" stroke-linecap="round" stroke-linejoin="round">
       ${polygons(r)}
       <path d="${route}" fill="none" stroke="white" stroke-width="29"/>
       <path d="${route}" fill="none" stroke="${live?'#32525b':'#f16b12'}" stroke-width="15"/>
       <path class="trail" fill="none" stroke="#ff741a" stroke-width="18"/>
-      <g class="trail-marker" transform="translate(${route.match(/^M(\d+) (\d+)/).slice(1).join(' ')})"><circle r="52" fill="#ff872858"/><circle r="29" fill="#ff7110" stroke="white" stroke-width="11"/></g>
+      <g class="trail-marker" transform="translate(${route.match(/^M([\d.]+) ([\d.]+)/).slice(1).join(' ')})"><circle r="52" fill="#ff872858"/><circle r="29" fill="#ff7110" stroke="white" stroke-width="11"/></g>
      </svg>`
-    if(isLlu())return CampusGuide.map(i,'race-map',Luliang.trialTitles[i]+' · 仅塑胶田径场内有效',drawing)
+    if(r.map?.custom)return `<div class="race-map cs-route" style="aspect-ratio:${r.map.width}/${r.map.height};--ratio:${r.map.width/r.map.height}"><img class="race-base" src="${C.image(r.map)}" alt="${esc(r.map.name)}模拟试跑图">${drawing}</div>`
+    if(pilot(r))return CampusGuide.map(i,'race-map',Luliang.trialTitles[i]+' · 仅塑胶田径场内有效',drawing)
     return `<div class="race-map">${pic('map','race-base','虚构校园路线')}${drawing}</div>`
   }
   // 分辨率 2 米，用每个子段与围栏交点的长度比例累计，不能把整段按终点归类
   function sample(rule,i){
-    const plan=routePlan(i),polys=A.selected(rule).map(z=>z.pts)
+    const plan=routePlan(i,rule),polys=A.selected(rule).map(z=>z.pts)
     const legs=i===1?[plan.legs[0]]:plan.legs,points=[]
     let total=0,inside=0,prev
     for(const leg of legs){
@@ -104,10 +117,11 @@ const Race=(()=>{
     if(timer)return
     const s=data(),r=s.rule
     if(!resume){
+      if(shown!==mapKey(r)){setup();return toast('地图或标准有更新，请再次确认')}
       if(!$('#trialTime')?.value)return toast('请填写出发时间')
       option.start=A.minutes($('#trialTime').value)
     }
-    run=resume?A.read(activeKey(),null):{id:'sim-'+A.uid(),number:me(s),school:schoolId,date:A.day(),rule:A.copy(r),name:isLlu()?Luliang.trialTitles[option.route]:option.route===1?'操场环跑':routePlan(option.route).title,simulated:true,
+    run=resume?A.read(activeKey(),null):{id:'sim-'+A.uid(),number:me(s),school:schoolId,date:A.day(),rule:A.copy(r),name:isLlu()?Luliang.trialTitles[option.route]:option.route===1?'操场环跑':routePlan(option.route,r).title,simulated:true,
       ...option,meters:0,inside:0,seconds:0,used:A.forDay(s,me(s),A.day()).length}
     if(!run||run.number!==me(s)||run.school!==schoolId)return setup()
     course=sample(run.rule,run.route)
@@ -220,7 +234,7 @@ const Race=(()=>{
     receipt=id
     viewer(`${top('校园跑明细','raceLog',tag(r.pass))}
       <div class="r-card race-detail" data-status="${r.status}" id="runReceipt"><div class="line"><h2>${esc(r.name)}</h2><small class="push">${r.simulated?'模拟跑':'实跑'} · ${status(r)}</small></div>
-      <p>${r.date}　${A.stamp(r.start)}　标准 V${r.rule.version}</p>
+       <p>${r.date}　${A.stamp(r.start)}　标准 V${r.rule.version}${r.rule.map?' · '+esc(r.rule.map.name)+' 地图 V'+r.rule.map.version:''}</p>
       <div class="grade-money"><div><b>${A.km(r.meters)}</b><small>个人运动 / km</small></div><div><b>${A.km(r.pass?r.meters:0)}</b><small>校园跑 / km</small></div></div>
       <p class="reason">${esc(r.reason)}</p>
       ${r.simulated?makeMap(r.rule,r.route,true)+`<div class="replay-box"><div class="line">拖动回看模拟路线<b class="push" id="trialScrubText"></b></div>

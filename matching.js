@@ -64,8 +64,15 @@ const Matching = (() => {
     const need=q.host?q.need:1
     const cap=capacity(q)
     if(need<1||need>=cap||!Number.isInteger(need))return []
+    // 新地图依照同一套虚构时段生成本校区、本场地的独立候选
+    if(q.where&&pool===sample){
+      if(!q.where.startsWith(school+'/'))return []
+      const local=id=>q.where+'/'+id
+      pool=sample.filter(x=>x.school===0&&x.sport===q.sport&&x.format===q.format&&x.from===q.start)
+        .map(x=>({...x,school,where:q.where,id:local(x.id),roster:x.roster?.map(local)}))
+    }
     const eligible=pool.filter(x=>x.school===school && x.sport===q.sport && x.format===q.format &&
-      (school!==pilot.id||pilot.venueIndex(x)===pilot.venueIndex(q)) &&
+      (q.where?x.where===q.where:!x.where&&(school!==pilot.id||pilot.venueIndex(x)===pilot.venueIndex(q))) &&
       x.from<=q.start && x.to>=q.start+duration(q) && x.group===!q.host && x.seats>=1 &&
       !blocked.includes(x.id) && !(x.roster||[]).some(id=>blocked.includes(id)) &&
       (!x.group||x.roster.length+1===cap) &&

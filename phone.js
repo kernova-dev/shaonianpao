@@ -25,7 +25,7 @@
   <div class="desk-panel">
     <div class="line brand"><img src="assets/logo.svg" alt=""><b>少年跑</b></div>
     <div class="desk-roles"><button class="chosen" data-quick="nav:0">${icon('CircleUserRound',17)}学生小程序</button><button data-quick="faculty">${icon('NotebookTabs',17)}教师端</button></div>
-    <div class="desk-shortcuts">${[['guide','MapPinned','吕院校园指南'],['raceSetup','Flag','校园跑试跑'],['nav:6','Cat','宿舍与宠物'],['bind','School','学籍绑定'],['nav:2','UsersRound','同校约运动']].map(([action,symbol,label])=>`<button data-quick="${action}">${icon(symbol,18)}${label}${icon('ChevronRight',15,'push')}</button>`).join('')}</div>
+    <div class="desk-shortcuts">${[['guide','MapPinned','校园运动地图'],['raceSetup','Flag','校园跑试跑'],['nav:6','Cat','宿舍与宠物'],['bind','School','学籍绑定'],['nav:2','UsersRound','同校约运动']].map(([action,symbol,label])=>`<button data-quick="${action}">${icon(symbol,18)}${label}${icon('ChevronRight',15,'push')}</button>`).join('')}</div>
     <p>独立演示 · 学籍与成绩均为模拟<br>两端数据仅在当前浏览器联动</p>
   </div>
   <div class="case">

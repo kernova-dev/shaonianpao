@@ -6,7 +6,7 @@ const me = ()=>Matching.alias(db.serial+schoolId*100+1,0)
 const who = (user,size=34)=>`<span aria-hidden="true" class="alias" style="width:${size}px;height:${size}px;color:${user.tone};background:${user.bg}">${icon(user.icon,Math.round(size*.58))}</span>`
 const showTime = q=>clock(q.start)+' – '+clock(q.start+duration(q))
 const modeText = q=>spec(q).formats[q.format]+' · '+spec(q).habits[q.habit]
-const venueInfo=q=>isLlu()?Luliang.venue(q):[campus().grounds[q.sport],campus().point[q.sport]]
+const venueInfo=q=>CampusStudent.info(q)
 const placedAt = room=>venueInfo(room).slice(0,2).join(' · ')
 const currentRoom = ()=>db.rooms.find(r=>r.seed===activeSeed)
 const inlineRule=()=>act('privacy',icon('CircleHelp',16)+'匹配规则','link grey push')
@@ -19,7 +19,8 @@ function resetPage(){
 }
 function schoolPicker(){
   modal('切换学校体验',`<p class="muted">每所学校都有自己的运动圈。选择一个模拟账号，体验不同学校的匹配、约局和好友。</p>
-    <div class="school-list">${Academy.schoolOrder.map(i=>act('school:'+i,icon(schools[i].icon,24)+`<div><b>${schools[i].name}</b><small>${isLlu(i)?'新校区 · 试点演示':i===schoolId?'当前学校':schools[i].grounds.join(' / ')}</small></div>`+
+    ${CampusStudent.tabs()}
+    <div class="school-list">${Academy.schoolOrder.map(i=>act('school:'+i,icon(schools[i].icon,24)+`<div><b>${esc(schools[i].name)}</b><small>${esc(CampusStudent.schoolText(i))}</small></div>`+
       icon(i===schoolId?'CircleCheck':'ChevronRight',19,'push'),'option '+selected(schoolId===i),pressed(schoolId===i))).join('')}</div>
     <p class="fine">${icon('ShieldCheck',16)} 吕梁学院场景参考公开资料，其余学校为虚构。演示账号、学籍和约局均为模拟。</p>`)
 }
@@ -53,10 +54,10 @@ function matchPanel(){
       ${act('filters:0',icon('Clock3',17)+'今晚 '+clock(q.start)+icon('ChevronDown',14),'match-select')}
       ${act('filters:1',icon('SlidersHorizontal',16)+(q.host?'缺 '+q.need+' 人 · '+s.formats[q.format]:modeText(q))+icon('ChevronDown',14),'match-select')}
     </div>
-    ${isLlu()?CampusGuide.venueButtons(q):''}
+    ${CampusStudent.managed()?CampusStudent.menus(q):isLlu()?CampusGuide.venueButtons(q):''}
     <div class="line panel-end">
       <div class="match-as">${who(me(),34)}<span>本局代号 <b>${me().label}</b></span></div>
-      ${act('search',icon('Radar',21)+(q.host?'匹配 '+q.need+' 位同学':'开始匹配'),'primary match-start')}
+      ${CampusStudent.managed()&&!CampusStudent.options(q).length?act('cmMap','查看场地','primary match-start'):act('search',icon('Radar',21)+(q.host?'匹配 '+q.need+' 位同学':'开始匹配'),'primary match-start')}
     </div>
   </section>`
 }
@@ -80,7 +81,7 @@ function filterSheet(){
   <h3>今晚几点开始？</h3>${optionsRow(slots.map(clock),slots.indexOf(q.start),'filterTime')}
   <h3>${q.sport?'比赛形式':'一起出发的人数'}</h3>
   ${optionsRow(s.formats,q.format,'format')}
-  ${q.sport===2?`<p class="llu-capacity">${icon('Goal',17)} ${venueInfo(q)[0]} · 每队 ${cap/2} 人，共 ${cap} 人</p>`:isLlu()?`<h3>在哪儿集合？</h3>${optionsRow(Luliang.venues[q.sport].map(v=>v[0]),Luliang.venueIndex(q),'filterVenue')}`:''}
+  ${CampusStudent.managed()?CampusStudent.menus(q,true):q.sport===2?`<p class="llu-capacity">${icon('Goal',17)} ${venueInfo(q)[0]} · 每队 ${cap/2} 人，共 ${cap} 人</p>`:isLlu()?`<h3>在哪儿集合？</h3>${optionsRow(Luliang.venues[q.sport].map(v=>v[0]),Luliang.venueIndex(q),'filterVenue')}`:''}
   ${q.host?`<div class="line shortage"><div><b>还缺几人？</b><small>已有 ${cap-q.need} 人，凑齐 ${cap} 人</small></div><div class="stepper push">
     ${act('minus',icon('Minus',17),'','aria-label="少缺一人" '+(q.need===1?'disabled':''))}
     <b>${q.need}</b>${act('plus',icon('Plus',17),'','aria-label="多缺一人" '+(q.need>=cap-1?'disabled':''))}</div></div>`:''}
@@ -96,6 +97,7 @@ function waiting(label,caption,action){
   pairingTimer=setTimeout(action,matchMedia('(prefers-reduced-motion:reduce)').matches?50:950)
 }
 function startSearch(){
+  if(!CampusStudent.attach(query))return CampusStudent.changed()
   const existing=Matching.conflict(query,db.rooms)
   if(existing)return modal('这段时间已经有约了',`<p>今晚 ${showTime(existing)}，你有一场${spec(existing).name}约局。换个时段就可以继续匹配。</p>
     <div class="actions">${act('room:'+existing.seed,'查看约局','secondary')+act('filters','换个时间','primary')}</div>`)
@@ -108,6 +110,7 @@ function startSearch(){
 }
 function matchSeed(){return schoolId*100+db.serial+1}
 function result(){
+  if(!CampusStudent.valid(query))return CampusStudent.changed()
   if(!searchPool.length){
     const next=slots.filter(t=>t!==query.start&&!Matching.conflict({...query,start:t},db.rooms)&&Matching.search({...query,start:t},schoolId,db.blocked).length)
       .sort((a,b)=>Math.abs(a-query.start)-Math.abs(b-query.start))[0]
@@ -136,6 +139,7 @@ function result(){
 function agree(){
   const choice=searchPool[selectedPool],q={...query}
   waiting('等待对方确认','演示中将模拟对方的选择，随时可以取消。',()=>{
+    if(!CampusStudent.valid(q))return CampusStudent.changed()
     if(Matching.conflict(q,db.rooms))return startSearch()
     const room=Matching.compose(q,schoolId,choice,matchSeed())
     db.serial++;db.rooms.unshift(room);db.read=false
@@ -268,6 +272,7 @@ function invite(i){
 function inviteAt(start){
   const f=db.friends[inviteFriend]
   const q={sport:f.sport,format:f.format,venue:f.venue,habit:f.habit,host:true,start,need:capacity(f)-2}
+  if(!CampusStudent.attach(q))return CampusStudent.changed()
   const matched=q.need?Matching.search(q,schoolId,[...db.blocked,f.id])[0]:{ids:[],habit:f.habit,area:0}
   if(!matched)return toast('这个时段其余队员还没凑齐，换个时间试试')
   if(Matching.conflict(q,db.rooms))return

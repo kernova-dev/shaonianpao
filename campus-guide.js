@@ -54,6 +54,7 @@ const CampusGuide=(()=>{
       </div>`
   }
   function venueList(){
+    if(CampusStudent.managed())return act('cmMap','查看已发布场地与约运动','primary wide')
     return `<div class="llu-grounds">${L.venues.map((group,j)=>`<div>
       <div class="line">${pic(sports[j].image)}<h3>${sports[j].name}</h3><small class="push">${['同频跑 · 轻松出发','弘毅杯 · 篮球记忆','砺锋杯 · 足球记忆'][j]}</small></div>
       ${group.map(([title,,desc],k)=>act('lluMeet:'+(j*10+k),`<span><b>${title}</b><small>${desc}</small></span><strong>找搭子 ${icon('ChevronRight',14)}</strong>`)).join('')}
@@ -84,6 +85,7 @@ const CampusGuide=(()=>{
     },
     lluExplore:i=>{focusLandmark=i;go(1)},
     lluMeet:n=>{
+      if(CampusStudent.managed())return CampusStudent.map()
       const sport=Math.floor(n/10),v=n%10
       query={...Matching.defaults(sport),start:query.start,venue:v,format:sport===2?v:0}
       go(0);$('#matchPanel').scrollIntoView({block:'center'})

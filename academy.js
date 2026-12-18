@@ -17,6 +17,16 @@ const Academy=(()=>{
     try{localStorage.setItem(key+k,text)}catch{failed=true}
     return !failed
   }
+  // 底图或草稿超出本机容量时保留上次保存的数据
+  function persist(k,v){
+    if(failed){mem[k]=JSON.stringify(v);return false}
+    try{
+      const text=JSON.stringify(v)
+      localStorage.setItem(key+k,text)
+      mem[k]=text
+    }catch{throw Error('浏览器存储空间不足，请缩小底图后重试。已保存的版本不变。')}
+    return true
+  }
   const day=(now=Date.now())=>new Date(now+8*3600000).toISOString().slice(0,10)
   const shift=(date,n)=>new Date(Date.parse(date+'T00:00Z')+n*86400000).toISOString().slice(0,10)
   const weekday=date=>(new Date(date+'T00:00Z').getUTCDay()+6)%7
@@ -36,6 +46,8 @@ const Academy=(()=>{
   const initialRule=(school=0)=>({school,version:1,min:2000,fast:240,slow:540,start:360,end:1320,coverage:school===pilot.id?100:80,zones:school===pilot.id?['track']:['track','lake'],custom:[],quota:school===pilot.id?30:20,perDay:1,active:true,geo:null})
   const seedNumber=(i,n=0)=>String(20260101+i*1000+n)
   function seed(i){
+    // 入驻学校从空名册开始，避免误带其他学校的成绩和班级
+    if(i>=4)return {id:i,name:schoolNames[i],students:[],binding:'',rule:{...initialRule(i),zones:[],coverage:100},runs:[],rooms:[],offline:false,created:day()}
     const names='林一禾 陈星晚 徐知远 温予安 郭然 刘汐 吕牧 钟小雨 许青 董博 周岚 张路 王子墨 李简 安宁 顾杨 星临 唐亦晨 林麦 陈嘉林 张一一 夏星 顾清风 钱远 舒晨 叶真 任心 黄航 戚小明 魏庭 冯越 白川 苏帆 吕春雨 方恒 赵秋'.split(' ')
     const departments=['计算机学院','经济管理学院','艺术与设计学院']
     const classes=['软件工程 2401','工商管理 2402','视觉传达 2401']
@@ -103,7 +115,8 @@ const Academy=(()=>{
     return {times,meters,complete:times>=s.rule.quota,percent:Math.min(100,Math.floor(100*times/s.rule.quota)),pending:s.runs.filter(r=>r.number===n&&r.status!=='done'&&r.pass).length}
   }
   const forDay=(s,n,date)=>s.runs.filter(r=>r.number===n&&r.date===date&&r.pass)
-  const selected=rule=>rule.school===pilot.id?pilot.zones:[...zones.filter(z=>rule.zones.includes(z.id)),...(rule.custom.length?[{id:'custom',name:'自定义区域',color:'#8859ce',pts:rule.custom}]:[])]
+  const fixed=rule=>rule.school===pilot.id&&(!rule.map||rule.map.id==='main')
+  const selected=rule=>fixed(rule)?pilot.zones:Array.isArray(rule.areas)?rule.areas:[...zones.filter(z=>rule.zones.includes(z.id)),...(rule.custom.length?[{id:'custom',name:'自定义区域',color:'#8859ce',pts:rule.custom}]:[])]
   const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
   function contains(p,poly){
     let result=false
@@ -139,19 +152,21 @@ const Academy=(()=>{
       for(let j=i+2;j<pts.length;j++){
         if(i===0&&j===pts.length-1)continue
         const c=pts[j],d=pts[(j+1)%pts.length]
-        if(cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0)return false
+        const overlap=[0,1].every(n=>Math.max(a[n],b[n])>=Math.min(c[n],d[n])&&Math.min(a[n],b[n])<=Math.max(c[n],d[n]))
+        if(overlap&&cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0)return false
       }
     }
     return Math.abs(area)>800
   }
   function validate(r){
-    if(r.school===pilot.id&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
+    if(fixed(r)&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
+    if(r.school===pilot.id&&r.coverage!==100)throw Error('吕梁学院试点须全程在塑胶田径场内。')
     for(const [k,min,max] of [['min',100,20000],['fast',120,1200],['slow',120,1800],['start',0,1439],['end',0,1439],['coverage',1,100],['perDay',1,9],['quota',1,200]]){
       if(!Number.isInteger(r[k])||r[k]<min||r[k]>max)throw Error('请按提示范围填写数字，配速和时间要完整。')
     }
     if(r.fast>r.slow)throw Error('最快配速用时不能大于最慢配速。')
     if(r.start>=r.end)throw Error('结束时间需晚于开始时间。')
-    if(!selected(r).length)throw Error('请至少选择一个有效区域。')
+    if(!selected(r).length&&(r.map||!(r.school>=4)))throw Error('请至少选择一个有效区域。')
     if(r.custom.length&&!validPolygon(r.custom))throw Error('请标出至少 3 个不交叉的边界点。')
     return r
   }
@@ -167,7 +182,7 @@ const Academy=(()=>{
       ['距离',meters>=r.min,'至少 '+km(r.min)+' km'],
       ['配速',pace>=r.fast-1e-9&&pace<=r.slow+1e-9,mmss(r.fast)+' – '+mmss(r.slow)+'/km'],
       ['时段',start>=r.start&&end<=r.end,stamp(r.start)+' – '+stamp(r.end)],
-      ['区域',inRange,limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
+      ['区域',inRange&&(r.map?selected(r).length>0:!(r.school>=4)),limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
       ['次数',(run.used||0)<r.perDay,'每日最多 '+r.perDay+' 次']
     ]
     if(!r.active)tests.unshift(['状态',false,'本校已暂停校园跑'])
@@ -182,6 +197,8 @@ const Academy=(()=>{
     const known=s.runs.find(x=>x.id===run.id)
     if(known)return known
     const data={...run,used:forDay(s,run.number,run.date).length}
+    if(data.rule?.map&&data.rule.school!==s.id)throw Error('地图与当前学校不一致。')
+    if(data.rule?.map?.custom&&!data.simulated)data.issue='校区地图尚未实测，仅计个人运动'
     if(s.id===pilot.id){
       if(data.rule?.school!==s.id)throw Error('校园跑标准与当前学校不一致。')
       validate(data.rule)
@@ -211,6 +228,6 @@ const Academy=(()=>{
     write('school'+i,s)
     return true
   }
-  return {schoolNames,schoolOrder,pilotId:pilot.id,zonesFor,read,write,day,shift,weekday,km,mmss,stamp,minutes,pad,uid,copy,seed,seedNumber,school,change,bound,studentKey,lookup,bind,unbind,roster,metrics,forDay,zones,initialRule,selected,contains,portion,validPolygon,validate,grade,submit,drain,sync,failed:()=>failed}
+  return {schoolNames,schoolOrder,pilotId:pilot.id,zonesFor,read,write,persist,day,shift,weekday,km,mmss,stamp,minutes,pad,uid,copy,seed,seedNumber,school,change,bound,studentKey,lookup,bind,unbind,roster,metrics,forDay,zones,initialRule,selected,contains,portion,validPolygon,validate,grade,submit,drain,sync,failed:()=>failed}
 })()
 if(typeof module!=='undefined')module.exports=Academy

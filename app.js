@@ -19,13 +19,13 @@ let schoolId=Luliang.id
 try {
   const stored=localStorage.getItem(schoolKey)
   if(stored!==null&&schools[Number(stored)])schoolId=Number(stored)
-  if(window.top.location.hash==='#lvliang')schoolId=Luliang.id
+  if(window.top.location.hash==='#lvliang'){schoolId=Luliang.id;CampusStore.select(schoolId,'main')}
   localStorage.setItem(schoolKey,schoolId)
 } catch {}
-const isLlu=(id=schoolId)=>id===Luliang.id
+function isLlu(id){return arguments.length?id===Luliang.id:schoolId===Luliang.id&&CampusStore.choice(schoolId)==='main'}
 const schoolPicture=(name='campus')=>isLlu()?'llu-campus':name
 const campus=()=>schools[schoolId]
-const ground=()=>campus().grounds[0]
+const ground=()=>CampusStore.current(Academy.school(schoolId))?.live.fields.find(f=>f.open&&f.sport===0)?.name||'校园'
 const initial = () => ({
   profile:2, team:[0,1,2,3], start:1200, minutes:20, wish:-1, slot:1200, chosen:null,
   lit:[0,1,5], leaves:30, built:[], logs:[], read:false, synced:false,
@@ -109,6 +109,7 @@ sheet.addEventListener('click', e=>{
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dismiss()
 })
 function go(n) {
+  if(n===1&&CampusStudent.managed()&&!isLlu())return CampusStudent.map()
   if(n!==6&&typeof HomeTeam!=='undefined')HomeTeam.exitLab()
   dismiss()
   page=n
@@ -122,7 +123,7 @@ function render() {
     ${act('nav:0','<img src="assets/logo.svg" alt=""><b>少年跑</b>','brand')}
     <nav aria-label="主导航">${tabOrder.map((i,j)=>act('nav:'+i,icon(tabIcons[i],22)+`<span>${tabNames[j]}</span>`,(navId===i?'active ':'')+(i===5?'run-tab':''),navId===i?'aria-current="page"':'')).join('')}</nav>
     <div class="right-nav">
-      ${act('campus',icon('MapPin',17)+campus().name+icon('ChevronDown',14),'school','aria-label="切换学校，当前'+campus().name+'"')}
+      ${act('campus',icon('MapPin',17)+'<span>'+esc(campus().name)+'</span>'+icon('ChevronDown',14),'school','aria-label="切换学校，当前'+campus().name+'"')}
       <div class="mini-capsule">${act('profile',icon('Ellipsis',21),'','aria-label="更多与演示设置"')+act('nav:7',icon('CircleDot',17),'','aria-label="我的少年跑"')}</div>
     </div>
   </div></header>
@@ -141,7 +142,7 @@ function home(){
     </div>
   </section>
   <div class="deck">
-    ${isLlu()?CampusGuide.strip():''}
+    ${CampusStudent.strip()}
     <div class="y-tiles">${Student.campusTile()}${HomeTeam.tile()}</div>
     ${matchPanel()}
     ${Student.extras()}

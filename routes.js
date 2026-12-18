@@ -25,8 +25,8 @@ const CampusRoutes=(()=>{
     bhi:['lake','ginkgo','Q389 484 431 500 Q484 565 400 602 L336 637 Q464 664 570 620']
   }
   const sampleCourse='M787 188 C658 151 707 54 824 72 L968 111 C1105 153 1026 252 911 220 Z'
-  function list(){
-    if(isLlu())return Luliang.routes
+  function list(llu=isLlu()){
+    if(llu)return Luliang.routes
     return [
       ['图书馆下课线','自习结束，经过钟楼广场和林荫路，到操场西门。','树荫 · 饮水机',[['lt',450],['tg',750]]],
       [ground()+'四圈','从白线出发，沿环形跑道跑四圈，最后回到白线。','路灯 · 补水点',Array.from({length:4},()=>['lap',400])],
@@ -37,9 +37,9 @@ const CampusRoutes=(()=>{
       ['环校一周','从操场出发，经北门、图书馆、星月桥、银杏大道和宿舍园回到操场。','隐藏路线 · 环线',[['gn',480],['nl',720],['lg',380],['bx',660],['br',240],['bhi',670],['ih',850],['he',340],['eg',460]]]
     ]
   }
-  function describe(i){
-    const {places,roads,course}=isLlu()?Luliang:{places:samplePlaces,roads:sampleRoads,course:sampleCourse}
-    const [title,desc,tag,items]=list()[i]
+  function describe(i,llu=isLlu()){
+    const {places,roads,course}=llu?Luliang:{places:samplePlaces,roads:sampleRoads,course:sampleCourse}
+    const [title,desc,tag,items]=list(llu)[i]
     let total=0
     const legs=items.map(([key,meters],j)=>{
       const [from,to,line]=key==='lap'?['track','track',course]:roads[key]
@@ -75,9 +75,11 @@ const CampusRoutes=(()=>{
     return `<div class="route-map ${cls}" data-plan="${i}" role="img" aria-label="${route.title}，从${route.start}到${route.end}">${pic('map','route-base') +line(i)}</div>`
   }
   function shortcut(){
+    if(CampusStudent.managed()&&!isLlu())return CampusStudent.shortcut()
     return act('routeList',map(3,'route-thumbnail')+'<span><b>校园跑步路线</b><small>'+(isLlu()?'弘礼楼小环线 · 个人探索':'星月湖环线 · 2.40 公里')+'</small></span>'+icon('ChevronRight',19,'push'),'paper running-routes')
   }
   function catalogue(){
+    if(CampusStudent.managed()&&!isLlu())return CampusStudent.map()
     modal('校园跑步路线',`<p class="route-intro">${campus().name} · ${isLlu()?'校园跑只认塑胶田径场。以下路线用于个人探索预演，里程为示例。':'点击路线可查看每一段路怎么走。'}</p>
       <div class="route-list">${list().map((item,i)=>{
         const r=describe(i),locked=i===6&&db.lit.length!==6

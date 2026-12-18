@@ -1,0 +1,131 @@
+/* 手机主界面 */
+:root{--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--gutter:15px}
+body{padding-top:var(--top);-webkit-text-size-adjust:100%;overscroll-behavior-y:contain}
+html.on-device{--top:49px;--bottom:22px}
+nav{height:calc(62px + var(--bottom));padding-bottom:var(--bottom);gap:0}
+nav button{font-size:12px}
+nav button .ico{width:23px;height:23px}
+nav button.active svg{fill:#dbf4e8}
+nav button.active{color:#008151}
+.bar{height:51px;gap:6px}
+.right-nav{gap:6px}
+.right-nav button{min-height:44px}
+.right-nav .bell{width:35px}
+.bell i{right:4px;top:8px}
+.right-nav .profile{width:39px}
+.brand{height:44px}
+.brand b{font-size:24px;letter-spacing:-1.5px}
+.brand img{width:39px}
+.school{font-size:14px;gap:4px}
+.school svg:last-child{display:block;width:13px}
+.mast{padding:1px 0 0;position:relative;z-index:6}
+main.wrap{padding-top:14px;padding-bottom:calc(84px + var(--bottom))}
+body:has(.hero){background:linear-gradient(180deg,#cff3f2 0px,#e3f8f3 200px,transparent 300px) no-repeat}
+body:has(.hero) .mast{background:transparent}
+.on-device body:has(.hero):before{background:#d1f3f2}
+main.wrap:has(.hero){padding-top:0}
+.hero{height:clamp(198px,54vw,268px);width:100vw;margin-left:calc(50% - 50vw);overflow:visible;background:transparent;border-radius:0;position:relative}
+.hero .scene{height:111%;width:100%;left:0;top:auto;bottom:0;object-fit:fill;mask-image:linear-gradient(to bottom,transparent 2%,black 31%,black 92%,transparent)}
+.hero-copy{margin:11px 0 0 5.4%}
+.today,.weather{font-size:12px;letter-spacing:0}
+.hero-copy h1{font-size:clamp(22px,6.7vw,32px);line-height:1.3;margin:9px 0 17px;font-weight:900}
+.hero-actions{gap:8px}
+.hero-actions button,.hero-actions .primary{padding:0 11px;height:40px;gap:5px;font-size:14px}
+.hero-actions .ico{width:17px}
+.deck{position:relative;margin-top:-19px;gap:14px}
+.match-panel{border:0;border-radius:23px;padding:17px 18px 16px;box-shadow:0 6px 22px #1536200b;gap:13px}
+.panel-top h2{font-size:22px;font-weight:820}
+.panel-top .link{font-size:13px}
+.panel-top .sync-logo{height:31px;width:31px}
+.panel-top .anon-tag{font-size:12px}
+.sport-grid{gap:11px}
+.sport{flex-direction:column;height:86px;border-radius:15px;gap:0;font-size:15px;padding:4px 0 7px}
+.sport img{width:49px;height:49px;object-fit:contain}
+.sport.s0 img{width:55px}
+.sport.selected span{top:7px;right:7px;width:15px;height:15px}
+.switch-role{padding:3px}
+.switch-role button{font-size:14px;height:36px}
+.match-select{height:40px;font-size:14px;font-weight:500;gap:6px}
+.match-select svg{width:16px}
+.match-as{font-size:13px;gap:7px}
+.match-as b{font-size:14px}
+.panel-end{padding-top:13px;margin-top:-5px;gap:3px}
+.match-start{height:47px;min-width:143px;border-radius:25px;font-size:16px}
+.feature h2{letter-spacing:-.03em}
+.side{gap:12px}
+.side .feature{min-height:125px;padding:13px 12px}
+.side .feature h2{font-size:17px}
+.side .feature p{font-size:12px;margin-top:4px}
+.side .feature strong{margin-top:auto;padding:5px 8px 5px 10px}
+.birds{width:46%;right:2%;top:73%}
+.side .discover:before{background:linear-gradient(#ebfaeb 16%,#effbead9 34%,#effbe900 74%)}
+.dialog-body{padding-bottom:calc(22px + var(--bottom))}
+.dialog-head{padding-top:24px}
+.dialog-head:before{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);height:4px;width:35px;background:#d9e2dd;border-radius:5px}
+dialog,.player,.sync-sheet,.duo{width:100%;border-radius:26px 26px 0 0;max-height:min(93dvh,calc(100dvh - var(--top) - 10px))}
+textarea{font-size:16px}
+.link,.close,.switch-role button,.hero-actions button,.pin,.stepper button,.quick button,.profile,.bell,.match-select,.playback{position:relative}
+.pin{position:absolute}
+.link:after,.close:after,.switch-role button:after,.hero-actions button:after,.stepper button:after,.quick button:after,.playback:after,.match-select:after{content:'';position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);height:max(100%,44px)}
+.close:after,.playback:after,.stepper button:after{left:-6px;right:-6px}
+.dialog-body .option{min-height:44px}
+.chat-title .link,.exit-line .link{min-height:34px}
+@media(max-width:390px){
+  :root{--gutter:13px}
+  .hero-actions button,.hero-actions .primary{padding:0 10px;font-size:13px}
+  .match-panel{padding:16px;gap:12px}
+  .match-select{font-size:13px}
+  .sport{height:80px}
+  .sport img{height:45px}
+  .match-start{min-width:130px;font-size:15px}
+  .side .feature{min-height:126px;padding:12px 10px}
+  .panel-top h2{font-size:21px}
+  .match-as{font-size:12px}
+  .side .feature p{font-size:11px}
+}
+@media(max-width:360px){
+  .hero-actions button,.hero-actions .primary{padding:0 9px;font-size:12px;gap:4px}
+  .hero-actions .ico{width:15px}
+  .school{font-size:12px}
+  .school svg{display:none}
+  .brand b{font-size:22px}
+  .brand img{width:32px}
+  .match-panel{padding:14px}
+  .match-select{font-size:12px;gap:4px}
+  .match-start{min-width:110px}
+  .panel-top h2{font-size:19px}
+  .panel-top .link,.match-as b{font-size:12px}
+  .side .feature h2{font-size:15px}
+}
+@media(max-width:342px){
+  .hero-actions .ico{display:none}
+  .hero-copy{margin-top:9px}
+  .panel-top h2{font-size:18px}
+  .hero-actions button,.hero-actions .primary{font-size:13px;padding:0 12px}
+  .match-panel{padding:13px;gap:11px}
+  .match-select{font-size:12px}
+  .sport.selected span{width:12px;height:12px}
+}
+
+body{font-size:15px}
+.on-device main.wrap:has(.hero){padding-bottom:calc(72px + var(--bottom))}
+.on-device body:before{transition:background-color .15s}
+.on-device .mast{z-index:auto}
+.on-device .bar{position:relative;z-index:3}
+.on-device nav{z-index:12}
+.on-device body:before{z-index:10}
+header.mast{z-index:auto}
+.bar{position:relative;z-index:3}
+dialog .dialog-head{touch-action:pan-x;user-select:none}
+dialog[open]{animation:up .24s cubic-bezier(.18,.72,.36,1)}
+@keyframes up{from{opacity:.8;transform:translateY(3rem)}to{opacity:1;transform:none}}
+body.modal{overscroll-behavior:none}
+body:has(.hero) .match-panel{position:relative}
+body:has(.hero) .hero-actions{position:relative}
+body:has(.hero) .hero .scene{pointer-events:none}
+#app{min-height:calc(100dvh - var(--top))}
+#toast{font-size:14px}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none!important}}
+@media(max-width:360px){.side{grid-template-columns:1fr 1fr}.side .feature{padding:12px 9px}.side .feature p{font-size:11px}.birds{width:46%;right:0;top:72%}.feature strong{font-size:11px;padding:4px 7px}.match-as b{margin-left:0}}
+@media(max-width:342px){.side{grid-template-columns:1fr}.side .feature{padding:14px 16px}.birds{width:34%;top:50%;right:4%}}
+@media(min-width:480px) and (max-width:760px){.hero{height:255px}.hero-actions button,.hero-actions .primary{padding:0 18px;height:44px}.hero-copy h1{margin:12px 0 20px}.side .feature{min-height:154px;padding:18px}.birds{width:48%;top:65%}}

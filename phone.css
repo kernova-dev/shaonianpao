@@ -1,0 +1,27 @@
+/* 机身只在电脑展示，手机端没有二次套壳 */
+html.stage-view,html.stage-view body{height:100%;overflow:hidden;padding:0;margin:0}
+.desk{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 27% 18%,#fcfdf8 0%,#f0f6f1 46%,#dfeae5 100%);isolation:isolate}
+.desk:after{content:'';position:absolute;inset:0;opacity:.4;z-index:-1;background:linear-gradient(123deg,transparent 0%,#fff8 28%,transparent 28.2%,transparent 67%,#ffffff70 67.1%,transparent 100%);filter:blur(12px)}
+.case{position:absolute;width:428px;height:890px;padding:12px;border-radius:68px;background:linear-gradient(110deg,#9ba5a0 0,#282e2b 4%,#606765 9%,#1f2724 18%,#48514d 85%,#8f948f 94%,#0b100e 100%);box-shadow:inset 0 0 0 1px #121915,inset 0 0 0 2px #cacfc8bb,0 31px 62px -12px #20382d40,0 5px 12px #14211b18;transform-origin:center}
+.case:before{content:'';position:absolute;inset:4px;background:#101312;border-radius:65px;box-shadow:0 0 0 1px #0009}
+.display{position:relative;isolation:isolate;background:white;height:100%;width:100%;overflow:hidden;border-radius:57px;box-shadow:0 0 0 1px #060807;transform:translateZ(0)}
+.display iframe{width:100%;height:100%;display:block;border:0;color-scheme:light}
+.status{position:absolute;top:0;left:0;right:0;display:flex;height:52px;align-items:center;justify-content:space-between;pointer-events:none;color:#101817;padding:0 31px}
+.status b{font:700 16px Arial,sans-serif;letter-spacing:.2px;width:66px;text-align:center}
+.status svg{width:75px}
+.camera{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:block;width:115px;height:33px;border-radius:50px;background:#070a09}
+.camera:after{content:'';position:absolute;right:13px;top:12px;background:radial-gradient(circle at 60% 44%,#22324a,#11182a 45%,#0c0e1a 74%);border-radius:50%;width:9px;height:9px;box-shadow:0 0 0 3px #0f1112}
+.indicator{position:absolute;bottom:8px;height:5px;width:126px;background:#10231c;opacity:.9;border-radius:12px;left:50%;transform:translateX(-50%);pointer-events:none}
+.key-up,.key-down,.key-side{position:absolute;top:167px;background:linear-gradient(90deg,#1b2521,#68716d,#242e2a);height:65px;width:4px;border-radius:2px 0 0 2px;left:-3px}
+.key-down{top:251px}
+.key-side{top:221px;height:100px;right:-3px;left:auto;border-radius:0 2px 2px 0}
+.on-device{--top:49px;--bottom:22px;scrollbar-width:none}
+.on-device ::-webkit-scrollbar{display:none}
+.on-device body{padding-top:var(--top)}
+.on-device .mast{background:#f5f8f5}
+.on-device body:before{content:'';position:fixed;top:0;left:0;right:0;height:var(--top);background:#f5f8f5;z-index:7}
+.on-device nav{height:81px;padding-bottom:var(--bottom)}
+.on-device .dialog-body{padding-bottom:36px}
+.on-device dialog{max-height:92dvh}
+.on-device main.wrap{padding-bottom:calc(96px + var(--bottom))}
+.on-device #toast{bottom:105px}

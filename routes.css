@@ -1,0 +1,50 @@
+/* 校园路线和普通跑步的轨迹 */
+.measured-track{padding:16px;margin-top:14px}
+.measured-track>svg{width:100%;max-width:370px;margin:10px auto 0}
+#actualProgress{text-align:center;font-size:13px;margin:7px auto 0;color:#1a6245}
+#actualScrub{width:100%;display:block;height:32px;margin:0}
+.run-home .running-routes{min-height:80px}
+.route-map{position:relative;isolation:isolate;border-radius:17px;overflow:hidden;aspect-ratio:1100/668;background:#e9f5e7}
+.route-base{width:100%;height:100%;object-fit:fill;display:block}
+.route-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #163d2240)}
+.running-routes,.route-card{width:100%;white-space:normal;gap:12px;text-align:left;justify-content:start}
+.running-routes{padding:10px 15px 10px 11px;font-weight:700}
+.running-routes b,.route-card b{font-size:16px;display:block}
+.running-routes small,.route-card small{font-size:13px;display:block;margin-top:3px}
+.running-routes .ico,.route-card>.ico{color:#577866}
+.route-thumbnail{width:28%;border-radius:11px;min-height:52px;flex:none}
+.route-card .route-thumbnail{width:31%}
+.route-thumbnail .route-lines{filter:none}
+.route-card{padding:13px 0;border-bottom:1px solid var(--line);gap:11px}
+.route-list{margin-bottom:16px}
+.route-sheet .dialog-body{padding-top:14px}
+.route-sheet .dialog-head{position:sticky;top:0;background:#fff;padding-bottom:9px;z-index:1}
+.route-key,.route-figure,.pace-picks,.waypoints>div,.route-readout{display:flex;align-items:center;justify-content:space-between}
+.route-key{gap:8px;margin-top:9px;font-size:12px;color:#4e685b}
+.route-key span:before{display:inline-block;content:'';width:8px;height:8px;border-radius:8px;background:#008250;margin-right:5px}
+.route-key span+span:before{background:#ed6b27}
+.route-figure{margin:14px 0;gap:6px}
+.route-figure b{font-size:26px;letter-spacing:-.03em;line-height:1.2}
+.route-figure small{font-size:13px}
+.route-figure>span{font-size:12px;color:#008452;background:#e5f8ee;border-radius:10px;font-weight:600;padding:6px 9px}
+.pace-picks{gap:6px;font-size:14px;background:#f2f6f3;color:#567062;border-radius:13px;padding:4px 4px 4px 12px;margin:12px 0}
+.pace-picks button{flex:1;font-size:15px;height:38px;border-radius:10px;font-weight:600}
+.pace-picks button.selected{background:white;color:#007c4f;box-shadow:0 1px 5px #0b3d2317}
+.route-intro{font-size:14px;line-height:1.6}
+.waypoints{margin:12px 0}
+.waypoints>div{height:37px;position:relative;gap:9px;font-size:14px}
+.waypoints>div:not(:last-child):before{position:absolute;content:'';border-left:2px dotted #87ae98;left:10px;height:16px;top:29px}
+.waypoints b{font-weight:600}
+.waypoints i{display:grid;place-items:center;font-size:12px;font-style:normal;color:#215b88;background:#e2f1fb;height:22px;width:22px;border-radius:50%}
+.waypoints>div:first-child i{color:white;background:#008250}
+.waypoints>div:last-child i{color:white;background:#ed6b27}
+.waypoints small,.waypoints span{font-size:12px}
+.waypoints span{margin-left:auto;color:#52665c}
+.route-sheet .actions{margin-top:12px;position:sticky;bottom:0;padding:8px 0 4px;background:#fffffff7}
+.route-sheet .actions button{height:47px;padding:0 15px}
+#routeLive{margin-top:16px}
+.route-readout{margin:16px 4px 7px}
+.route-readout strong{color:#007948;font:700 29px/1.1 Arial,sans-serif}
+.route-readout span{font-size:14px}
+#legText{padding:12px 16px;background:#e7f7ee;border-radius:13px;font-size:15px;font-weight:600;color:#166344}
+@media(max-width:355px){.route-card{gap:7px}.route-card small,.route-key{font-size:11px}.route-card b{font-size:14px}.route-figure b{font-size:20px}.route-figure>span{font-size:11px;padding:6px}.waypoints>div{font-size:13px;gap:6px}.route-card .route-thumbnail{width:28%}.route-readout span{font-size:13px}.running-routes{gap:8px}.running-routes small{font-size:12px}}

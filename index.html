@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f8f5">
+  <meta name="description" content="少年跑手机互动原型。记录跑步，预演校园路线，体验同校匿名约跑与篮球、足球补位。匹配均为模拟。">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="少年跑">
+  <title>少年跑 · 学生小程序与教师工作台</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="match.css">
+  <link rel="stylesheet" href="phone.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="running.css">
+  <link rel="stylesheet" href="routes.css">
+  <link rel="stylesheet" href="youth.css">
+  <link rel="stylesheet" href="dorm.css">
+  <link rel="stylesheet" href="race.css">
+  <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/icons.js"></script>
+  <!-- 离线预览才需要额外的内嵌插画，线上直接使用同源的校园图片 -->
+  <script id="offline-art">
+    if (document.baseURI.startsWith('file:')) {
+      const art = document.createElement('script')
+      art.src = 'assets/postcard.js'
+      document.head.appendChild(art)
+    }
+  </script>
+  <script src="model.js"></script>
+  <script src="matching.js"></script>
+  <script src="academy.js"></script>
+  <script src="dorm-model.js"></script>
+  <script src="cat.js"></script>
+  <script src="precision.js"></script>
+  <script src="run-model.js"></script>
+  <script src="app.js"></script>
+  <script src="running.js"></script>
+  <script src="routes.js"></script>
+  <script src="circle.js"></script>
+  <script src="duo.js"></script>
+  <script src="dorm.js"></script>
+  <script src="race.js"></script>
+  <script src="student.js"></script>
+  <script src="workbook.js"></script>
+  <script src="teacher.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>

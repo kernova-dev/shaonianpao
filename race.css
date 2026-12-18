@@ -1,0 +1,79 @@
+.r-card,.race-school,.race-resume,.race-controls label{background:#fff;border-radius:18px;padding:15px}
+.r-card h2{font-size:18px}
+.r-school{background:linear-gradient(110deg,#e0f7e9,#e8f6ea);display:grid;gap:12px}
+.r-school h2{font-size:16px}
+.r-school .line{gap:7px}
+.r-school p,.r-card p,.race-school p{font-size:13px;line-height:1.65}
+.r-school .primary{font-size:13px;height:38px;padding:0 13px}
+.r-school b{font-size:14px}
+.race-config{display:grid;gap:13px}
+.race-config .wide,.race-detail .wide{margin-top:0}
+.race-school{background:#eef8f1;padding:13px 16px}
+.race-school h3{margin:0 0 6px}
+.race-school em,.race-top em{font:600 12px/1.2 Arial,sans-serif;background:white;border-radius:6px;color:#007c55;padding:3px 6px;vertical-align:middle}
+.race-school .link{margin:6px 0 0;font-size:13px;min-height:23px}
+.race-map{background:#d8edda;isolation:isolate;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1100/668}
+.race-map .race-base,.race-map svg{width:100%;height:100%;position:absolute;inset:0}
+.race-map .race-base{object-fit:fill}
+.race-map .trail-marker circle:first-child{animation:runPulse 1.6s ease-in-out infinite}
+@keyframes runPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.race-options,.race-controls,.r-links,.grade-money,.sim-stats,.gps-qualification{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.race-options button,.sim-paces button{flex:1;height:35px;background:#f1f6f2;border-radius:11px;font-size:13px}
+.race-options button.selected,.sim-paces button.selected{background:#dcf8e6;color:#00774d;box-shadow:inset 0 0 0 1.5px #07945c;font-weight:700}
+.race-controls label{border:1px solid #e1eae3;border-radius:12px;min-width:0;flex:1;font-size:12px;background:#fbfdfb;color:#5d7166;padding:8px 11px}
+.race-controls select,.race-controls input{display:block;width:100%;background:transparent;border:0;padding:0;min-height:32px;font-size:16px;color:#103929;font-weight:680;box-shadow:none}
+.race-fine{font-size:12px;line-height:1.65;color:#6b7b71}
+.r-links button{font-size:13px;min-height:37px}
+.grade-badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:750;padding:6px 10px;border-radius:50px;white-space:nowrap;min-height:31px}
+.grade-badge.no{background:#fff1d9;color:#a54b03;border:1px solid #f7c583}
+.grade-badge.yes{background:#017a4e;color:#fff;border:1px solid #00744a;box-shadow:0 2px 8px #00754b23}
+.race-state{min-height:44px}
+.race-top{height:58px;position:sticky;top:var(--top);background:#effaf4;display:flex;align-items:center;z-index:4;gap:6px}
+.race-top b{font-size:17px;display:flex;align-items:center;gap:8px}
+.race-top .race-state{margin-left:auto}
+.sim-map{position:relative}
+.sim-map .race-map{border-radius:19px}
+.sim-map .race-pin,.sim-map #lapNo{padding:4px 9px;display:flex;align-items:center;gap:4px;background:#fffe;color:#143d2a;font-size:12px;font-weight:680;position:absolute;top:10px;left:10px;border-radius:30px;box-shadow:0 2px 10px #0f522829}
+.sim-map #lapNo{left:auto;top:auto;right:11px;bottom:11px}
+#simStage{display:flex;flex-direction:column;min-height:calc(100dvh - var(--top))}
+.sim-body{flex:1;display:grid;gap:14px;padding:18px 0 2px}
+.sim-distance{text-align:center;align-self:center}
+.sim-distance b{display:block;line-height:1.05;font:780 clamp(54px,16vw,76px)/1 Arial,sans-serif;letter-spacing:-.055em;color:#123e30}
+.sim-stats{justify-content:space-around;gap:0}
+.sim-stats>div,.grade-money>div{display:grid;gap:3px;flex:1;text-align:center}
+.sim-stats>div+div,.grade-money>div+div{border-left:1px solid #d8e4db}
+.sim-stats b{font:720 clamp(18px,5.5vw,25px) Arial,sans-serif}
+.sim-stats small{font-size:12px}
+#simCheck{display:block;width:100%;text-align:left;white-space:normal;background:#fff4df;color:#9c4f12;border-radius:15px;font-size:13px;padding:12px 14px}
+#simCheck span{display:flex;gap:6px;align-items:center}
+#simCheck.ok{color:#006a49;background:#dff5e8}
+.grade-progress{height:6px;border-radius:12px;overflow:hidden;background:#fff;margin:10px 0 7px}
+.grade-progress i{background:#f7a339;display:block;height:100%;border-radius:12px}
+.ok .grade-progress i,.r-card .grade-progress i{background:#009767}
+.r-card .grade-progress{background:#e2ede6}
+#simCheck small{font-size:12px;color:inherit}
+.sim-adjust .line{gap:8px}
+.sim-adjust button.link{padding:8px 10px;font-size:13px;background:#e3f3e9;border-radius:10px;min-height:35px}
+.sim-adjust{display:grid;gap:10px;align-content:center}
+.sim-paces button{background:white;height:31px}
+.sim-run .stop-pad{z-index:5;background:linear-gradient(transparent,#f5faf6 16%);padding-top:17px;padding-bottom:calc(12px + var(--bottom))}
+.sim-run .stop-pad button{height:53px;font-size:17px}
+.grade-money{margin:17px 0}
+.grade-money b{font:730 30px/1.2 Arial,sans-serif;letter-spacing:-.05em}
+.grade-money>div+div b{color:#00784d}
+.grade-checks{display:grid;gap:10px;padding:8px 0 14px}
+.grade-checks>div{display:flex;align-items:center;gap:9px;font-size:14px}
+.grade-checks .yes svg{color:#008453}
+.grade-checks .no{color:#b45609}
+.grade-checks span{margin-left:auto;text-align:right;font-size:13px}
+.race-detail .line h2{font-size:17px}
+.race-detail .race-map,.race-detail .sim-stats{margin:13px 0}
+.race-detail .reason{padding:9px 13px;background:#f4f6f3;border-radius:10px;color:#234237}
+.r-feed{display:grid;gap:10px;margin-top:14px}
+.r-feed>button{width:100%;justify-content:flex-start;text-align:left}
+.r-feed button>span:nth-child(2){display:grid;gap:3px}
+.r-feed .push{font-size:13px;color:var(--green)}
+.gps-qualification{padding:10px 12px;background:#fffe;border-radius:12px;font-size:12px;margin:2px 0 5px}
+.gps-qualification span:last-child{text-align:right;flex:1}
+.live-run>.run-bar{position:sticky;z-index:4;top:var(--top);background:#effaf4}
+@media(max-width:360px){.runner-page{padding-left:12px;padding-right:12px}.grade-badge{font-size:12px;padding:6px 8px}.sim-adjust button.link{font-size:12px}.race-top b{font-size:15px}.r-school b{font-size:12px}.r-school p{font-size:11px}.race-options button{font-size:12px}}

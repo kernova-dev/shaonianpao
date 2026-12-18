@@ -1,0 +1,107 @@
+/* 少年跑 · 竖屏小程序展示 */
+:root{--green:#008a5b;--ink:#112f28;--surface:#f4f7f4;--orange:#e6782a}
+select{font:inherit;color:inherit}
+button{touch-action:manipulation}
+.mini-capsule{background:#ffffff96;border:1px solid #122a2628;border-radius:30px;display:flex;align-items:center;height:32px;position:relative}
+.mini-capsule:after{content:'';width:1px;height:16px;background:#17262229;position:absolute;left:50%;pointer-events:none}
+.right-nav .mini-capsule button{width:39px;min-height:40px;color:#15231e}
+.mini-capsule button:first-child svg {fill:#172d26;stroke-width:3}
+.mini-capsule button:last-child svg {stroke-width:2.7}
+.mast .school{font-size:13px;font-weight:580}
+.brand b{letter-spacing:-.08em}
+.bar{height:48px}
+.right-nav{gap:12px}
+.bar .brand{gap:4px}
+.hero{height:clamp(185px,52vw,244px)}
+.hero-copy{margin-top:4px}
+.hero-copy h1{font-size:clamp(24px,6.6vw,32px);margin:9px 0 15px}
+.hero-copy .primary{background:#008455;box-shadow:0 4px 12px #00653f24}
+.hero-actions .primary,.hero-actions .glass{gap:5px;font-size:13px;height:39px;padding:0 11px}
+.hero-copy .today{font-weight:500}
+.hero .scene{height:115%;mask-image:linear-gradient(to bottom,transparent,black 26%,black 93%,transparent)}
+.deck{margin-top:-13px;gap:12px}
+.y-tiles{display:grid;grid-template-columns:.96fr 1.04fr;gap:10px}
+.y-tile{box-sizing:border-box;position:relative;isolation:isolate;display:block;text-align:left;min-width:0;padding:13px 12px 12px 15px;border-radius:20px;overflow:hidden;box-shadow:0 4px 12px #36473208;height:126px}
+.y-tile div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.y-tile small,.y-tile em,.y-tile span{display:flex;align-items:center;gap:4px;font-size:12px;font-style:normal;color:inherit;line-height:1.45}
+.y-tile small{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.y-tile b{font-size:clamp(16px,4.9vw,22px);letter-spacing:-.03em;font-weight:850;line-height:1.4;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.y-tile b small{display:inline;font-size:13px}
+.y-campus{background:linear-gradient(110deg,#064d39,#007c53);color:white}
+.y-campus div{position:relative;z-index:1}
+.y-campus em,.y-campus small{color:#d7fae7}
+.y-campus span{color:#133f26;background:#d2fa78;font-weight:720;border-radius:30px;padding:4px 9px;font-size:12px;margin-top:3px}
+.y-lanes{position:absolute;right:-42px;width:115px;color:#c2f3c3;top:12px;opacity:.25}
+.y-cat{background:radial-gradient(ellipse at right 80%,#ffcf7b 0%,transparent 65%),linear-gradient(120deg,#fff9e7,#ffe5ab);color:#593718}
+.y-cat div{height:100%;gap:4px}
+.y-cat b{max-width:69%;font-size:clamp(15px,4.1vw,20px);margin:2px 0 0}
+.y-cat em{font-size:11px;color:#77481a;font-weight:500;position:absolute;bottom:14px}
+.y-cat .hp-bar{height:6px;width:45%;background:#efd69f;margin-top:7px}
+.y-cat .hp-bar i{background:#f48729}
+.y-cat>.kitten{width:51%;position:absolute;bottom:12px;right:-4%;z-index:-1;filter:drop-shadow(0 3px 2px #78441416)}
+.y-cat:after{position:absolute;content:'✦';right:12%;top:8%;color:#f5a528;font-size:16px}
+.deck .match-panel{padding:13px 16px 12px;gap:10px}
+.deck .panel-top h2{font-size:19px}
+.deck .sport{height:70px;font-size:14px;gap:0}
+.deck .sport img{width:43px;height:43px}
+.deck .sport.s0 img{width:49px}
+.deck .switch-role button{height:32px}
+.deck .match-select{height:35px}
+.deck .panel-end{padding-top:10px}
+.deck .match-start{height:43px;font-size:15px}
+.y-extras{display:grid;grid-template-columns:1.23fr 1fr .9fr;gap:8px}
+.y-extras button{border-radius:17px;background:white;flex-direction:column;gap:5px;padding:10px 3px;font-size:13px;min-height:88px}
+.y-extras img{width:46px;height:44px;object-fit:contain;mix-blend-mode:multiply}
+.y-me,.y-home,.y-list,.y-form{display:grid;gap:13px}
+.y-identity{gap:12px}
+.y-identity h2{font-size:20px}
+.y-identity p{font-size:13px}
+.y-settings{width:46px;min-height:48px}
+.y-pass{background:linear-gradient(125deg,#104838,#006d51);color:white;border-radius:20px;padding:19px;display:grid;gap:16px}
+.y-pass h2,.y-pass .link,.y-pass h2 svg,.y-pass small{color:#f8ffed}
+.y-pass h2{font-size:17px}
+.y-pass .secondary{background:#ffffff20;color:white;height:36px;font-size:14px}
+.y-sums{display:flex;justify-content:space-between;padding:0 7px}
+.y-sums>div{display:grid;gap:5px}
+.y-sums b{font:700 27px/1.2 Arial,sans-serif;letter-spacing:-1px}
+.y-sums em{font:500 15px Arial;opacity:.7}
+.y-list{border-radius:20px;padding:5px 16px;gap:0;background:white}
+.y-list button{justify-content:start;gap:11px;min-height:51px;font-size:15px}
+.y-list button+button{border-top:1px solid var(--line)}
+.y-list svg{color:var(--green)}
+.y-list .push,.y-list svg:last-child{color:var(--sub);font-size:13px}
+.y-form label{display:grid;gap:6px;font-weight:620;font-size:14px}
+.y-form input,.y-form select,.y-field{background:#f6f8f6;min-width:0;width:100%;padding:11px 13px;border:1px solid #e1ebe4;border-radius:13px;height:47px;font-size:16px;font-weight:480;line-height:1.35}
+.y-form p{font-size:14px}
+.y-form .wide,.y-form .y-fill{margin-top:0;min-height:36px}
+.y-detail{padding:12px 17px;margin:16px 0;display:grid;gap:11px;background:var(--surface);border-radius:15px}
+.y-detail p{display:flex;gap:16px;align-items:center;justify-content:space-between;font-size:14px}
+.y-detail b{max-width:75%;word-break:break-all;text-align:right;color:var(--ink)}
+.y-danger{color:#bd4323}
+.desk{background:radial-gradient(ellipse at 66% 25%,#ffffffa3,transparent 60%),linear-gradient(115deg,#eef5eb,#e2f2eb 68%,#d9eae3)}
+.desk:after{background:repeating-radial-gradient(ellipse at 119% 103%,transparent 0 31px,#ffffffa6 32px 34px,transparent 35px 36px);filter:none;mask-image:linear-gradient(100deg,transparent 55%,#000)}
+.desk-panel{display:none}
+@media(min-width:810px){
+ .desk .case{margin-left:clamp(215px,23vw,355px)}
+ .desk-panel{display:grid;position:absolute;right:calc(50% + clamp(110px,10vw,176px));width:232px;gap:23px}
+ .desk-panel .brand{gap:8px}
+ .desk-panel .brand b{font-size:40px}
+ .desk-panel .brand img{width:59px}
+ .desk-roles{display:flex;padding:4px;gap:4px;border-radius:14px;background:#dcebe2}
+ .desk-roles button{font-size:14px;font-weight:650;border-radius:11px;height:41px;padding:0 11px;gap:5px;flex:1;color:#405e53}
+ .desk-roles .chosen{background:white;color:#036946;box-shadow:0 2px 5px #0c664516}
+ .desk-shortcuts{display:grid;gap:4px}
+ .desk-shortcuts button{gap:13px;padding:0 13px;border-radius:12px;height:48px;font-weight:580;font-size:15px;color:#294c40}
+ .desk-shortcuts button:hover,.desk-roles button:hover{background:white}
+ .desk-shortcuts button svg:first-child{color:#0b895d}
+ .desk-shortcuts .push{color:#709388}
+ .desk-panel p{font-size:12px;color:#587668;line-height:1.9;margin-left:12px}
+}
+@media(max-width:365px){
+ .bar .brand b{font-size:21px}.bar .brand img{width:33px}.bar .right-nav{gap:5px}
+ .bar .school{font-size:12px}.mini-capsule button{max-width:35px}
+ .y-tile{padding-left:10px}.y-cat>.kitten{width:49%;bottom:21px}
+ .y-cat b{max-width:73%;font-size:14px}.y-cat em{font-size:10px}
+ .hero-copy h1{font-size:22px}.hero-actions button.primary,.hero-actions .glass{padding:0 9px;font-size:12px}
+ .y-extras button{font-size:12px}
+}

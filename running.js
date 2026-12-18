@@ -72,7 +72,7 @@ const Running=(()=>{
       </div>
       <div class="paper start-card">
         <div class="mode-list">${modes.map((name,i)=>act('rMode:'+i,name,selected(i===mode),pressed(i===mode)+(r?' disabled':''))).join('')}</div>
-        <div class="start-field">${pic('campus','field-sky')}
+        <div class="start-field">${pic(schoolPicture(),'field-sky')}
           ${act(r?'rOpen':'rStart',icon(r?'Timer':'Play',26,r?'':'solid')+'<b>'+(r?'继续跑步':mode===1?'定位开跑':'开始跑步')+'</b>','start-control')}
         </div>
         ${r?`<div class="run-draft"><b>已暂停 · ${visibleKm(r.meters)} · ${displayTime(r.used)}</b>${act('rOpen','查看','link')}</div>`:settings}
@@ -195,7 +195,7 @@ const Running=(()=>{
     show(`<div class="run-bar">${act('rFold',icon('ChevronDown',26),'run-back','aria-label="暂停并收起"')}
       <h1>${modes[r.mode]}</h1>${act('gpsInfo','判定中','race-state','id="gpsBadge" aria-live="polite"')}</div>
       <section class="run-focus">
-        <div class="focus-hero">${pic('campus','field-sky')}
+        <div class="focus-hero">${pic(schoolPicture(),'field-sky')}
           <div class="focus-data"><small>${r.mode===2?'运动时长':'距离 / 公里'}</small>
             <strong id="runMain"></strong>
             <p id="runCaption">${countLabel(r)}</p></div>

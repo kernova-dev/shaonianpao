@@ -1,6 +1,8 @@
-// 少年跑交互演示：学生与教师共用当前浏览器中的虚构学校。没有联网接口。
+// 学生与教师共用当前浏览器的演示数据，各校按编号隔离
 const Academy=(()=>{
-  const key='shaonianpao.v1.', mem={}, schoolNames=['南川大学','星海理工大学','青禾大学']
+  const pilot=typeof module!=='undefined'?require('./luliang.js'):Luliang
+  const key='shaonianpao.v1.', mem={}, schoolNames=['南川大学','星海理工大学','青禾大学',pilot.school.name]
+  const schoolOrder=[pilot.id,0,1,2]
   let failed=false
   const copy=x=>JSON.parse(JSON.stringify(x))
   function read(k,fallback){
@@ -30,18 +32,22 @@ const Academy=(()=>{
     {id:'garden',name:'银杏大道',color:'#d48224',pts:[[464,348],[560,309],[878,464],[891,593],[533,667],[420,642]]},
     {id:'whole',name:'校园全域',color:'#008b6b',pts:[[0,0],[1100,0],[1100,668],[0,668]]}
   ]
-  const initialRule=()=>({version:1,min:2000,fast:240,slow:540,start:360,end:1320,coverage:80,zones:['track','lake'],custom:[],quota:20,perDay:1,active:true,geo:null})
+  const zonesFor=r=>r.school===pilot.id?pilot.zones:zones
+  const initialRule=(school=0)=>({school,version:1,min:2000,fast:240,slow:540,start:360,end:1320,coverage:school===pilot.id?100:80,zones:school===pilot.id?['track']:['track','lake'],custom:[],quota:school===pilot.id?30:20,perDay:1,active:true,geo:null})
+  const seedNumber=(i,n=0)=>String(20260101+i*1000+n)
   function seed(i){
     const names='林一禾 陈星晚 徐知远 温予安 郭然 刘汐 吕牧 钟小雨 许青 董博 周岚 张路 王子墨 李简 安宁 顾杨 星临 唐亦晨 林麦 陈嘉林 张一一 夏星 顾清风 钱远 舒晨 叶真 任心 黄航 戚小明 魏庭 冯越 白川 苏帆 吕春雨 方恒 赵秋'.split(' ')
     const departments=['计算机学院','经济管理学院','艺术与设计学院']
     const classes=['软件工程 2401','工商管理 2402','视觉传达 2401']
     const students=names.map((name,n)=>{
-      const j=Math.floor(n/12),number=String(20260101+i*1000+n)
-      const count=n===0?12:(n*7+i*3)%24
-      return {number,name,dept:departments[j],group:classes[j],code:String(420601+n*17+i*351),bound:n===0&&i===0||n>4&&n%5!==0,base:count,baseM:count*(2000+((n*3)%8)*100)}
+      const j=Math.floor(n/12),number=seedNumber(i,n)
+      const llu=i===pilot.id,course=pilot.groups[Math.floor(n/6)]
+      const count=n===0?12:(n*7+i*3)%(llu?46:24)
+      const dept=llu?pilot.departments[course[0]]:departments[j],group=llu?course[1]:classes[j]
+      return {number,name,dept,group,code:String(420601+n*17+i*351),bound:n===0&&(i===0||llu)||n>4&&n%5!==0,base:count,baseM:count*(2000+((n*3)%8)*100)}
     })
     students.forEach(x=>{if(!x.bound){x.base=0;x.baseM=0}})
-    return {id:i,name:schoolNames[i],students,binding:i===0?students[0].number:'',rule:initialRule(),runs:[],rooms:null,offline:false,created:day()}
+    return {id:i,name:schoolNames[i],students,binding:students[0].bound?students[0].number:'',rule:initialRule(i),runs:[],rooms:null,offline:false,created:day()}
   }
   function school(i){
     const k='school'+i
@@ -97,7 +103,7 @@ const Academy=(()=>{
     return {times,meters,complete:times>=s.rule.quota,percent:Math.min(100,Math.floor(100*times/s.rule.quota)),pending:s.runs.filter(r=>r.number===n&&r.status!=='done'&&r.pass).length}
   }
   const forDay=(s,n,date)=>s.runs.filter(r=>r.number===n&&r.date===date&&r.pass)
-  const selected=rule=>[...zones.filter(z=>rule.zones.includes(z.id)),...(rule.custom.length?[{id:'custom',name:'自定义区域',color:'#8859ce',pts:rule.custom}]:[])]
+  const selected=rule=>rule.school===pilot.id?pilot.zones:[...zones.filter(z=>rule.zones.includes(z.id)),...(rule.custom.length?[{id:'custom',name:'自定义区域',color:'#8859ce',pts:rule.custom}]:[])]
   const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
   function contains(p,poly){
     let result=false
@@ -139,6 +145,7 @@ const Academy=(()=>{
     return Math.abs(area)>800
   }
   function validate(r){
+    if(r.school===pilot.id&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
     for(const [k,min,max] of [['min',100,20000],['fast',120,1200],['slow',120,1800],['start',0,1439],['end',0,1439],['coverage',1,100],['perDay',1,9],['quota',1,200]]){
       if(!Number.isInteger(r[k])||r[k]<min||r[k]>max)throw Error('请按提示范围填写数字，配速和时间要完整。')
     }
@@ -153,12 +160,14 @@ const Academy=(()=>{
     const {meters,seconds,inside,start,number}=run
     const pace=meters>0?seconds*1000/meters:0,ratio=meters>0?inside/meters:0
     const end=start+(run.wall??seconds)/60
+    const limited=r.school===pilot.id
+    const inRange=limited?meters>0&&inside+1e-7>=meters:ratio*100+1e-7>=r.coverage
     const tests=[
       ['学籍',!!number&&number!=='guest',number&&number!=='guest'?'已绑定':'请先绑定学籍'],
       ['距离',meters>=r.min,'至少 '+km(r.min)+' km'],
       ['配速',pace>=r.fast-1e-9&&pace<=r.slow+1e-9,mmss(r.fast)+' – '+mmss(r.slow)+'/km'],
       ['时段',start>=r.start&&end<=r.end,stamp(r.start)+' – '+stamp(r.end)],
-      ['区域',ratio*100+1e-7>=r.coverage,'范围内至少 '+r.coverage+'%'],
+      ['区域',inRange,limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
       ['次数',(run.used||0)<r.perDay,'每日最多 '+r.perDay+' 次']
     ]
     if(!r.active)tests.unshift(['状态',false,'本校已暂停校园跑'])
@@ -166,12 +175,18 @@ const Academy=(()=>{
     const missing=tests.filter(x=>!x[1])
     const pass=missing.length===0
     const reason=pass?'全部条件已满足':missing.map(t=>t[0]==='距离'?'还差 '+Math.ceil(r.min-meters)+' 米':t[0]==='区域'?'有效区域里程不足':t[0]==='配速'?(pace>0&&pace<r.fast?'配速过快':pace>r.slow?'配速过慢':'等待配速'):t[0]==='时段'?'不在有效时段':t[0]==='次数'?'今日已达次数上限':t[2]).join(' · ')
-    return {pass,reason,tests,ratio,pace}
+    const outside=limited&&!inRange&&meters>0&&!run.issue
+    return {pass,reason:outside?'含场外路段，仅计个人运动':reason,tests,ratio,pace}
   }
   function submit(s,run,at=Date.now()){
     const known=s.runs.find(x=>x.id===run.id)
     if(known)return known
     const data={...run,used:forDay(s,run.number,run.date).length}
+    if(s.id===pilot.id){
+      if(data.rule?.school!==s.id)throw Error('校园跑标准与当前学校不一致。')
+      validate(data.rule)
+      if(!data.simulated)data.issue='田径场边界尚未实测，仅计个人运动'
+    }
     const assessment=grade(data.rule,data)
     const row={...data,pass:assessment.pass,reason:assessment.reason,status:assessment.pass?'queued':'done',created:at,due:at+1200,tries:0}
     s.runs.unshift(row)
@@ -196,6 +211,6 @@ const Academy=(()=>{
     write('school'+i,s)
     return true
   }
-  return {schoolNames,read,write,day,shift,weekday,km,mmss,stamp,minutes,pad,uid,copy,seed,school,change,bound,studentKey,lookup,bind,unbind,roster,metrics,forDay,zones,initialRule,selected,contains,portion,validPolygon,validate,grade,submit,drain,sync,failed:()=>failed}
+  return {schoolNames,schoolOrder,pilotId:pilot.id,zonesFor,read,write,day,shift,weekday,km,mmss,stamp,minutes,pad,uid,copy,seed,seedNumber,school,change,bound,studentKey,lookup,bind,unbind,roster,metrics,forDay,zones,initialRule,selected,contains,portion,validPolygon,validate,grade,submit,drain,sync,failed:()=>failed}
 })()
 if(typeof module!=='undefined')module.exports=Academy

@@ -1,12 +1,12 @@
-// 校园底图使用 1100 × 668 的绘图坐标。每段示例里程独立于插画缩放。
+// 分段里程与插画缩放无关。不同校区各自使用底图的绘图坐标
 const CampusRoutes=(()=>{
-  const places={
+  const samplePlaces={
     lib:[306,255,'图书馆南门'],tower:[518,400,'钟楼广场'],ginkgo:[570,620,'银杏大道南口'],
     house:[843,545,'宿舍园门口'],east:[744,351,'东区路口'],gate:[765,205,'操场西门'],
     track:[787,188,'跑道白线'],bridge:[105,491,'星月桥西'],lake:[285,487,'星月桥东'],bench:[452,411,'湖畔长椅'],
     blossom:[153,282,'樱花小径'],north:[659,86,'北门林荫道']
   }
-  const roads={
+  const sampleRoads={
     lt:['lib','tower','Q347 267 351 296 Q353 327 414 332 Q405 382 518 400'],
     tg:['tower','gate','Q621 403 649 363 Q675 319 604 298 Q599 277 668 254 Q740 230 698 194 Q716 180 765 205'],
     ti:['tower','ginkgo','Q595 409 637 476 Q676 533 570 620'],
@@ -24,8 +24,9 @@ const CampusRoutes=(()=>{
     lg:['lib','blossom','Q228 258 153 282'],
     bhi:['lake','ginkgo','Q389 484 431 500 Q484 565 400 602 L336 637 Q464 664 570 620']
   }
-  const course='M787 188 C658 151 707 54 824 72 L968 111 C1105 153 1026 252 911 220 Z'
+  const sampleCourse='M787 188 C658 151 707 54 824 72 L968 111 C1105 153 1026 252 911 220 Z'
   function list(){
+    if(isLlu())return Luliang.routes
     return [
       ['图书馆下课线','自习结束，经过钟楼广场和林荫路，到操场西门。','树荫 · 饮水机',[['lt',450],['tg',750]]],
       [ground()+'四圈','从白线出发，沿环形跑道跑四圈，最后回到白线。','路灯 · 补水点',Array.from({length:4},()=>['lap',400])],
@@ -37,6 +38,7 @@ const CampusRoutes=(()=>{
     ]
   }
   function describe(i){
+    const {places,roads,course}=isLlu()?Luliang:{places:samplePlaces,roads:sampleRoads,course:sampleCourse}
     const [title,desc,tag,items]=list()[i]
     let total=0
     const legs=items.map(([key,meters],j)=>{
@@ -51,6 +53,7 @@ const CampusRoutes=(()=>{
     return {title,desc,tag,legs,total,start:first.start,end:last.end,loop:first.from===last.to,km:(total/1000).toFixed(2)}
   }
   function line(i,labels=true){
+    const places=isLlu()?Luliang.places:samplePlaces
     const {legs,loop}=describe(i)
     const paths=i===1?[legs[0]]:legs
     const segments=paths.map(l=>l.path).join(' ')
@@ -58,7 +61,7 @@ const CampusRoutes=(()=>{
       const [x,y]=places[spot]
       return `<g transform="translate(${x} ${y})"><circle r="32" fill="${c}" stroke="white" stroke-width="7"/><text text-anchor="middle" y="13" font-size="38" font-weight="800" fill="white">${t}</text></g>`
     }
-    return `<svg class="route-lines" aria-hidden="true" viewBox="0 0 1100 668" preserveAspectRatio="none">
+    return `<svg class="route-lines" aria-hidden="true" viewBox="0 0 ${isLlu()?'1080 1480':'1100 668'}" preserveAspectRatio="none">
       <g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${segments}" stroke="#fff" stroke-width="27"/>
       ${paths.map((l,j)=>`<path d="${l.path}" stroke="#006a59" stroke-width="16" data-segment="${j}"/>`).join('')}
       <path d="${segments}" stroke="#89ffd0" stroke-width="7" stroke-dasharray="4 31"/></g>
@@ -68,17 +71,18 @@ const CampusRoutes=(()=>{
   }
   function map(i,cls=''){
     const route=describe(i)
+    if(isLlu())return CampusGuide.map(i,'route-map '+cls,route.title+' · 演示路线',line(i,cls!=='route-thumbnail'),`data-plan="${i}"`)
     return `<div class="route-map ${cls}" data-plan="${i}" role="img" aria-label="${route.title}，从${route.start}到${route.end}">${pic('map','route-base') +line(i)}</div>`
   }
   function shortcut(){
-    return act('routeList',map(3,'route-thumbnail')+'<span><b>校园跑步路线</b><small>星月湖环线 · 2.40 公里</small></span>'+icon('ChevronRight',19,'push'),'paper running-routes')
+    return act('routeList',map(3,'route-thumbnail')+'<span><b>校园跑步路线</b><small>'+(isLlu()?'弘礼楼小环线 · 个人探索':'星月湖环线 · 2.40 公里')+'</small></span>'+icon('ChevronRight',19,'push'),'paper running-routes')
   }
   function catalogue(){
-    modal('校园跑步路线',`<p class="route-intro">${campus().name} · 点击路线可查看每一段路怎么走。</p>
+    modal('校园跑步路线',`<p class="route-intro">${campus().name} · ${isLlu()?'校园跑只认塑胶田径场。以下路线用于个人探索预演，里程为示例。':'点击路线可查看每一段路怎么走。'}</p>
       <div class="route-list">${list().map((item,i)=>{
         const r=describe(i),locked=i===6&&db.lit.length!==6
         return act('rPlan:'+i,map(i,'route-thumbnail')+`<span><b>${r.title}</b><small>${r.km} 公里 · ${r.tag}</small><small>${locked?'集齐 6 个地标后解锁':r.start+' → '+(r.loop?'回到起点':r.end)}</small></span>`+icon(locked?'Lock':'ChevronRight',16,'push'),'route-card',locked?'disabled':'')
-      }).join('')}</div><p class="fine">虚构校园示意路线，不能用作实地导航。</p>`,'route-sheet')
+      }).join('')}</div><p class="fine">${isLlu()?'按公开校园图绘制，距离未经实测，不能用作导航。':'虚构校园示意路线，不能用作实地导航。'}</p>`,'route-sheet')
   }
   let pace=450
   let choice=3
@@ -92,7 +96,7 @@ const CampusRoutes=(()=>{
       <p class="route-intro">${r.desc}</p>
       <div class="waypoints"><div><i>起</i><b>${r.start}</b><span>累计里程</span></div>
         ${r.legs.map((l,j)=>`<div><i>${j===r.legs.length-1?'终':j+1}</i><b>${l.end}</b><small>+${l.meters} 米</small><span>${RunStats.km(l.offset+l.meters)} km</span></div>`).join('')}
-      </div><p class="fine">虚构校园路线 · 不调用定位，不计入个人跑量。</p>
+      </div><p class="fine">${isLlu()?(i===1?'在「体验试跑」中可查看田径场达标判定。':'场外路线仅供个人探索，不能计入校园跑。')+'本页预演不定位、不计跑量。':'虚构校园路线 · 不调用定位，不计入个人跑量。'}</p>
       <div class="actions">${act('routeList','换条路线','secondary')+act('planStart',icon('Play',17,'solid')+'路线预演','primary')}</div>`,'route-sheet')
   }
   function update(i,ratio){
@@ -107,5 +111,5 @@ const CampusRoutes=(()=>{
     $('#legText').textContent=ratio>=1?'已到达终点 · '+plan.end:'距'+leg.end+'还有 '+Math.ceil(leg.offset+leg.meters-progress)+' 米'
   }
   Object.assign(actions,{routeList:catalogue,rPlan:detail,planPace:n=>{pace=n;detail(choice)},planStart:()=>route(choice,pace)})
-  return {describe,map,line,shortcut,update}
+  return {describe,map,line,shortcut,update,catalogue}
 })()

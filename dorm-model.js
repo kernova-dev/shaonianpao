@@ -12,13 +12,14 @@ const Dorm=(()=>{
   const owner=s=>A.studentKey(s)
   function demo(s){
     const date=A.day(),before=A.shift(date,-11)
-    const sample=make('406 宿舍','麦芽',6,[
+    const sample=make(s.id===A.pilotId?'文华苑 406':'406 宿舍','麦芽',6,[
       seat('p1','小陈',1,before),seat('p2','小夏',2,before),seat('p3','小唐',3,before)
     ],date,'406822')
     sample.created=before
     const set=[sample]
-    if(s.id===0){
-      sample.members.unshift(seat('20260101','小林',0,before));sample.owner='20260101'
+    if(s.id===0||s.id===A.pilotId){
+      const id=A.seedNumber(s.id)
+      sample.members.unshift(seat(id,'小林',0,before));sample.owner=id
     }
     for(let d=-7;d<0;d++){
       const date2=A.shift(date,d)

@@ -3,11 +3,12 @@ const Student=(()=>{
   const data=()=>A.school(schoolId)
   function today(){
     const d=A.day(),n=Number(d.slice(5,7)),j=Number(d.slice(-2))
+    if(isLlu())return `<span class="weather">${icon('MapPin',15)} 离石 · 新校区</span><i></i>${n}月${j}日　星期${'一二三四五六日'[A.weekday(d)]}`
     return `<span class="weather">${icon('Sun',18)} 晴 18°C</span><i></i>${n}月${j}日　星期${'一二三四五六日'[A.weekday(d)]}`
   }
   function campusTile(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number),count=me?A.forDay(s,me.number,A.day()).length:0
-    return act('raceSetup',`<div><small>${icon('Flag',14)} 校园跑</small>
+    return act('raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
     <b>${!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
     <em>${me?'本学期 '+v.times+' / '+s.rule.quota+' 次':'按教师名册绑定学籍'}</em>
     <span>体验试跑 ${icon('ArrowRight',14)}</span></div>
@@ -25,13 +26,13 @@ const Student=(()=>{
   function mine(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number)
     return `<section class="y-me"><div class="line">${identity()}${act('profile',icon('Settings',22),'push y-settings','aria-label="设置"')}</div>
-       <div class="y-pass"><div class="line"><h2>${icon('GraduationCap')}我的校园跑</h2>${act('bind',(me?'学籍详情':'绑定学籍')+icon('ChevronRight',14),'link push')}</div>
+       <div class="y-pass"><div class="line"><h2>${icon('GraduationCap')}我的校园跑${isLlu()?' · 示例':''}</h2>${act('bind',(me?'学籍详情':'绑定学籍')+icon('ChevronRight',14),'link push')}</div>
        <div class="y-sums"><div><b>${v.times}<em> / ${s.rule.quota}</em></b><small>学期次数</small></div><div><b>${A.km(v.meters)}</b><small>有效公里</small></div><div><b>${v.pending}</b><small>待同步</small></div></div>
        ${act('raceLog','查看校园跑明细'+icon('ArrowRight',15),'secondary')}</div>
        ${Running.summary()}
-       <div class="y-list">${item('nav:4','BookHeart','青春档案')+item('nav:1','Map','校园探索',db.lit.length+' 个地标')+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('bell','Bell','消息提醒')}</div>
+       <div class="y-list">${(isLlu()?item('lluGuide','MapPinned','吕院校园指南','新校区'):'')+item('nav:4','BookHeart','青春档案')+item('nav:1','Map','校园探索',db.lit.length+' 个地标')+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('bell','Bell','消息提醒')}</div>
        <div class="y-list">${item('faculty','NotebookTabs','教师工作台','切换端')+item('help','CircleHelp','演示指南')+item('campus','School','切换模拟学校',s.name)}</div>
-       <p class="fine">少年跑 · 小程序交互演示。学校、匹配与校园试跑均为模拟，个人记录仅保存在本浏览器。</p></section>`
+       <p class="fine">少年跑 · 小程序交互演示。${isLlu()?'独立试点演示，学籍、成绩和约局均为模拟':'学校、匹配与校园试跑均为模拟'}，个人记录仅保存在本浏览器。</p></section>`
   }
   let confirm=null
   function binding(){
@@ -45,7 +46,7 @@ const Student=(()=>{
     const sample=s.students.find(x=>!x.bound)
     modal('绑定学校和班级',`<div class="y-form">
       <p>请使用教师名册中的学号和六位绑定码。系部、班级由名册确认。</p>
-      <label>学校<select id="idSchool">${A.schoolNames.map((n,i)=>`<option value="${i}" ${i===schoolId?'selected':''}>${n}</option>`).join('')}</select></label>
+      <label>学校<select id="idSchool">${A.schoolOrder.map(i=>`<option value="${i}" ${i===schoolId?'selected':''}>${A.schoolNames[i]}</option>`).join('')}</select></label>
       <label>学号<input id="idNum" maxlength="24" placeholder="教师导入的学号"></label>
       <label>绑定码<input id="idCode" type="text" inputmode="numeric" maxlength="6" placeholder="六位数字"></label>
       ${sample?act('fillSample','填入演示学生 '+esc(sample.number),'link y-fill'):''}
@@ -75,7 +76,7 @@ const Student=(()=>{
       if(!sheet.open)toast('请先保存、暂停并收起或结束本次运动')
       return
     }
-    const allowed={bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
+    const allowed={guide:()=>isLlu()?CampusGuide.open():schoolPicker(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
     if(Object.hasOwn(allowed,code))allowed[code]()
   }
   function start(){

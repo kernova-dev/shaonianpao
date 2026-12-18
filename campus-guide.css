@@ -1,0 +1,145 @@
+/* 吕梁学院新校区 */
+.llu .hero-copy .today{gap:8px;color:#285f51;font-size:11.5px}
+.llu .weather{padding:0;gap:3px;font-size:11.5px;color:#285f51}
+.llu .weather .ico{color:#157551}
+.llu .hero .scene{object-fit:fill;width:94%;left:auto;right:0;mask-image:linear-gradient(to right,transparent 1%,black 23%),linear-gradient(to bottom,transparent,black 27%,black 92%,transparent);mask-composite:intersect}
+.llu .hero-copy h1{text-shadow:0 0 16px #edf8ea9c}
+.llu .hero-actions{gap:6px}
+.llu .hero-actions .primary,.llu .hero-actions .glass{padding:0 9px}
+.llu .weather .ico{fill:none}
+.llu .deck{gap:10px}
+.on-device.llu .hero{height:195px}
+.on-device.llu .deck .match-panel,.llu .deck .match-panel{gap:8px}
+.on-device.llu .deck .match-panel{padding:12px 14px}
+.on-device.llu .llu-strip{min-height:38px}
+.on-device.llu .deck .panel-end{padding-top:7px}
+.llu .y-campus div>small{white-space:nowrap}
+.llu-strip{display:flex;align-items:center;gap:7px;padding:0 12px;width:100%;min-height:41px;color:#0d5441;border:1px solid #ffffffc9;border-radius:15px;background:linear-gradient(114deg,#fcfff7f5,#f3fcef);box-shadow:0 5px 16px #426d4e0b;position:relative}
+.llu-strip b{font-size:14px}
+.llu-strip span{padding:2px 5px;background:#dff1df;font-size:10.5px;border-radius:6px}
+.llu-strip small{color:#43705e;font-size:12px}
+.llu-venues,.llu-capacity{display:flex;align-items:center;gap:7px;font-size:12px;color:#38574b}
+.llu-capacity{margin:10px 0;line-height:1.5}
+.llu-venues>button{color:#366757;border-radius:9px;min-height:31px;padding:0 9px;background:#f3f7f5;font-size:12.5px;font-weight:550;gap:2px}
+.llu-venues>button.selected{background:#e5f7eb;box-shadow:inset 0 0 0 1px #83c6ac;color:#006d45}
+.llu-venues .llu-info{padding:0;background:none;color:#28705a;font-size:12px}
+.llu-venues>svg{color:#347860}
+.options.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.llu-guide .dialog-body{padding-top:8px}
+.llu-tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;gap:4px;background:#f0f5f1;border-radius:13px;margin-bottom:12px}
+.llu-tabs button{height:34px;border-radius:10px;font-size:14px;color:#50695e;font-weight:600}
+.llu-tabs .selected{color:#00754b;background:white;box-shadow:0 2px 4px #3b634318}
+.llu-full,.llu .campus-map{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1080/1480;background:#dbeccd;border-radius:16px}
+.llu-full{width:100%;max-width:372px;margin:auto}
+.llu-full>img,.llu-zone,.llu-track-card .llu-plane>img,.llu .campus-map .map-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.llu-map-text,.llu-pin{font-size:10.5px;position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:-1px 0 2px #fff,0 -1px 2px #fff,1px 1px 2px #fff,0 1px 3px #fff;font-weight:700;line-height:1.4;color:#1e5145;pointer-events:none}
+.llu-pin,.llu-turn{background:#fffcf4fa;border:1.5px solid white;color:#173d34;box-shadow:0 1px 6px #32553730;text-shadow:none;padding:4px 8px;font-size:12px;font-weight:680;pointer-events:auto;border-radius:13px}
+.llu-pin:before{content:'';position:absolute;inset:-6px -3px}
+.llu-pin:active:not(:disabled){transform:translate(-50%,-50%) scale(.95)}
+.llu-pin.track,.llu-turn{background:#057954;color:white}
+.llu-pin.current{outline:3px solid #00694460;outline-offset:2px;color:white;background:#057954}
+.llu-place{margin:14px 0 0}
+.llu-place>div:first-child{display:flex;align-items:center;gap:8px;font-size:18px}
+.llu-place>div span{font-size:11px;color:#076347;background:#e2f6eb;padding:3px 8px;border-radius:7px}
+.llu-place p,.llu-sources>p{font-size:13.5px;color:#4c6759;line-height:1.65;margin:7px 0}
+.llu-actions{display:grid;grid-template-columns:1.22fr 1fr;gap:10px;margin-top:10px}
+.llu-actions button{font-size:14px;height:42px;min-width:0;padding:0 8px}
+.llu-grounds>div{margin-top:18px}
+.llu-grounds .line{gap:8px}
+.llu-grounds .line h3{margin:0}
+.llu-grounds img{height:33px;width:35px;object-fit:contain}
+.llu-grounds .line small{color:#577260;font-size:12px}
+.llu-grounds>div>button,.llu-sources>a{width:100%;display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;padding:13px 5px;border-bottom:1px solid #e6eee7;color:#12392b;line-height:1.4}
+.llu-grounds>div>button span,.llu-sources>a span{display:grid;gap:3px}
+.llu-grounds button small,.llu-sources a small{font-size:12px;color:#5a7265}
+.llu-grounds button strong{color:#00794f;font-size:13px;display:flex;align-items:center}
+.llu-sources>p{font-size:13px;margin:10px 0}
+.llu-sources a{text-decoration:none;font-size:14px}
+.llu-sources h3{margin:18px 0 0}
+.llu-sources details{border-radius:12px;background:#f2f7f4;font-size:13px;line-height:1.9;padding:11px 15px;color:#184838}
+.llu-sources summary{cursor:pointer;font-weight:bold}
+.llu-sources details div{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;line-height:1.5;margin-top:10px}
+.llu-origin{width:100%;aspect-ratio:2.35;position:relative;overflow:hidden;border-radius:15px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding-left:16px;background:#e1f6ed;isolation:isolate}
+.llu-origin img{position:absolute;width:100%;inset:auto 0 0;z-index:-1;object-fit:cover}
+.llu-origin b{font-size:24px;letter-spacing:.05em}
+.llu-origin span{font-size:13px;letter-spacing:.35em;color:#29664e}
+.llu-map-note{pointer-events:none;position:absolute;right:7px;bottom:6px;background:#ffffffed;color:#456357;font-size:10px;font-weight:550;padding:2px 6px;border-radius:7px}
+.llu-crop{position:relative;isolation:isolate;overflow:hidden}
+.llu-plane{position:absolute;isolation:isolate;pointer-events:none}
+.llu-plane>img,.llu-plane>svg{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:fill;display:block}
+.llu .campus-map .pin{padding:3px 6px;font-size:12px}
+.llu .campus-map .fog{width:25%;height:18%;opacity:.77}
+.llu .campus-map .route-lines{filter:none}
+.llu-crop .route-lines>g:first-child path:nth-child(1),.llu-crop .llu-plane>svg>path[stroke="white"]{stroke-width:20}
+.llu-crop .route-lines [data-segment],.llu-crop .llu-plane>svg>path[stroke="#f16b12"],.llu-crop .llu-plane>svg>path[stroke="#32525b"],.llu-crop .llu-plane>svg>path.trail{stroke-width:11}
+.llu-crop .route-lines>g:first-child path:last-child{stroke-width:4;stroke-dasharray:2 20}
+.llu-crop .trail-marker circle,.llu-crop .route-marker circle{transform:scale(.63)}
+.llu-crop .route-lines g[transform]:not(.route-marker)>*{transform:scale(.78)}
+.llu-crop .llu-zone{pointer-events:none}
+.llu .route-thumbnail.llu-crop{min-height:0}
+.llu .race-school strong{color:#006c49}
+.llu-trial-hint{font-size:12px;color:#466254;padding:0 2px}
+.llu .race-options button{font-size:12.5px}
+.llu .race-config{gap:10px}
+.llu .race-config .race-school{padding:12px 14px}
+.llu .race-config .race-school h3{font-size:16px}
+.llu .race-config .race-school p{line-height:1.55}
+.llu .race-config .race-route .race-map{max-width:min(100%,36vh);margin:auto}
+.llu .race-config [data-act="raceGo"]{position:sticky;bottom:7px;box-shadow:0 0 0 7px #fff}
+.llu .race-config .race-fine{font-size:11.5px}
+.llu .sim-map .race-map{margin:auto;max-width:min(100%,43vh)}
+.llu .run-caption{font-size:12px}
+.llu .postcard .photo{object-position:center 80%}
+@media(max-width:364px){
+ .llu .y-campus div>small{font-size:11px;gap:2px}
+ .llu .hero-actions .primary,.llu .hero-actions .glass{font-size:12px;padding:0 8px}
+ .llu .hero-copy h1{font-size:22px}
+ .llu-venues{gap:4px}
+ .llu-venues button{font-size:11.5px;padding:0 6px}
+ .llu-venues .llu-info{padding:0;font-size:11px}
+ .llu-strip{gap:4px;padding:0 9px}
+ .llu-strip small{font-size:11px}
+ .llu-pin,.llu-turn{font-size:11px;padding:3px 5px}
+ .llu-map-text{font-size:9.5px}
+ .llu .campus-map .pin{font-size:11px;padding:3px 4px}
+ .llu .race-config .race-school h3{font-size:14px}
+ .llu-actions button{font-size:12px}
+ .llu .hero-copy .today,.llu .weather{font-size:10.5px;gap:3px}
+}
+@media(max-width:331px){
+ .llu .hero-actions .primary,.llu .hero-actions .glass{padding:0 11px}
+ .llu-venues>svg,.llu-venues .llu-info .ico{display:none}
+ .llu .race-options{gap:5px}
+ .llu .race-options button{font-size:12px}
+ .llu .campus-map .pin svg{width:12px}
+}
+@media(max-height:750px){
+ .llu .hero{height:175px}
+ .llu .deck{gap:8px}
+ .llu .deck .match-panel{gap:7px;padding:11px 12px}
+ .llu .y-tile{padding:9px 9px 8px 12px;height:114px}
+ .llu .y-tile div{gap:3px}
+ .llu .deck .sport{height:63px}
+ .llu .hero-copy h1{margin:6px 0 12px}
+}
+/* 教师端 */
+.llu-track-preview{margin:16px 0 12px;border-radius:13px;position:relative;overflow:hidden;isolation:isolate;background:#daf3e5}
+.llu-track-preview .llu-track-card{width:100%;max-width:340px;margin:auto}
+.llu-track-preview>div+div{position:absolute;inset:0 0 0 auto;width:50%;background:linear-gradient(90deg,#e6f8ecda,#e8f9ed 50%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#145541;gap:6px;padding:0 6px 0 15px}
+.llu-track-preview strong{font-size:clamp(16px,1.45vw,23px)}
+.llu-track-preview span{font-size:13px}
+.llu-track-preview .llu-map-note{display:none}
+.llu-track-preview .llu-zone polygon{stroke-width:6}
+.f-dash-rule .llu-track-card{max-width:252px}
+.f-panel .llu-track-card{margin-left:0}
+.f-panel .llu-track-preview{display:grid;grid-template-columns:100%}
+.f-panel .llu-track-preview .llu-track-card{justify-self:start}
+.llu-region .llu-full{max-width:420px;margin:16px auto 0}
+.llu-region .f-panel h2{line-height:1.5}
+.llu-region .f-panel p{font-size:14px;line-height:1.85}
+.llu-region .f-stack{align-self:start}
+.llu-outline{background:#edf7f3;padding:12px 16px;border-radius:11px;margin-top:17px;font-size:14px}
+.llu-outline p{font-size:13px;color:#4d695d;margin:5px 0 0}
+.llu-outline a{color:#006445}
+#ruleForm input[readonly]{color:#66766b;background:#f0f4f1}
+@media(min-width:861px){.f-config.llu-region{grid-template-columns:1.2fr 1fr}}

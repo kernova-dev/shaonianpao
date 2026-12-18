@@ -1,16 +1,18 @@
 // 校园圈的匹配规则。候选资料是虚构数据，不生成真实学生信息。
 const Matching = (() => {
+  const pilot=typeof module!=='undefined'?require('./luliang.js'):Luliang
   const schools = [
     {name:'南川大学', short:'南川', icon:'School', grounds:['东操场','南区篮球场','东区足球场'], point:['看台下的白线','3 号场北边长椅','西侧看台入口']},
     {name:'星海理工大学', short:'星海', icon:'Waves', grounds:['星海田径场','海棠篮球场','西区足球场'], point:['主席台前的白线','1 号场旁的记分牌','南侧看台入口']},
-    {name:'青禾大学', short:'青禾', icon:'Sprout', grounds:['青禾运动场','北苑篮球场','南苑足球场'], point:['观众席下的白线','2 号场东边长椅','北侧看台入口']}
+    {name:'青禾大学', short:'青禾', icon:'Sprout', grounds:['青禾运动场','北苑篮球场','南苑足球场'], point:['观众席下的白线','2 号场东边长椅','北侧看台入口']},
+    pilot.school
   ]
   const sports=[
     {name:'跑步',verb:'跑步',image:'sneaker',formats:['双人跑','四人跑'],sizes:[2,4],minutes:25,
       habits:['轻松跑','安静跑','散步'],notes:['各跑各的，最后一起走一圈。','不聊天也没关系，集合时挥挥手。','晚饭后出来走走，不设距离目标。']},
     {name:'篮球',verb:'打球',image:'basketball',formats:['3 对 3','5 对 5'],sizes:[6,10],minutes:60,
       habits:['休闲局','新手局','进阶局'],notes:['半场轮换，有人带球，打累了可以休息。','刚开始打球也欢迎，先从传球练起。','带好深浅两色上衣，现场分队。']},
-    {name:'足球',verb:'踢球',image:'football',formats:['5 人制','7 人制'],sizes:[10,14],minutes:60,
+    {name:'足球',verb:'踢球',image:'football',formats:['5 人制','7 人制','11 人制'],sizes:[10,14,22],minutes:60,
       habits:['休闲局','新手局','进阶局'],notes:['一起踢一会儿，轮流守门，不记比分。','欢迎第一次上场的同学，先练短传。','现场分队，记得带好护腿板。']}
   ]
   const slots=[1080,1110,1140,1170,1200,1230,1260,1290]
@@ -38,16 +40,18 @@ const Matching = (() => {
     const pool=[]
     schools.forEach((s,school)=>sports.forEach((sp,sport)=>{
       for(const start of slots.slice(0,-1)){
-        for(const format of [0,1]){
+        for(const format of sp.sizes.keys()){
           const cap=sp.sizes[format]
-          for(let n=0;n<3;n++){
+          const alternatives=school===pilot.id&&sport!==2?2:1
+          for(let n=0;n<3*alternatives;n++){
             // 21:00 只剩少量候选，21:30 为空，供试验人数不足与改时间
-            if(start===1260&&n>0)continue
+            if(start===1260&&n%3>0)continue
             const habit=(school+n+start/30+sport)%3
             const base=school+'-'+sport+'-'+start+'-'+format+'-'+n
             const row={school,sport,from:start,to:start+sp.minutes,format,habit,area:(school+n)%3}
+            if(school===pilot.id)row.venue=sport===2?format:Math.floor(n/3)
             pool.push({...row,id:'g'+base,group:true,seats:1,roster:Array.from({length:cap-1},(_,i)=>'g'+base+'#'+i)})
-            const want=start===1260?1:Math.max(2,Math.ceil((cap+1)/3))
+            const want=start===1260?1:sport===2?cap-1:Math.max(2,Math.ceil((cap+1)/3))
             for(let j=0;j<want;j++)pool.push({...row,id:'p'+base+'#'+j,group:false,seats:1})
           }
         }
@@ -61,6 +65,7 @@ const Matching = (() => {
     const cap=capacity(q)
     if(need<1||need>=cap||!Number.isInteger(need))return []
     const eligible=pool.filter(x=>x.school===school && x.sport===q.sport && x.format===q.format &&
+      (school!==pilot.id||pilot.venueIndex(x)===pilot.venueIndex(q)) &&
       x.from<=q.start && x.to>=q.start+duration(q) && x.group===!q.host && x.seats>=1 &&
       !blocked.includes(x.id) && !(x.roster||[]).some(id=>blocked.includes(id)) &&
       (!x.group||x.roster.length+1===cap) &&

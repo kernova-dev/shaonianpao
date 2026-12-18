@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f8f5">
-  <meta name="description" content="少年跑手机互动原型。记录跑步，预演校园路线，体验同校匿名约跑与篮球、足球补位。匹配均为模拟。">
+  <meta name="description" content="少年跑独立交互演示，从吕梁学院新校区出发。体验校园路线、同校匿名约运动、宿舍养宠和教师端设置。数据仅供演示。">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="少年跑">
-  <title>少年跑 · 学生小程序与教师工作台</title>
+  <title>少年跑 · 吕梁学院试点演示</title>
   <link rel="icon" href="assets/logo.svg">
-  <link rel="preload" as="image" href="assets/sports-mobile.webp" media="(max-width: 570px)">
+  <link rel="preload" as="image" href="assets/llu-campus.webp">
   <style>
 /* styles.css */
 /* 少年跑 */
@@ -1847,6 +1847,154 @@ button{touch-action:manipulation}
  .f-auth{margin:auto}
 }
 </style>
+  <style>
+/* campus-guide.css */
+/* 吕梁学院新校区 */
+.llu .hero-copy .today{gap:8px;color:#285f51;font-size:11.5px}
+.llu .weather{padding:0;gap:3px;font-size:11.5px;color:#285f51}
+.llu .weather .ico{color:#157551}
+.llu .hero .scene{object-fit:fill;width:94%;left:auto;right:0;mask-image:linear-gradient(to right,transparent 1%,black 23%),linear-gradient(to bottom,transparent,black 27%,black 92%,transparent);mask-composite:intersect}
+.llu .hero-copy h1{text-shadow:0 0 16px #edf8ea9c}
+.llu .hero-actions{gap:6px}
+.llu .hero-actions .primary,.llu .hero-actions .glass{padding:0 9px}
+.llu .weather .ico{fill:none}
+.llu .deck{gap:10px}
+.on-device.llu .hero{height:195px}
+.on-device.llu .deck .match-panel,.llu .deck .match-panel{gap:8px}
+.on-device.llu .deck .match-panel{padding:12px 14px}
+.on-device.llu .llu-strip{min-height:38px}
+.on-device.llu .deck .panel-end{padding-top:7px}
+.llu .y-campus div>small{white-space:nowrap}
+.llu-strip{display:flex;align-items:center;gap:7px;padding:0 12px;width:100%;min-height:41px;color:#0d5441;border:1px solid #ffffffc9;border-radius:15px;background:linear-gradient(114deg,#fcfff7f5,#f3fcef);box-shadow:0 5px 16px #426d4e0b;position:relative}
+.llu-strip b{font-size:14px}
+.llu-strip span{padding:2px 5px;background:#dff1df;font-size:10.5px;border-radius:6px}
+.llu-strip small{color:#43705e;font-size:12px}
+.llu-venues,.llu-capacity{display:flex;align-items:center;gap:7px;font-size:12px;color:#38574b}
+.llu-capacity{margin:10px 0;line-height:1.5}
+.llu-venues>button{color:#366757;border-radius:9px;min-height:31px;padding:0 9px;background:#f3f7f5;font-size:12.5px;font-weight:550;gap:2px}
+.llu-venues>button.selected{background:#e5f7eb;box-shadow:inset 0 0 0 1px #83c6ac;color:#006d45}
+.llu-venues .llu-info{padding:0;background:none;color:#28705a;font-size:12px}
+.llu-venues>svg{color:#347860}
+.options.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.llu-guide .dialog-body{padding-top:8px}
+.llu-tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;gap:4px;background:#f0f5f1;border-radius:13px;margin-bottom:12px}
+.llu-tabs button{height:34px;border-radius:10px;font-size:14px;color:#50695e;font-weight:600}
+.llu-tabs .selected{color:#00754b;background:white;box-shadow:0 2px 4px #3b634318}
+.llu-full,.llu .campus-map{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1080/1480;background:#dbeccd;border-radius:16px}
+.llu-full{width:100%;max-width:372px;margin:auto}
+.llu-full>img,.llu-zone,.llu-track-card .llu-plane>img,.llu .campus-map .map-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.llu-map-text,.llu-pin{font-size:10.5px;position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:-1px 0 2px #fff,0 -1px 2px #fff,1px 1px 2px #fff,0 1px 3px #fff;font-weight:700;line-height:1.4;color:#1e5145;pointer-events:none}
+.llu-pin,.llu-turn{background:#fffcf4fa;border:1.5px solid white;color:#173d34;box-shadow:0 1px 6px #32553730;text-shadow:none;padding:4px 8px;font-size:12px;font-weight:680;pointer-events:auto;border-radius:13px}
+.llu-pin:before{content:'';position:absolute;inset:-6px -3px}
+.llu-pin:active:not(:disabled){transform:translate(-50%,-50%) scale(.95)}
+.llu-pin.track,.llu-turn{background:#057954;color:white}
+.llu-pin.current{outline:3px solid #00694460;outline-offset:2px;color:white;background:#057954}
+.llu-place{margin:14px 0 0}
+.llu-place>div:first-child{display:flex;align-items:center;gap:8px;font-size:18px}
+.llu-place>div span{font-size:11px;color:#076347;background:#e2f6eb;padding:3px 8px;border-radius:7px}
+.llu-place p,.llu-sources>p{font-size:13.5px;color:#4c6759;line-height:1.65;margin:7px 0}
+.llu-actions{display:grid;grid-template-columns:1.22fr 1fr;gap:10px;margin-top:10px}
+.llu-actions button{font-size:14px;height:42px;min-width:0;padding:0 8px}
+.llu-grounds>div{margin-top:18px}
+.llu-grounds .line{gap:8px}
+.llu-grounds .line h3{margin:0}
+.llu-grounds img{height:33px;width:35px;object-fit:contain}
+.llu-grounds .line small{color:#577260;font-size:12px}
+.llu-grounds>div>button,.llu-sources>a{width:100%;display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;padding:13px 5px;border-bottom:1px solid #e6eee7;color:#12392b;line-height:1.4}
+.llu-grounds>div>button span,.llu-sources>a span{display:grid;gap:3px}
+.llu-grounds button small,.llu-sources a small{font-size:12px;color:#5a7265}
+.llu-grounds button strong{color:#00794f;font-size:13px;display:flex;align-items:center}
+.llu-sources>p{font-size:13px;margin:10px 0}
+.llu-sources a{text-decoration:none;font-size:14px}
+.llu-sources h3{margin:18px 0 0}
+.llu-sources details{border-radius:12px;background:#f2f7f4;font-size:13px;line-height:1.9;padding:11px 15px;color:#184838}
+.llu-sources summary{cursor:pointer;font-weight:bold}
+.llu-sources details div{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;line-height:1.5;margin-top:10px}
+.llu-origin{width:100%;aspect-ratio:2.35;position:relative;overflow:hidden;border-radius:15px;display:flex;flex-direction:column;justify-content:center;gap:5px;padding-left:16px;background:#e1f6ed;isolation:isolate}
+.llu-origin img{position:absolute;width:100%;inset:auto 0 0;z-index:-1;object-fit:cover}
+.llu-origin b{font-size:24px;letter-spacing:.05em}
+.llu-origin span{font-size:13px;letter-spacing:.35em;color:#29664e}
+.llu-map-note{pointer-events:none;position:absolute;right:7px;bottom:6px;background:#ffffffed;color:#456357;font-size:10px;font-weight:550;padding:2px 6px;border-radius:7px}
+.llu-crop{position:relative;isolation:isolate;overflow:hidden}
+.llu-plane{position:absolute;isolation:isolate;pointer-events:none}
+.llu-plane>img,.llu-plane>svg{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:fill;display:block}
+.llu .campus-map .pin{padding:3px 6px;font-size:12px}
+.llu .campus-map .fog{width:25%;height:18%;opacity:.77}
+.llu .campus-map .route-lines{filter:none}
+.llu-crop .route-lines>g:first-child path:nth-child(1),.llu-crop .llu-plane>svg>path[stroke="white"]{stroke-width:20}
+.llu-crop .route-lines [data-segment],.llu-crop .llu-plane>svg>path[stroke="#f16b12"],.llu-crop .llu-plane>svg>path[stroke="#32525b"],.llu-crop .llu-plane>svg>path.trail{stroke-width:11}
+.llu-crop .route-lines>g:first-child path:last-child{stroke-width:4;stroke-dasharray:2 20}
+.llu-crop .trail-marker circle,.llu-crop .route-marker circle{transform:scale(.63)}
+.llu-crop .route-lines g[transform]:not(.route-marker)>*{transform:scale(.78)}
+.llu-crop .llu-zone{pointer-events:none}
+.llu .route-thumbnail.llu-crop{min-height:0}
+.llu .race-school strong{color:#006c49}
+.llu-trial-hint{font-size:12px;color:#466254;padding:0 2px}
+.llu .race-options button{font-size:12.5px}
+.llu .race-config{gap:10px}
+.llu .race-config .race-school{padding:12px 14px}
+.llu .race-config .race-school h3{font-size:16px}
+.llu .race-config .race-school p{line-height:1.55}
+.llu .race-config .race-route .race-map{max-width:min(100%,36vh);margin:auto}
+.llu .race-config [data-act="raceGo"]{position:sticky;bottom:7px;box-shadow:0 0 0 7px #fff}
+.llu .race-config .race-fine{font-size:11.5px}
+.llu .sim-map .race-map{margin:auto;max-width:min(100%,43vh)}
+.llu .run-caption{font-size:12px}
+.llu .postcard .photo{object-position:center 80%}
+@media(max-width:364px){
+ .llu .y-campus div>small{font-size:11px;gap:2px}
+ .llu .hero-actions .primary,.llu .hero-actions .glass{font-size:12px;padding:0 8px}
+ .llu .hero-copy h1{font-size:22px}
+ .llu-venues{gap:4px}
+ .llu-venues button{font-size:11.5px;padding:0 6px}
+ .llu-venues .llu-info{padding:0;font-size:11px}
+ .llu-strip{gap:4px;padding:0 9px}
+ .llu-strip small{font-size:11px}
+ .llu-pin,.llu-turn{font-size:11px;padding:3px 5px}
+ .llu-map-text{font-size:9.5px}
+ .llu .campus-map .pin{font-size:11px;padding:3px 4px}
+ .llu .race-config .race-school h3{font-size:14px}
+ .llu-actions button{font-size:12px}
+ .llu .hero-copy .today,.llu .weather{font-size:10.5px;gap:3px}
+}
+@media(max-width:331px){
+ .llu .hero-actions .primary,.llu .hero-actions .glass{padding:0 11px}
+ .llu-venues>svg,.llu-venues .llu-info .ico{display:none}
+ .llu .race-options{gap:5px}
+ .llu .race-options button{font-size:12px}
+ .llu .campus-map .pin svg{width:12px}
+}
+@media(max-height:750px){
+ .llu .hero{height:175px}
+ .llu .deck{gap:8px}
+ .llu .deck .match-panel{gap:7px;padding:11px 12px}
+ .llu .y-tile{padding:9px 9px 8px 12px;height:114px}
+ .llu .y-tile div{gap:3px}
+ .llu .deck .sport{height:63px}
+ .llu .hero-copy h1{margin:6px 0 12px}
+}
+/* 教师端 */
+.llu-track-preview{margin:16px 0 12px;border-radius:13px;position:relative;overflow:hidden;isolation:isolate;background:#daf3e5}
+.llu-track-preview .llu-track-card{width:100%;max-width:340px;margin:auto}
+.llu-track-preview>div+div{position:absolute;inset:0 0 0 auto;width:50%;background:linear-gradient(90deg,#e6f8ecda,#e8f9ed 50%);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#145541;gap:6px;padding:0 6px 0 15px}
+.llu-track-preview strong{font-size:clamp(16px,1.45vw,23px)}
+.llu-track-preview span{font-size:13px}
+.llu-track-preview .llu-map-note{display:none}
+.llu-track-preview .llu-zone polygon{stroke-width:6}
+.f-dash-rule .llu-track-card{max-width:252px}
+.f-panel .llu-track-card{margin-left:0}
+.f-panel .llu-track-preview{display:grid;grid-template-columns:100%}
+.f-panel .llu-track-preview .llu-track-card{justify-self:start}
+.llu-region .llu-full{max-width:420px;margin:16px auto 0}
+.llu-region .f-panel h2{line-height:1.5}
+.llu-region .f-panel p{font-size:14px;line-height:1.85}
+.llu-region .f-stack{align-self:start}
+.llu-outline{background:#edf7f3;padding:12px 16px;border-radius:11px;margin-top:17px;font-size:14px}
+.llu-outline p{font-size:13px;color:#4d695d;margin:5px 0 0}
+.llu-outline a{color:#006445}
+#ruleForm input[readonly]{color:#66766b;background:#f0f4f1}
+@media(min-width:861px){.f-config.llu-region{grid-template-columns:1.2fr 1fr}}
+</style>
 </head>
 <body>
   <div id="app"><div style="min-height:72vh;display:grid;place-content:center;justify-items:center;gap:14px;color:#00885a;font-weight:700">
@@ -2128,20 +2276,119 @@ const RunModel = (() => {
 if (typeof module !== 'undefined') module.exports = RunModel
 </script>
   <script>
+// luliang.js
+// 吕梁学院新校区 · 学校公开信息和试点演示数据分开维护
+const Luliang=(()=>{
+  const id=3
+  const school={name:'吕梁学院',short:'吕院',icon:'School',grounds:['田径场','南篮球场','五人制足球场'],point:['看台前白线','球场入口处','场边入口处']}
+  const departments=[
+    '化工与材料工程系','资源与机械工程系','建筑与土木工程系','计算机科学与技术系','物理与电子信息工程系',
+    '生物与食品工程系','体育与健康系','教师教育系','数学与人工智能系','经济管理系',
+    '外语系','中文系','历史文化系','艺术系','马克思主义学院'
+  ]
+  const sources=[
+    ['学院简介','校区、校址与校训','https://www.llu.edu.cn/xxgk/xyjj.htm'],
+    ['校园地图','校区轮廓和道路布局','https://www.llu.edu.cn/info/1321/6961.htm'],
+    ['教学机构','院系名称','https://www.llu.edu.cn/jgsz/jxjg.htm'],
+    ['体育与健康系发展巡礼','南北篮球场、足球场和校园赛事','https://tyx.llu.edu.cn/info/1560/9333.htm'],
+    ['春季运动会报道','田径场 400 米跑道','https://smkxx.llu.edu.cn/info/1192/5552.htm'],
+    ['第十三届环校越野赛','逸夫图书馆、英雄广场与环校传统','https://www.llu.edu.cn/info/1191/53181.htm'],
+    ['新生校园指南','文华苑、文达苑和两座餐厅','https://ysx.llu.edu.cn/info/1288/1738.htm'],
+    ['后勤饮食服务指南','怡丁轩餐厅、凤凰餐厅','https://hqc.llu.edu.cn/info/1697/6691.htm'],
+    ['群众性体育活动材料汇编','十一人制足球赛记录（PDF）','https://pjb.llu.edu.cn/__local/5/79/25/135E78BFC18ECE41582415D6490_DE5E3E73_105C101.pdf#page=125'],
+    ['《大学体育》教学大纲','2025 年 5 月汇编 · 乐跑次数参考（PDF）','https://pjb.llu.edu.cn/__local/2/E6/17/BC5B336A07A69066490488B852A_EADB6C3B_86FD7B.pdf#page=51']
+  ]
+  // 以下班级、学号、学生与校内约局均为虚构，名称不指向实际班级
+  const groups=[
+    [3,'计算机科学与技术 2301'],[8,'数学与应用数学 2401'],[6,'体育教育 2401'],
+    [11,'汉语言文学 2501'],[9,'会计学 2501'],[4,'电子信息工程 2601']
+  ]
+  const sampleRows=[
+    ['20269901','许小满',departments[3],'计算机科学与技术 2601','751201'],
+    ['20269902','秦知晓',departments[3],'计算机科学与技术 2601','751202'],
+    ['20269903','何辰',departments[11],'汉语言文学 2602','751203']
+  ]
+  // 场地只用于模拟约局。具体集合点在双方确认后才显示
+  const venues=[
+    [['田径场','看台前白线','标准跑道 · 每圈 400 米'],['英雄广场','图书馆前广场边','逸夫图书馆前 · 一起出发']],
+    [['南篮球场','球场入口处','塑胶场地 · 11 片'],['北篮球场','球场入口处','沥青场地 · 9 片']],
+    [['五人制足球场','场边入口处','5 人制 · 凑齐 10 人'],['人工草坪足球场','球场边线外','7 人制 · 凑齐 14 人'],['人工草坪足球场','看台前场边','11 人制 · 凑齐 22 人']]
+  ]
+  const venueIndex=q=>q.sport===2?q.format:(q.venue||0)
+  const venue=q=>venues[q.sport][venueIndex(q)]
+  // 以南门在下的纵向插画为坐标基准。所有坐标均为插画像素，与经纬度无关
+  const width=1080,height=1480
+  // 按红色跑道最外沿的两段半圆和直道圈定，避免把看台和球场算进去
+  const curve=(cy,sign)=>Array.from({length:33},(_,i)=>{
+    const a=Math.PI*i/32
+    return [143-sign*92*Math.cos(a),cy-sign*92*Math.sin(a)]
+  })
+  const zones=[{id:'track',name:'塑胶田径场',color:'#008865',pts:[...curve(185,1),...curve(319,-1)]}]
+  const trialTitles={1:'田径场环跑',7:'中途离场',3:'弘礼楼小环线'}
+  const exitPath='M66 321 C75 397 160 423 238 401 L240 542 L454 542 L455 260 L240 260 L238 401 C160 423 75 397 66 321'
+  const places={
+    lib:[460,824,'逸夫图书馆前'],hero:[460,866,'英雄广场'],west:[97,854,'广场西侧'],
+    hall:[168,627,'综合训练馆旁'],gate:[238,401,'田径场入口'],track:[66,321,'看台前白线'],
+    zhi:[921,706,'弘智楼前'],li:[921,873,'弘礼楼前'],lawn:[752,796,'楼前绿地'],
+    square:[737,553,'凤凰餐厅路口'],house:[454,542,'文华苑南侧'],canteen:[240,542,'怡丁轩餐厅旁'],
+    gym:[455,260,'文体馆路口'],north:[240,260,'北篮球场旁'],
+    bend:[697,1198,'南区弯道'],hoop:[860,1150,'南篮球场旁'],south:[460,1422,'南门内'],pond:[460,1275,'水景南侧']
+  }
+  // 线路沿示意道路绘制，分段里程为交互用样例，未作实地测绘
+  const roads={
+    library:['lib','hero','L460 866'],west:['hero','west','L97 854'],
+    climb:['west','hall','Q78 757 168 627'],stadium:['hall','gate','Q237 550 238 401'],
+    after:['zhi','li','L921 873'],plaza:['li','hero','L644 873 L640 765 L561 765 L561 866 L460 866'],
+    southTurn:['li','bend','Q917 1047 697 1198'],arc:['bend','pond','Q592 1265 460 1275'],
+    southWest:['pond','west','C211 1253 86 1073 97 854'],
+    green:['li','lawn','L856 873 Q788 878 752 796'],
+    tree:['lawn','zhi','Q830 794 862 742 Q886 714 921 706'],
+    gateWalk:['south','pond','L401 1422 L401 1275 L460 1275'],byPond:['pond','bend','Q592 1265 697 1198'],
+    courts:['bend','hoop','Q768 1154 860 1150'],dinner:['house','canteen','L240 542'],short:['canteen','gate','L238 401'],
+    east:['hero','li','L561 866 L561 765 L640 765 L644 873 L921 873'],turn:['li','zhi','L921 706'],
+    garden:['zhi','square','L921 616 Q919 554 849 554 L737 553'],dorm:['square','house','L454 542'],
+    uphill:['house','gym','L455 260'],pitch:['gym','north','L240 260'],down:['north','gate','L238 401'],
+    hallBack:['gate','hall','Q237 550 168 627'],southPath:['hall','west','Q78 757 97 854'],
+    westPond:['west','pond','C86 1073 211 1253 460 1275'],returnEast:['bend','li','Q917 1047 921 873']
+  }
+  const course='M66 321 L66 183 A77 77 0 0 1 220 183 L220 321 A77 77 0 0 1 66 321 Z'
+  const routes=[
+    ['自习后去田径场','从逸夫图书馆走下台阶，经过英雄广场，沿西侧弯道到田径场。','图书馆 · 田径场',[['library',60],['west',270],['climb',160],['stadium',170]]],
+    ['田径场四圈','看台前白线出发，每圈 400 米。和室友约好，最后一圈一起走。','标准跑道 · 4 圈',Array.from({length:4},()=>['lap',400])],
+    ['弘智楼下课线','从弘智楼经过弘礼楼，沿南区弧形校道绕过水景，再向北到田径场。','穿越校园 · 单程',[['after',150],['southTurn',390],['arc',230],['southWest',610],['climb',300],['stadium',320]]],
+    ['弘礼楼小环线','从弘礼楼前出发，沿绿地小径绕到弘智楼，再顺楼前步道回到起点。','东区步道 · 小环线',[['green',110],['tree',100],['after',90]]],
+    ['南门到南篮球场','从南门沿水景西侧走到路口，转向东边的南篮球场。','南区 · 约球热身',[['gateWalk',140],['byPond',190],['courts',130]]],
+    ['文华苑出发','在文华苑南侧集合，经过怡丁轩餐厅，和室友一起去田径场。','宿舍 · 饭后散步',[['dinner',160],['short',100]]],
+    ['英雄广场环校挑战','灵感来自吕院的纪念“12·9”环校越野赛。从英雄广场出发，经过东区、文华苑和田径场绕回广场。线路为演示设计。','隐藏路线 · 环校',[['east',580],['turn',220],['garden',390],['dorm',340],['uphill',340],['pitch',280],['down',180],['hallBack',320],['southPath',300],['westPond',720],['byPond',280],['returnEast',450],['plaza',400]]]
+  ]
+  const landmarks=[
+    ['逸夫图书馆','LibraryBig',42,50,'书页与脚步'],['田径场','Flag',16,16,'看台下的第四圈'],
+    ['弘智楼','Landmark',85,45,'下课铃响，去跑步'],['弘礼楼','Leaf',85,60,'东区的一阵风'],
+    ['南篮球场','Trophy',84,78,'南场见，球我带'],['文华苑','BedDouble',52,26,'宿舍一起出门']
+  ].map(([name,sym,x,y,badge],i)=>({name,sym,x,y,badge,desc:routes[i][1],tag:routes[i][2],km:routes[i][3].reduce((n,v)=>n+v[1],0)/1000}))
+  // 路线细节页局部取景，探索页面和教师绘制区域使用整张图
+  const crops=[[0,332,730,614],[0,38,542,422],[0,300,1080,1050],[568,548,510,441],[256,969,824,511],[74,222,665,395],[0,152,1080,1214],[0,44,680,565]]
+  return {id,school,departments,groups,sampleRows,sources,venues,venue,venueIndex,width,height,zones,places,roads,course,routes,landmarks,crops,trialTitles,exitPath}
+})()
+if(typeof module!=='undefined')module.exports=Luliang
+</script>
+  <script>
 // matching.js
 // 校园圈的匹配规则。候选资料是虚构数据，不生成真实学生信息。
 const Matching = (() => {
+  const pilot=typeof module!=='undefined'?require('./luliang.js'):Luliang
   const schools = [
     {name:'南川大学', short:'南川', icon:'School', grounds:['东操场','南区篮球场','东区足球场'], point:['看台下的白线','3 号场北边长椅','西侧看台入口']},
     {name:'星海理工大学', short:'星海', icon:'Waves', grounds:['星海田径场','海棠篮球场','西区足球场'], point:['主席台前的白线','1 号场旁的记分牌','南侧看台入口']},
-    {name:'青禾大学', short:'青禾', icon:'Sprout', grounds:['青禾运动场','北苑篮球场','南苑足球场'], point:['观众席下的白线','2 号场东边长椅','北侧看台入口']}
+    {name:'青禾大学', short:'青禾', icon:'Sprout', grounds:['青禾运动场','北苑篮球场','南苑足球场'], point:['观众席下的白线','2 号场东边长椅','北侧看台入口']},
+    pilot.school
   ]
   const sports=[
     {name:'跑步',verb:'跑步',image:'sneaker',formats:['双人跑','四人跑'],sizes:[2,4],minutes:25,
       habits:['轻松跑','安静跑','散步'],notes:['各跑各的，最后一起走一圈。','不聊天也没关系，集合时挥挥手。','晚饭后出来走走，不设距离目标。']},
     {name:'篮球',verb:'打球',image:'basketball',formats:['3 对 3','5 对 5'],sizes:[6,10],minutes:60,
       habits:['休闲局','新手局','进阶局'],notes:['半场轮换，有人带球，打累了可以休息。','刚开始打球也欢迎，先从传球练起。','带好深浅两色上衣，现场分队。']},
-    {name:'足球',verb:'踢球',image:'football',formats:['5 人制','7 人制'],sizes:[10,14],minutes:60,
+    {name:'足球',verb:'踢球',image:'football',formats:['5 人制','7 人制','11 人制'],sizes:[10,14,22],minutes:60,
       habits:['休闲局','新手局','进阶局'],notes:['一起踢一会儿，轮流守门，不记比分。','欢迎第一次上场的同学，先练短传。','现场分队，记得带好护腿板。']}
   ]
   const slots=[1080,1110,1140,1170,1200,1230,1260,1290]
@@ -2169,16 +2416,18 @@ const Matching = (() => {
     const pool=[]
     schools.forEach((s,school)=>sports.forEach((sp,sport)=>{
       for(const start of slots.slice(0,-1)){
-        for(const format of [0,1]){
+        for(const format of sp.sizes.keys()){
           const cap=sp.sizes[format]
-          for(let n=0;n<3;n++){
+          const alternatives=school===pilot.id&&sport!==2?2:1
+          for(let n=0;n<3*alternatives;n++){
             // 21:00 只剩少量候选，21:30 为空，供试验人数不足与改时间
-            if(start===1260&&n>0)continue
+            if(start===1260&&n%3>0)continue
             const habit=(school+n+start/30+sport)%3
             const base=school+'-'+sport+'-'+start+'-'+format+'-'+n
             const row={school,sport,from:start,to:start+sp.minutes,format,habit,area:(school+n)%3}
+            if(school===pilot.id)row.venue=sport===2?format:Math.floor(n/3)
             pool.push({...row,id:'g'+base,group:true,seats:1,roster:Array.from({length:cap-1},(_,i)=>'g'+base+'#'+i)})
-            const want=start===1260?1:Math.max(2,Math.ceil((cap+1)/3))
+            const want=start===1260?1:sport===2?cap-1:Math.max(2,Math.ceil((cap+1)/3))
             for(let j=0;j<want;j++)pool.push({...row,id:'p'+base+'#'+j,group:false,seats:1})
           }
         }
@@ -2192,6 +2441,7 @@ const Matching = (() => {
     const cap=capacity(q)
     if(need<1||need>=cap||!Number.isInteger(need))return []
     const eligible=pool.filter(x=>x.school===school && x.sport===q.sport && x.format===q.format &&
+      (school!==pilot.id||pilot.venueIndex(x)===pilot.venueIndex(q)) &&
       x.from<=q.start && x.to>=q.start+duration(q) && x.group===!q.host && x.seats>=1 &&
       !blocked.includes(x.id) && !(x.roster||[]).some(id=>blocked.includes(id)) &&
       (!x.group||x.roster.length+1===cap) &&
@@ -2222,9 +2472,11 @@ if(typeof module!=='undefined')module.exports=Matching
 </script>
   <script>
 // academy.js
-// 少年跑交互演示：学生与教师共用当前浏览器中的虚构学校。没有联网接口。
+// 学生与教师共用当前浏览器的演示数据，各校按编号隔离
 const Academy=(()=>{
-  const key='shaonianpao.v1.', mem={}, schoolNames=['南川大学','星海理工大学','青禾大学']
+  const pilot=typeof module!=='undefined'?require('./luliang.js'):Luliang
+  const key='shaonianpao.v1.', mem={}, schoolNames=['南川大学','星海理工大学','青禾大学',pilot.school.name]
+  const schoolOrder=[pilot.id,0,1,2]
   let failed=false
   const copy=x=>JSON.parse(JSON.stringify(x))
   function read(k,fallback){
@@ -2254,18 +2506,22 @@ const Academy=(()=>{
     {id:'garden',name:'银杏大道',color:'#d48224',pts:[[464,348],[560,309],[878,464],[891,593],[533,667],[420,642]]},
     {id:'whole',name:'校园全域',color:'#008b6b',pts:[[0,0],[1100,0],[1100,668],[0,668]]}
   ]
-  const initialRule=()=>({version:1,min:2000,fast:240,slow:540,start:360,end:1320,coverage:80,zones:['track','lake'],custom:[],quota:20,perDay:1,active:true,geo:null})
+  const zonesFor=r=>r.school===pilot.id?pilot.zones:zones
+  const initialRule=(school=0)=>({school,version:1,min:2000,fast:240,slow:540,start:360,end:1320,coverage:school===pilot.id?100:80,zones:school===pilot.id?['track']:['track','lake'],custom:[],quota:school===pilot.id?30:20,perDay:1,active:true,geo:null})
+  const seedNumber=(i,n=0)=>String(20260101+i*1000+n)
   function seed(i){
     const names='林一禾 陈星晚 徐知远 温予安 郭然 刘汐 吕牧 钟小雨 许青 董博 周岚 张路 王子墨 李简 安宁 顾杨 星临 唐亦晨 林麦 陈嘉林 张一一 夏星 顾清风 钱远 舒晨 叶真 任心 黄航 戚小明 魏庭 冯越 白川 苏帆 吕春雨 方恒 赵秋'.split(' ')
     const departments=['计算机学院','经济管理学院','艺术与设计学院']
     const classes=['软件工程 2401','工商管理 2402','视觉传达 2401']
     const students=names.map((name,n)=>{
-      const j=Math.floor(n/12),number=String(20260101+i*1000+n)
-      const count=n===0?12:(n*7+i*3)%24
-      return {number,name,dept:departments[j],group:classes[j],code:String(420601+n*17+i*351),bound:n===0&&i===0||n>4&&n%5!==0,base:count,baseM:count*(2000+((n*3)%8)*100)}
+      const j=Math.floor(n/12),number=seedNumber(i,n)
+      const llu=i===pilot.id,course=pilot.groups[Math.floor(n/6)]
+      const count=n===0?12:(n*7+i*3)%(llu?46:24)
+      const dept=llu?pilot.departments[course[0]]:departments[j],group=llu?course[1]:classes[j]
+      return {number,name,dept,group,code:String(420601+n*17+i*351),bound:n===0&&(i===0||llu)||n>4&&n%5!==0,base:count,baseM:count*(2000+((n*3)%8)*100)}
     })
     students.forEach(x=>{if(!x.bound){x.base=0;x.baseM=0}})
-    return {id:i,name:schoolNames[i],students,binding:i===0?students[0].number:'',rule:initialRule(),runs:[],rooms:null,offline:false,created:day()}
+    return {id:i,name:schoolNames[i],students,binding:students[0].bound?students[0].number:'',rule:initialRule(i),runs:[],rooms:null,offline:false,created:day()}
   }
   function school(i){
     const k='school'+i
@@ -2321,7 +2577,7 @@ const Academy=(()=>{
     return {times,meters,complete:times>=s.rule.quota,percent:Math.min(100,Math.floor(100*times/s.rule.quota)),pending:s.runs.filter(r=>r.number===n&&r.status!=='done'&&r.pass).length}
   }
   const forDay=(s,n,date)=>s.runs.filter(r=>r.number===n&&r.date===date&&r.pass)
-  const selected=rule=>[...zones.filter(z=>rule.zones.includes(z.id)),...(rule.custom.length?[{id:'custom',name:'自定义区域',color:'#8859ce',pts:rule.custom}]:[])]
+  const selected=rule=>rule.school===pilot.id?pilot.zones:[...zones.filter(z=>rule.zones.includes(z.id)),...(rule.custom.length?[{id:'custom',name:'自定义区域',color:'#8859ce',pts:rule.custom}]:[])]
   const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
   function contains(p,poly){
     let result=false
@@ -2363,6 +2619,7 @@ const Academy=(()=>{
     return Math.abs(area)>800
   }
   function validate(r){
+    if(r.school===pilot.id&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
     for(const [k,min,max] of [['min',100,20000],['fast',120,1200],['slow',120,1800],['start',0,1439],['end',0,1439],['coverage',1,100],['perDay',1,9],['quota',1,200]]){
       if(!Number.isInteger(r[k])||r[k]<min||r[k]>max)throw Error('请按提示范围填写数字，配速和时间要完整。')
     }
@@ -2377,12 +2634,14 @@ const Academy=(()=>{
     const {meters,seconds,inside,start,number}=run
     const pace=meters>0?seconds*1000/meters:0,ratio=meters>0?inside/meters:0
     const end=start+(run.wall??seconds)/60
+    const limited=r.school===pilot.id
+    const inRange=limited?meters>0&&inside+1e-7>=meters:ratio*100+1e-7>=r.coverage
     const tests=[
       ['学籍',!!number&&number!=='guest',number&&number!=='guest'?'已绑定':'请先绑定学籍'],
       ['距离',meters>=r.min,'至少 '+km(r.min)+' km'],
       ['配速',pace>=r.fast-1e-9&&pace<=r.slow+1e-9,mmss(r.fast)+' – '+mmss(r.slow)+'/km'],
       ['时段',start>=r.start&&end<=r.end,stamp(r.start)+' – '+stamp(r.end)],
-      ['区域',ratio*100+1e-7>=r.coverage,'范围内至少 '+r.coverage+'%'],
+      ['区域',inRange,limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
       ['次数',(run.used||0)<r.perDay,'每日最多 '+r.perDay+' 次']
     ]
     if(!r.active)tests.unshift(['状态',false,'本校已暂停校园跑'])
@@ -2390,12 +2649,18 @@ const Academy=(()=>{
     const missing=tests.filter(x=>!x[1])
     const pass=missing.length===0
     const reason=pass?'全部条件已满足':missing.map(t=>t[0]==='距离'?'还差 '+Math.ceil(r.min-meters)+' 米':t[0]==='区域'?'有效区域里程不足':t[0]==='配速'?(pace>0&&pace<r.fast?'配速过快':pace>r.slow?'配速过慢':'等待配速'):t[0]==='时段'?'不在有效时段':t[0]==='次数'?'今日已达次数上限':t[2]).join(' · ')
-    return {pass,reason,tests,ratio,pace}
+    const outside=limited&&!inRange&&meters>0&&!run.issue
+    return {pass,reason:outside?'含场外路段，仅计个人运动':reason,tests,ratio,pace}
   }
   function submit(s,run,at=Date.now()){
     const known=s.runs.find(x=>x.id===run.id)
     if(known)return known
     const data={...run,used:forDay(s,run.number,run.date).length}
+    if(s.id===pilot.id){
+      if(data.rule?.school!==s.id)throw Error('校园跑标准与当前学校不一致。')
+      validate(data.rule)
+      if(!data.simulated)data.issue='田径场边界尚未实测，仅计个人运动'
+    }
     const assessment=grade(data.rule,data)
     const row={...data,pass:assessment.pass,reason:assessment.reason,status:assessment.pass?'queued':'done',created:at,due:at+1200,tries:0}
     s.runs.unshift(row)
@@ -2420,7 +2685,7 @@ const Academy=(()=>{
     write('school'+i,s)
     return true
   }
-  return {schoolNames,read,write,day,shift,weekday,km,mmss,stamp,minutes,pad,uid,copy,seed,school,change,bound,studentKey,lookup,bind,unbind,roster,metrics,forDay,zones,initialRule,selected,contains,portion,validPolygon,validate,grade,submit,drain,sync,failed:()=>failed}
+  return {schoolNames,schoolOrder,pilotId:pilot.id,zonesFor,read,write,day,shift,weekday,km,mmss,stamp,minutes,pad,uid,copy,seed,seedNumber,school,change,bound,studentKey,lookup,bind,unbind,roster,metrics,forDay,zones,initialRule,selected,contains,portion,validPolygon,validate,grade,submit,drain,sync,failed:()=>failed}
 })()
 if(typeof module!=='undefined')module.exports=Academy
 </script>
@@ -2440,13 +2705,14 @@ const Dorm=(()=>{
   const owner=s=>A.studentKey(s)
   function demo(s){
     const date=A.day(),before=A.shift(date,-11)
-    const sample=make('406 宿舍','麦芽',6,[
+    const sample=make(s.id===A.pilotId?'文华苑 406':'406 宿舍','麦芽',6,[
       seat('p1','小陈',1,before),seat('p2','小夏',2,before),seat('p3','小唐',3,before)
     ],date,'406822')
     sample.created=before
     const set=[sample]
-    if(s.id===0){
-      sample.members.unshift(seat('20260101','小林',0,before));sample.owner='20260101'
+    if(s.id===0||s.id===A.pilotId){
+      const id=A.seedNumber(s.id)
+      sample.members.unshift(seat(id,'小林',0,before));sample.owner=id
     }
     for(let d=-7;d<0;d++){
       const date2=A.shift(date,d)
@@ -2816,9 +3082,17 @@ const tabOrder = [0,2,5,6,7]
 const tabIcons = ['House','Map','UsersRound','TreePalm','BookHeart','Play','Cat','UserRound']
 const {schools,sports,slots,capacity,duration}=Matching
 const keyRoot='shaonianpao.social.v1.'
-let schoolId=0
-try { schoolId=Number(localStorage.getItem(keyRoot+'account'))||0 } catch {}
-if(!schools[schoolId])schoolId=0
+// 旧三校的记录保留原编号。首次体验新版本默认进入吕梁学院
+const schoolKey=keyRoot+'pilotSchool'
+let schoolId=Luliang.id
+try {
+  const stored=localStorage.getItem(schoolKey)
+  if(stored!==null&&schools[Number(stored)])schoolId=Number(stored)
+  if(window.top.location.hash==='#lvliang')schoolId=Luliang.id
+  localStorage.setItem(schoolKey,schoolId)
+} catch {}
+const isLlu=(id=schoolId)=>id===Luliang.id
+const schoolPicture=(name='campus')=>isLlu()?'llu-campus':name
 const campus=()=>schools[schoolId]
 const ground=()=>campus().grounds[0]
 const initial = () => ({
@@ -2845,7 +3119,7 @@ const selected = val => val ? 'selected' : ''
 const pressed = val => `aria-pressed="${!!val}"`
 const save = () => {
   sessions[activeSocial]=db
-  try { localStorage.setItem(keyRoot+activeSocial, JSON.stringify(db)); localStorage.setItem(keyRoot+'account',schoolId) }
+  try { localStorage.setItem(keyRoot+activeSocial, JSON.stringify(db)); localStorage.setItem(schoolKey,schoolId) }
   catch { toast('浏览器未开放存储，进度仅在本次打开期间保留') }
 }
 function toast(message) {
@@ -2911,6 +3185,7 @@ function go(n) {
   window.scrollTo(0,0)
 }
 function render() {
+  document.documentElement.classList.toggle('llu',isLlu())
   const navId=page===3?6:[1,4].includes(page)?7:page
   $('#app').innerHTML=`<header class="mast"><div class="wrap bar">
     ${act('nav:0','<img src="assets/logo.svg" alt=""><b>少年跑</b>','brand')}
@@ -2924,10 +3199,10 @@ function render() {
 }
 function home(){
   return `<section class="hero">
-    <picture><source media="(max-width:570px)" srcset="${img('sports-mobile')}">${pic('sports','scene','跑步和打球的同学在傍晚的校园操场相遇')}</picture>
+    <picture><source media="(max-width:570px)" srcset="${img(schoolPicture('sports-mobile'))}">${pic(schoolPicture('sports'),'scene',isLlu()?'吕梁学院逸夫图书馆与田径场主题插画':'跑步和打球的同学在傍晚的校园操场相遇')}</picture>
     <div class="hero-copy">
       <div class="today">${Student.today()}</div>
-      <h1>傍晚的风不错，<br>一起去<span>操场<svg viewBox="0 0 178 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q72 -2 171 8Q119 6 57 17" fill="none" stroke="#ffb632" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></span>吧！</h1>
+      <h1>${isLlu()?'吕院的晚风，':'傍晚的风不错，'}<br>${isLlu()?'陪你跑':'一起去'}<span>${isLlu()?'两圈':'操场'}<svg viewBox="0 0 178 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q72 -2 171 8Q119 6 57 17" fill="none" stroke="#ffb632" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></span>${isLlu()?'。':'吧！'}</h1>
       <div class="hero-actions">
         ${act('nav:5',icon('Play',18,'solid')+(Running.draft()?'继续跑步':'开始跑步'),'primary')}
         ${act('sync',icon('UsersRound',21)+'同频跑','glass')}
@@ -2935,13 +3210,14 @@ function home(){
     </div>
   </section>
   <div class="deck">
+    ${isLlu()?CampusGuide.strip():''}
     <div class="y-tiles">${Student.campusTile()}${HomeTeam.tile()}</div>
     ${matchPanel()}
     ${Student.extras()}
   </div>`
 }
 function openSync(){
-  modal('同频跑',`<div class="intro-art">${pic('campus')}</div>
+  modal('同频跑',`<div class="intro-art">${pic(schoolPicture())}</div>
     <section class="sync">
       <div class="line sync-head"><h3>不同配速，也能一起跑</h3>
         ${act('how',icon('CircleHelp',16)+'玩法说明','link grey push')}
@@ -2980,12 +3256,12 @@ function updateTarget(){
     ${act('preview',icon('CirclePlay',20)+'预演同频跑','primary preview-btn')}`
 }
 function how() {
-  modal('同频跑怎么玩？',`<div class="intro-art">${pic('campus')}</div>
+  modal('同频跑怎么玩？',`<div class="intro-art">${pic(schoolPicture())}</div>
     <div class="steps">
       <div><b>一起出发</b><p>选好室友和出发时间。今晚 ${clock(db.start)}，${ground()}白线见。</p></div>
       <div><b>各自跑，累了随时少一圈</b><p>${db.minutes} 分钟里，各自按状态跑或走。一圈按 400 米估算，余下时间留给慢走和休息。</p></div>
       <div><b>最后一圈，一起走</b><p>${clock(db.start+db.minutes)} 回到白线，留 5 分钟一起走完最后一圈。</p></div>
-    </div><p class="fine">此处为虚构校园预演，头像位置由圈数推算，不读取定位。</p>
+    </div><p class="fine">此处为校园跑道预演，头像位置由圈数推算，不读取定位。</p>
     ${act('preview','试试预演','primary wide')}`)
 }
 function setup(){
@@ -3000,7 +3276,7 @@ function setup(){
 function messages(){
   db.read=true; save(); refresh()
   const current=db.rooms.filter(r=>r.status==='active')
-  modal('消息提醒',`<div class="feed">${current.map(r=>act('room:'+r.seed,icon('CalendarCheck',22)+`<div><b>${spec(r).name}约局已成局</b><p>${showTime(r)} · ${campus().grounds[r.sport]}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')}
+  modal('消息提醒',`<div class="feed">${current.map(r=>act('room:'+r.seed,icon('CalendarCheck',22)+`<div><b>${spec(r).name}约局已成局</b><p>${showTime(r)} · ${venueInfo(r)[0]}</p></div>`+icon('ChevronRight',18,'push'),'notice notice-link')).join('')}
     <div class="notice">${icon('Clock3',24)}<div><b>${db.chosen?'好友约定':'同频跑示例'} · ${teamName(db.team)}</b><p>${clock(db.start)} ${ground()}白线出发，${clock(db.start+db.minutes)} 回来集合。最后一圈一起走。</p></div></div>
     <div class="notice">${icon('TreePalm',24)}<div><b>共建小岛</b><p>小岛还剩 ${db.leaves} 片叶子。散步和跑步都能为小岛添绿。</p></div></div></div>
     ${act('preview','预演今晚的同频跑','primary wide')}`)
@@ -3018,14 +3294,14 @@ function profile(){
     ${act('duo',icon('UsersRound')+'双人匹配演示'+icon('ChevronRight',18,'push'))}
     ${act('help',icon('CircleHelp')+'演示指南'+icon('ChevronRight',18,'push'))}
     ${act('resetConfirm',icon('RotateCcw')+'重置社交与探索演示'+icon('ChevronRight',18,'push'))}</div>
-    <p class="fine">学校、约局、天气和预演均为示例。普通跑步按实际时间记录，只有自选户外定位跑会申请定位。记录仅在本机保存，重置演示时保留。</p>`)
+    <p class="fine">${isLlu()?'吕梁学院试点为独立演示，学籍、约局与成绩均为模拟。':'学校、约局、天气和预演均为示例。'}普通跑步按实际时间记录，只有自选户外定位跑会申请定位。记录仅在本机保存，重置演示时保留。</p>`)
 }
 function refresh(){
   render()
 }
 
 // 地标示例按插画上的真实相对位置排列
-const landmarks = [
+const sampleLandmarks = [
   ['图书馆','LibraryBig',22,26,'从自习室下楼，沿草坪走到图书馆的白色长阶。','树荫 · 饮水机',1.2,'书页间的风'],
   ['东操场','Flag',79,23,'从看台下的白线出发，顺着红色跑道绕一圈。','路灯 · 补水点',1.6,'图书馆到操场的距离'],
   ['钟楼','Landmark',49,43,'走过中心广场，抬头就能看见钟楼的尖顶。','平路 · 长椅',2.0,'钟声里的脚步'],
@@ -3033,6 +3309,8 @@ const landmarks = [
   ['银杏大道','Leaf',54,81,'沿金色树荫一路向南，听落叶在脚下沙沙作响。','秋季路线 · 树荫',1.6,'捡到一片秋天'],
   ['宿舍园','BedDouble',84,66,'从宿舍楼下的花园开始，拐进通往操场的小路。','路灯 · 便利店',0.8,'出门就很棒']
 ].map(([name,sym,x,y,desc,tag,km,badge])=>({name,sym,x,y,desc,tag,km,badge}))
+const mapSpots=()=>isLlu()?Luliang.landmarks:sampleLandmarks
+let landmarks=mapSpots()
 const header=(title,subtitle,right='')=>`<div class="view-title"><div><h1>${title}</h1><p>${subtitle}</p></div>${right}</div>`
 function explore(){
   const {name,sym,desc,tag,km,badge}=landmarks[focusLandmark]
@@ -3042,13 +3320,14 @@ function explore(){
     act('nav:3',icon('TreePalm',18)+'宿舍小岛','secondary'))+
     `<div class="split">
       <div class="campus-map">
-        ${pic('map','map-img',campus().name+'校园插画地图')}
+        ${pic(isLlu()?'llu-map':'map','map-img',campus().name+'校园插画地图')}
+        ${isLlu()?CampusGuide.exploreLabels():''}
         ${landmarks.map(({x,y},i)=>db.lit.includes(i)?'':`<span class="fog" style="left:${x}%;top:${y}%"></span>`).join('')}
         ${CampusRoutes.line(focusLandmark,false)}
         ${landmarks.map(({name,sym,x,y},i)=>act('spot:'+i,icon(db.lit.includes(i)?sym:'Lock',16)+name,'pin '+selected(focusLandmark===i)+(db.lit.includes(i)?' lit':''),`style="left:${x}%;top:${y}%" ${pressed(focusLandmark===i)}`)).join('')}
       </div>
       <section class="paper detail">
-        <div class="line"><span class="tag">${lit?'已点亮':'待探索'}</span><span class="push muted">${km.toFixed(1)} km</span></div>
+        <div class="line"><span class="tag">${lit?'已点亮':'待探索'}</span><span class="push muted">${isLlu()?'示意 · '+selectedLine.km:km.toFixed(1)} km</span></div>
         <h2>${icon(sym,26)}${selectedLine.title}</h2><p>${selectedLine.desc}</p>
         <div class="note">${icon('Route',18)} ${tag} · ${name}</div>
         <div class="badge-info">${icon('Award',26)}<div><small>${lit?'已收集':'到达后可获得'}</small><b>${badge}</b></div></div>
@@ -3056,7 +3335,7 @@ function explore(){
         ${act('routeList','全部校园路线'+icon('ChevronRight',15),'link plain-run')}
       </section>
     </div>
-    <div class="paper unlock"><div class="line">${icon(all?'Trophy':'LockKeyhole',24)}<div><h3>${all?'隐藏路线已解锁 · 绕学校一周的人':'隐藏路线 · 环校一周'}</h3><p>${all?'经过六个地标，回到出发的操场。':'再点亮 '+(6-db.lit.length)+' 个地标，解锁环校路线。'}</p></div></div>
+    <div class="paper unlock"><div class="line">${icon(all?'Trophy':'LockKeyhole',24)}<div><h3>${all?'隐藏路线已解锁 · 绕学校一周的人':(isLlu()?'隐藏路线 · 英雄广场环校挑战':'隐藏路线 · 环校一周')}</h3><p>${all?(isLlu()?'从英雄广场出发，跑一场自己的环校挑战。':'经过六个地标，回到出发的操场。'):'再点亮 '+(6-db.lit.length)+' 个地标，解锁环校路线。'}</p></div></div>
     ${all?act('loop','体验 4.8 km','secondary'):`<div class="meter"><span style="width:${degrees()}%"></span></div>`}</div>`
 }
 const wishIcons=['Footprints','Leaf','UsersRound','Headphones','Wind']
@@ -3110,7 +3389,7 @@ function island(){
       <div class="paper unlock"><div class="line">${icon('Sprout',26)}<div><h3>每次出门，都有收获</h3><p>完成跑走 +10 叶，与室友同频 +5 叶，首次点亮地标 +5 叶。休息不扣叶子。</p></div></div>${act('nav:0','去运动','secondary')}</div>`
 }
 const firsts=[
-  ['2023.09.08','第一次在校园跑步','从宿舍园到操场，绕了一圈就去吃了晚饭。','Flag'],
+  ['2023.09.08','第一次在校园跑步',isLlu()?'从文华苑跑到田径场，绕了一圈，回怡丁轩吃晚饭。':'从宿舍园到操场，绕了一圈就去吃了晚饭。','Flag'],
   ['2024.04.16','第一次跑完三公里','小唐在白线旁等我，手里拿着两瓶水。','Trophy'],
   ['2025.10.20','第一次和室友夜跑','跑完没人急着回去，我们在看台上聊到熄灯前。','Moon'],
   ['2026.09.01','大四的第一个傍晚','开学第一天，大家说好毕业前再多走几圈。','Sunset']
@@ -3124,7 +3403,7 @@ function archive(){
     (db.lit.length===6?'<div class="moment"><span>'+icon('Trophy')+'</span><h3>绕学校一周的人</h3></div>':'')
   return header('青春档案','今天的记录，毕业时的回忆。',act('album',icon('BookOpen',18)+'四年纪念册','secondary'))+
     Running.summary()+`<div class="memory-banner">
-      ${pic('campus','scene')}<div><small>2023 年入学　/　${campus().name}</small><h2>在这里走过的路</h2>
+      ${pic(schoolPicture(),'scene')}<div><small>2023 年入学　/　${campus().name}</small><h2>在这里走过的路</h2>
         <div class="stats"><div><strong>${totalKm()}</strong> 公里</div><div><strong>${126+count}</strong> 次出发</div><div><strong>${db.lit.length}</strong> 个地标</div></div>
         <span>校园示例与预演 · 不计入个人跑量</span>
       </div>
@@ -3145,9 +3424,9 @@ function archive(){
 }
 function report(album) {
   const km=(22.4+db.logs.reduce((sum,l)=>sum+l.km,0)).toFixed(1)
-  modal(album?'大学四年纪念册':'大四 · 秋季学期报告',`<div class="intro-art">${pic('campus')}</div><div class="letter">
+  modal(album?'大学四年纪念册':'大四 · 秋季学期报告',`<div class="intro-art">${pic(schoolPicture())}</div><div class="letter">
     ${album?`<h2>${campus().name}，少年跑。</h2><p>从 2023 年的秋天起，你在这里走过 ${totalKm()} 公里，和 12 位朋友一起运动过。</p>
-      <p>还记得第一次在学校跑步吗？那天，你从宿舍园走到了${ground()}。现在，地图上有了 ${db.lit.length} 个熟悉的地方。</p>
+      <p>还记得第一次在学校跑步吗？那天，你从${isLlu()?'文华苑':'宿舍园'}走到了${ground()}。现在，地图上有了 ${db.lit.length} 个熟悉的地方。</p>
       <p>${db.logs.length?'最近一次出门，你用 '+esc(db.logs[0].name)+' 留下了 '+db.logs[0].km.toFixed(1)+' 公里的足迹。':'毕业前，记得再约一次室友，去走最后一圈。'}</p>`:
     `<h2>这是你的第七个学期</h2><p>这一学期，你出门 ${8+db.logs.length} 次，总共走过 ${km} 公里。有 ${2+db.logs.filter(l=>l.group).length} 次，身边还有同学。</p><p>${db.logs.length?'最近你记下的心情是「'+esc(db.logs[0].after)+'」。':'最熟悉的地方依旧是'+ground()+'。'}</p>`}
     <p class="fine">演示档案含预置历史，最新记录来自本机。</p></div>${act('close','收好这段回忆','primary wide')}`)
@@ -3170,7 +3449,7 @@ function moodPicker(){
     ${act('solo','按时长开始单人跑'+icon('ChevronRight',16),'link plain-run')}`)
 }
 function soloSetup(){
-  modal('一个人跑',`<div class="intro-art">${pic('campus')}</div>
+  modal('一个人跑',`<div class="intro-art">${pic(schoolPicture())}</div>
     <p class="muted">${ground()} · 自己的节奏，累了随时改走。</p>
     <h3>今天想活动多久？</h3><div class="options">${[10,20,30].map(t=>act('soloTime:'+t,t+' 分钟','option '+selected(t===soloMinutes),pressed(t===soloMinutes))).join('')}</div>
     <p class="info">${icon('Timer',18)} 加速体验，1 秒模拟 1 分钟，不读取定位。</p>
@@ -3192,7 +3471,7 @@ function moodGo(){
 }
 function route(i,speed=450) {
   const plan=CampusRoutes.describe(i),km=plan.total/1000
-  solo({name:plan.title,before:'想探索',total:km*speed/60,km,site:i===6?1:i,routeId:i})
+  solo({name:plan.title,before:'想探索',total:km*speed/60,km,site:i===6?(isLlu()?0:1):i,place:i===6&&isLlu()?plan.start:undefined,routeId:i})
 }
 const stopwatch = min => [Math.floor(min),Math.floor(min*60)%60].map(v=>String(v).padStart(2,'0')).join(':')
 function position(progress,r) {
@@ -3225,13 +3504,13 @@ function begin(spec){
   const g=game={...spec,t:0,playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,last:performance.now()}
   const {group,members,name,site}=g
   modal(group?'同频跑预演':name+' · 模拟',`
-    <div class="run-caption">${icon('MapPin',16)}${landmarks[site].name} <span>·</span> ${clock(g.start)} 出发 <span>·</span> ${group?clock(g.start+g.minutes)+' 集合':g.total+' 分钟'}</div>
+    <div class="run-caption">${icon('MapPin',16)}${g.place||landmarks[site].name} <span>·</span> ${clock(g.start)} 出发 <span>·</span> ${group?clock(g.start+g.minutes)+' 集合':Number(g.total.toFixed(1))+' 分钟'}</div>
     ${group?track(members)+`<div class="legends" style="--count:${members.length}">${members.map((m,i)=>`<div class="legend">
       <div><i style="background:${m.color}"></i><b>${m.id===0?'我':m.name}</b></div>
       <small>${m.state.detail}</small><strong id="progress${i}"></strong>
     </div>`).join('')}</div>`:
     g.routeId!=null?`<div id="routeLive">${CampusRoutes.map(g.routeId)}<div class="route-readout"><strong id="soloClock"></strong><span id="soloStat"></span></div><p id="legText"></p></div>`:
-    `<div class="solo-scene">${pic('campus')}<div><strong id="soloClock"></strong><p id="soloStat"></p></div></div>`}
+    `<div class="solo-scene">${pic(schoolPicture())}<div><strong id="soloClock"></strong><p id="soloStat"></p></div></div>`}
     <div class="live-line"><span id="tip"></span>${act('less',icon('Minus',15)+(group?'减一圈':'改为散步'),'link push','id="less"')}</div>
     <div class="play-line">${act('playback','','playback','id="playback" aria-label="暂停"')}<input id="seek" aria-label="模拟进度" type="range" step="0.001" min="0" max="${g.total}" value="0"><span id="elapsed"></span></div>
     <div class="line transport"><span class="fine">加速预演 · 1 秒约 1 分钟</span>${act('next','','primary push','id="next"')}</div>`,'player')
@@ -3319,7 +3598,7 @@ function finish(){
   const g=game
   const km=g.group?Number(distance(stateAt(g.members[0],g.t,g.minutes).laps)):Number(soloKm(g).toFixed(2))
   const newSite=!db.lit.includes(g.site)
-  currentLog={name:g.name,roomSeed:g.roomSeed,routeId:g.routeId,group:!!g.group,start:g.start,minutes:Number(g.total.toFixed(1)),km,before:g.before,site:g.site,newSite,leaves:earn(g.group&&!g.roomSeed,newSite)}
+  currentLog={name:g.name,place:g.place,roomSeed:g.roomSeed,routeId:g.routeId,group:!!g.group,start:g.start,minutes:Number(g.total.toFixed(1)),km,before:g.before,site:g.site,newSite,leaves:earn(g.group&&!g.roomSeed,newSite)}
   stopClock()
   after='轻松多了'
   modal('回来啦，感觉怎么样？',`<div class="recap"><div><strong>${km.toFixed(2)}</strong> km</div><span>${g.total} 分钟 · ${g.name}</span></div>
@@ -3347,10 +3626,10 @@ function saveLog(){
 function postcard(i){
   const log=db.logs[i]
   modal('运动明信片',`<div class="postcard">
-    ${pic('campus','photo')}
+    ${pic(schoolPicture(),'photo')}
     <div><small>${campus().name}　·　${Academy.day().replaceAll('-','.')} </small>
       <h2>${log.group?'最后一圈，我们一起走。':'又收集了一个校园傍晚。'}</h2>
-      <p>${landmarks[log.site].name}　/　${log.km.toFixed(2)} km　/　${log.minutes} 分钟</p>
+      <p>${log.place||landmarks[log.site].name}　/　${log.km.toFixed(2)} km　/　${log.minutes} 分钟</p>
       <div class="post-sign"><img src="assets/logo.svg" alt="">少年跑</div>
     </div></div>
     <p class="fine">${icon('Lock',14)} 明信片不含心情、私密日记或好友信息</p>
@@ -3362,16 +3641,18 @@ async function download(i){
   const ctx=canvas.getContext('2d')
   ctx.fillStyle='#fffdf1';ctx.fillRect(0,0,1200,920)
   const hero=new Image()
-  hero.src=window.postcardImage||img('campus')
+  hero.src=(isLlu()?window.lluPostcardImage:window.postcardImage)||img(schoolPicture())
   await hero.decode()
-  ctx.drawImage(hero,0,0,1200,400)
+  const imageHeight=hero.width/3
+  if(isLlu())ctx.drawImage(hero,0,hero.height-imageHeight,hero.width,imageHeight,0,0,1200,400)
+  else ctx.drawImage(hero,0,0,1200,400)
   function write(line,y,size,color,bold=false){
     ctx.fillStyle=color;ctx.font=(bold?'bold ':'')+size+'px "Noto Sans SC", "Microsoft YaHei", sans-serif'
     ctx.fillText(line,72,y)
   }
   write(campus().name+'　·　'+Academy.day().replaceAll('-','.'),505,32,'#587566')
   write(log.group?'最后一圈，我们一起走。':'又收集了一个校园傍晚。',620,68,'#103c2c',true)
-  write(landmarks[log.site].name+'　/　'+log.km.toFixed(2)+' km　/　'+log.minutes+' 分钟',715,40,'#247751')
+  write((log.place||landmarks[log.site].name)+'　/　'+log.km.toFixed(2)+' km　/　'+log.minutes+' 分钟',715,40,'#247751')
   write('少年跑',850,43,'#009b62',true)
   const a=document.createElement('a')
   a.href=canvas.toDataURL('image/png');a.download='少年跑-运动明信片.png';a.click()
@@ -3410,7 +3691,7 @@ function build(i){
 }
 function guide(){
   modal('三分钟体验少年跑',`<div class="steps">
-    <div><b>试跑与达标</b><p>点首页「体验试跑」，选操场环跑，开始后点「跑到目标」。点右上角标记可看每项条件。结束并保存后可以对比个人和校园跑里程。</p></div>
+    <div><b>试跑与达标</b><p>点首页「体验试跑」，选${isLlu()?'田径场':'操场'}环跑，开始后点「跑到目标」。点右上角标记可看每项条件。结束并保存后可以对比个人和校园跑里程。</p></div>
     <div><b>和室友养猫</b><p>进入「宿舍」装扮宠物和家园。点「试算死亡与重生」，先试不足两人，再尝试连续三天达标。</p></div>
     <div><b>从教师端看成绩</b><p>在「我的」打开教师工作台，注册演示账号或一键体验。导入虚构名册、设置标准、标记有效区域并导出成绩。两端仅在同一浏览器里联动。</p></div>
     <div><b>记录一次跑步</b><p>首页点「开始跑步」，用操场模式记圈、暂停、结束并保存。到「跑步记录」查看里程和每圈配速。</p></div>
@@ -3541,7 +3822,7 @@ const Running=(()=>{
       </div>
       <div class="paper start-card">
         <div class="mode-list">${modes.map((name,i)=>act('rMode:'+i,name,selected(i===mode),pressed(i===mode)+(r?' disabled':''))).join('')}</div>
-        <div class="start-field">${pic('campus','field-sky')}
+        <div class="start-field">${pic(schoolPicture(),'field-sky')}
           ${act(r?'rOpen':'rStart',icon(r?'Timer':'Play',26,r?'':'solid')+'<b>'+(r?'继续跑步':mode===1?'定位开跑':'开始跑步')+'</b>','start-control')}
         </div>
         ${r?`<div class="run-draft"><b>已暂停 · ${visibleKm(r.meters)} · ${displayTime(r.used)}</b>${act('rOpen','查看','link')}</div>`:settings}
@@ -3664,7 +3945,7 @@ const Running=(()=>{
     show(`<div class="run-bar">${act('rFold',icon('ChevronDown',26),'run-back','aria-label="暂停并收起"')}
       <h1>${modes[r.mode]}</h1>${act('gpsInfo','判定中','race-state','id="gpsBadge" aria-live="polite"')}</div>
       <section class="run-focus">
-        <div class="focus-hero">${pic('campus','field-sky')}
+        <div class="focus-hero">${pic(schoolPicture(),'field-sky')}
           <div class="focus-data"><small>${r.mode===2?'运动时长':'距离 / 公里'}</small>
             <strong id="runMain"></strong>
             <p id="runCaption">${countLabel(r)}</p></div>
@@ -3937,15 +4218,15 @@ const Running=(()=>{
 </script>
   <script>
 // routes.js
-// 校园底图使用 1100 × 668 的绘图坐标。每段示例里程独立于插画缩放。
+// 分段里程与插画缩放无关。不同校区各自使用底图的绘图坐标
 const CampusRoutes=(()=>{
-  const places={
+  const samplePlaces={
     lib:[306,255,'图书馆南门'],tower:[518,400,'钟楼广场'],ginkgo:[570,620,'银杏大道南口'],
     house:[843,545,'宿舍园门口'],east:[744,351,'东区路口'],gate:[765,205,'操场西门'],
     track:[787,188,'跑道白线'],bridge:[105,491,'星月桥西'],lake:[285,487,'星月桥东'],bench:[452,411,'湖畔长椅'],
     blossom:[153,282,'樱花小径'],north:[659,86,'北门林荫道']
   }
-  const roads={
+  const sampleRoads={
     lt:['lib','tower','Q347 267 351 296 Q353 327 414 332 Q405 382 518 400'],
     tg:['tower','gate','Q621 403 649 363 Q675 319 604 298 Q599 277 668 254 Q740 230 698 194 Q716 180 765 205'],
     ti:['tower','ginkgo','Q595 409 637 476 Q676 533 570 620'],
@@ -3963,8 +4244,9 @@ const CampusRoutes=(()=>{
     lg:['lib','blossom','Q228 258 153 282'],
     bhi:['lake','ginkgo','Q389 484 431 500 Q484 565 400 602 L336 637 Q464 664 570 620']
   }
-  const course='M787 188 C658 151 707 54 824 72 L968 111 C1105 153 1026 252 911 220 Z'
+  const sampleCourse='M787 188 C658 151 707 54 824 72 L968 111 C1105 153 1026 252 911 220 Z'
   function list(){
+    if(isLlu())return Luliang.routes
     return [
       ['图书馆下课线','自习结束，经过钟楼广场和林荫路，到操场西门。','树荫 · 饮水机',[['lt',450],['tg',750]]],
       [ground()+'四圈','从白线出发，沿环形跑道跑四圈，最后回到白线。','路灯 · 补水点',Array.from({length:4},()=>['lap',400])],
@@ -3976,6 +4258,7 @@ const CampusRoutes=(()=>{
     ]
   }
   function describe(i){
+    const {places,roads,course}=isLlu()?Luliang:{places:samplePlaces,roads:sampleRoads,course:sampleCourse}
     const [title,desc,tag,items]=list()[i]
     let total=0
     const legs=items.map(([key,meters],j)=>{
@@ -3990,6 +4273,7 @@ const CampusRoutes=(()=>{
     return {title,desc,tag,legs,total,start:first.start,end:last.end,loop:first.from===last.to,km:(total/1000).toFixed(2)}
   }
   function line(i,labels=true){
+    const places=isLlu()?Luliang.places:samplePlaces
     const {legs,loop}=describe(i)
     const paths=i===1?[legs[0]]:legs
     const segments=paths.map(l=>l.path).join(' ')
@@ -3997,7 +4281,7 @@ const CampusRoutes=(()=>{
       const [x,y]=places[spot]
       return `<g transform="translate(${x} ${y})"><circle r="32" fill="${c}" stroke="white" stroke-width="7"/><text text-anchor="middle" y="13" font-size="38" font-weight="800" fill="white">${t}</text></g>`
     }
-    return `<svg class="route-lines" aria-hidden="true" viewBox="0 0 1100 668" preserveAspectRatio="none">
+    return `<svg class="route-lines" aria-hidden="true" viewBox="0 0 ${isLlu()?'1080 1480':'1100 668'}" preserveAspectRatio="none">
       <g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${segments}" stroke="#fff" stroke-width="27"/>
       ${paths.map((l,j)=>`<path d="${l.path}" stroke="#006a59" stroke-width="16" data-segment="${j}"/>`).join('')}
       <path d="${segments}" stroke="#89ffd0" stroke-width="7" stroke-dasharray="4 31"/></g>
@@ -4007,17 +4291,18 @@ const CampusRoutes=(()=>{
   }
   function map(i,cls=''){
     const route=describe(i)
+    if(isLlu())return CampusGuide.map(i,'route-map '+cls,route.title+' · 演示路线',line(i,cls!=='route-thumbnail'),`data-plan="${i}"`)
     return `<div class="route-map ${cls}" data-plan="${i}" role="img" aria-label="${route.title}，从${route.start}到${route.end}">${pic('map','route-base') +line(i)}</div>`
   }
   function shortcut(){
-    return act('routeList',map(3,'route-thumbnail')+'<span><b>校园跑步路线</b><small>星月湖环线 · 2.40 公里</small></span>'+icon('ChevronRight',19,'push'),'paper running-routes')
+    return act('routeList',map(3,'route-thumbnail')+'<span><b>校园跑步路线</b><small>'+(isLlu()?'弘礼楼小环线 · 个人探索':'星月湖环线 · 2.40 公里')+'</small></span>'+icon('ChevronRight',19,'push'),'paper running-routes')
   }
   function catalogue(){
-    modal('校园跑步路线',`<p class="route-intro">${campus().name} · 点击路线可查看每一段路怎么走。</p>
+    modal('校园跑步路线',`<p class="route-intro">${campus().name} · ${isLlu()?'校园跑只认塑胶田径场。以下路线用于个人探索预演，里程为示例。':'点击路线可查看每一段路怎么走。'}</p>
       <div class="route-list">${list().map((item,i)=>{
         const r=describe(i),locked=i===6&&db.lit.length!==6
         return act('rPlan:'+i,map(i,'route-thumbnail')+`<span><b>${r.title}</b><small>${r.km} 公里 · ${r.tag}</small><small>${locked?'集齐 6 个地标后解锁':r.start+' → '+(r.loop?'回到起点':r.end)}</small></span>`+icon(locked?'Lock':'ChevronRight',16,'push'),'route-card',locked?'disabled':'')
-      }).join('')}</div><p class="fine">虚构校园示意路线，不能用作实地导航。</p>`,'route-sheet')
+      }).join('')}</div><p class="fine">${isLlu()?'按公开校园图绘制，距离未经实测，不能用作导航。':'虚构校园示意路线，不能用作实地导航。'}</p>`,'route-sheet')
   }
   let pace=450
   let choice=3
@@ -4031,7 +4316,7 @@ const CampusRoutes=(()=>{
       <p class="route-intro">${r.desc}</p>
       <div class="waypoints"><div><i>起</i><b>${r.start}</b><span>累计里程</span></div>
         ${r.legs.map((l,j)=>`<div><i>${j===r.legs.length-1?'终':j+1}</i><b>${l.end}</b><small>+${l.meters} 米</small><span>${RunStats.km(l.offset+l.meters)} km</span></div>`).join('')}
-      </div><p class="fine">虚构校园路线 · 不调用定位，不计入个人跑量。</p>
+      </div><p class="fine">${isLlu()?(i===1?'在「体验试跑」中可查看田径场达标判定。':'场外路线仅供个人探索，不能计入校园跑。')+'本页预演不定位、不计跑量。':'虚构校园路线 · 不调用定位，不计入个人跑量。'}</p>
       <div class="actions">${act('routeList','换条路线','secondary')+act('planStart',icon('Play',17,'solid')+'路线预演','primary')}</div>`,'route-sheet')
   }
   function update(i,ratio){
@@ -4046,7 +4331,7 @@ const CampusRoutes=(()=>{
     $('#legText').textContent=ratio>=1?'已到达终点 · '+plan.end:'距'+leg.end+'还有 '+Math.ceil(leg.offset+leg.meters-progress)+' 米'
   }
   Object.assign(actions,{routeList:catalogue,rPlan:detail,planPace:n=>{pace=n;detail(choice)},planStart:()=>route(choice,pace)})
-  return {describe,map,line,shortcut,update}
+  return {describe,map,line,shortcut,update,catalogue}
 })()
 </script>
   <script>
@@ -4059,20 +4344,22 @@ const me = ()=>Matching.alias(db.serial+schoolId*100+1,0)
 const who = (user,size=34)=>`<span aria-hidden="true" class="alias" style="width:${size}px;height:${size}px;color:${user.tone};background:${user.bg}">${icon(user.icon,Math.round(size*.58))}</span>`
 const showTime = q=>clock(q.start)+' – '+clock(q.start+duration(q))
 const modeText = q=>spec(q).formats[q.format]+' · '+spec(q).habits[q.habit]
-const placedAt = room=>campus().grounds[room.sport]+' · '+campus().point[room.sport]
+const venueInfo=q=>isLlu()?Luliang.venue(q):[campus().grounds[q.sport],campus().point[q.sport]]
+const placedAt = room=>venueInfo(room).slice(0,2).join(' · ')
 const currentRoom = ()=>db.rooms.find(r=>r.seed===activeSeed)
 const inlineRule=()=>act('privacy',icon('CircleHelp',16)+'匹配规则','link grey push')
 const wave = (label,cls='')=>`<span class="stamp ${cls}">${label}</span>`
 function resetPage(){
+  landmarks=mapSpots()
   landmarks[1].name=ground()
   query=Matching.defaults(0);hubTab=0;focusLandmark=2;moodIndex=0;soloMinutes=20;journal=0
   intention={wish:db.wish,slot:db.slot}; filter={};currentLog=null;activeSeed=0;searchPool=[]
 }
 function schoolPicker(){
   modal('切换学校体验',`<p class="muted">每所学校都有自己的运动圈。选择一个模拟账号，体验不同学校的匹配、约局和好友。</p>
-    <div class="school-list">${schools.map((s,i)=>act('school:'+i,icon(s.icon,24)+`<div><b>${s.name}</b><small>${i===schoolId?'当前学校':s.grounds.join(' / ')}</small></div>`+
+    <div class="school-list">${Academy.schoolOrder.map(i=>act('school:'+i,icon(schools[i].icon,24)+`<div><b>${schools[i].name}</b><small>${isLlu(i)?'新校区 · 试点演示':i===schoolId?'当前学校':schools[i].grounds.join(' / ')}</small></div>`+
       icon(i===schoolId?'CircleCheck':'ChevronRight',19,'push'),'option '+selected(schoolId===i),pressed(schoolId===i))).join('')}</div>
-    <p class="fine">${icon('ShieldCheck',16)} 学校均为虚构。正式产品需先验证学籍，不能自由查看外校约局。</p>`)
+    <p class="fine">${icon('ShieldCheck',16)} 吕梁学院场景参考公开资料，其余学校为虚构。演示账号、学籍和约局均为模拟。</p>`)
 }
 function changeSchool(id){
   if(id===schoolId)return dismiss()
@@ -4104,6 +4391,7 @@ function matchPanel(){
       ${act('filters:0',icon('Clock3',17)+'今晚 '+clock(q.start)+icon('ChevronDown',14),'match-select')}
       ${act('filters:1',icon('SlidersHorizontal',16)+(q.host?'缺 '+q.need+' 人 · '+s.formats[q.format]:modeText(q))+icon('ChevronDown',14),'match-select')}
     </div>
+    ${isLlu()?CampusGuide.venueButtons(q):''}
     <div class="line panel-end">
       <div class="match-as">${who(me(),34)}<span>本局代号 <b>${me().label}</b></span></div>
       ${act('search',icon('Radar',21)+(q.host?'匹配 '+q.need+' 位同学':'开始匹配'),'primary match-start')}
@@ -4130,6 +4418,7 @@ function filterSheet(){
   <h3>今晚几点开始？</h3>${optionsRow(slots.map(clock),slots.indexOf(q.start),'filterTime')}
   <h3>${q.sport?'比赛形式':'一起出发的人数'}</h3>
   ${optionsRow(s.formats,q.format,'format')}
+  ${q.sport===2?`<p class="llu-capacity">${icon('Goal',17)} ${venueInfo(q)[0]} · 每队 ${cap/2} 人，共 ${cap} 人</p>`:isLlu()?`<h3>在哪儿集合？</h3>${optionsRow(Luliang.venues[q.sport].map(v=>v[0]),Luliang.venueIndex(q),'filterVenue')}`:''}
   ${q.host?`<div class="line shortage"><div><b>还缺几人？</b><small>已有 ${cap-q.need} 人，凑齐 ${cap} 人</small></div><div class="stepper push">
     ${act('minus',icon('Minus',17),'','aria-label="少缺一人" '+(q.need===1?'disabled':''))}
     <b>${q.need}</b>${act('plus',icon('Plus',17),'','aria-label="多缺一人" '+(q.need>=cap-1?'disabled':''))}</div></div>`:''}
@@ -4173,7 +4462,7 @@ function result(){
   modal(copy,`<div class="match-ticket">
       <div class="line match-kind">${pic(s.image)}<div><h2>${s.name} · ${s.formats[q.format]}</h2><p>${schoolName()} · ${s.habits[option.habit]}</p></div></div>
       <div class="ticket-row">${icon('Clock3',18)} 今晚 ${showTime(q)}</div>
-      <div class="ticket-row">${icon('MapPin',18)} ${campus().grounds[q.sport]}<small>确认后显示集合点</small></div>
+      <div class="ticket-row">${icon('MapPin',18)} ${venueInfo(q)[0]}<small>确认后显示集合点</small></div>
       <div class="ticket-row">${icon('UsersRound',18)} ${count}</div>
       <div class="ticket-people">${other.slice(0,5).map(o=>who(o,32)).join('')}<span>${other.length>1?other[0].label+' 等 '+other.length+' 人':other[0].label}</span></div>
       <p>${s.notes[option.habit]}</p>
@@ -4211,7 +4500,7 @@ function roomList(){
     return `<article class="paper event-card">
       <div class="line">${pic(s.image)}<h2>${s.name} · ${s.formats[r.format]}</h2>${wave(label,'push '+r.status)}</div>
       <p>${icon('Clock3',17)} 今天 ${showTime(r)}</p>
-      <p>${icon('MapPin',17)} ${campus().grounds[r.sport]}</p>
+      <p>${icon('MapPin',17)} ${venueInfo(r)[0]}</p>
       <div class="line event-foot">${who(r.members[0],30)}我的代号 · ${r.members[0].label}
         ${r.status==='left'?'':act('room:'+r.seed,(r.status==='active'?'进入约局':'查看回忆')+icon('ChevronRight',16),'link push')}</div></article>`
   }
@@ -4290,7 +4579,7 @@ function follow(i){
   const mutual=(i-r.known)%2===0
   if(mutual&&!db.friends.some(f=>f.id===m.id)){
     const nick=Matching.alias(85+schoolId,i+db.friends.length)
-    db.friends.push({...nick,id:m.id,sport:r.sport,format:r.format,habit:r.habit})
+    db.friends.push({...nick,id:m.id,sport:r.sport,format:r.format,venue:r.venue,habit:r.habit})
     save();refresh()
     modal('你们都想再约！',`<div class="friend-card">${who(nick,68)}<h2>${nick.label}</h2>
       <p>本局的「${m.label}」也选择了你。以后用搭子昵称联系，仍然不公开姓名和联系方式。</p></div>
@@ -4316,7 +4605,7 @@ function invite(i){
 }
 function inviteAt(start){
   const f=db.friends[inviteFriend]
-  const q={sport:f.sport,format:f.format,habit:f.habit,host:true,start,need:capacity(f)-2}
+  const q={sport:f.sport,format:f.format,venue:f.venue,habit:f.habit,host:true,start,need:capacity(f)-2}
   const matched=q.need?Matching.search(q,schoolId,[...db.blocked,f.id])[0]:{ids:[],habit:f.habit,area:0}
   if(!matched)return toast('这个时段其余队员还没凑齐，换个时间试试')
   if(Matching.conflict(q,db.rooms))return
@@ -4370,13 +4659,15 @@ function runAs(index){
     if(i>0 && r.habit===2) Object.assign(m,plan({minutes:20,team:[0],profile:0})[0],{id:i})
     m.alias=a;m.name=a.label;m.color=a.tone
   })
-  begin({name:'同校同频跑',group:true,members,roomSeed:r.seed,site:1,total:25,minutes:20,start:r.start,before:profiles[index].name})
+  begin({name:'同校同频跑',group:true,members,roomSeed:r.seed,place:venueInfo(r)[0],site:r.venue===1?0:1,total:25,minutes:20,start:r.start,before:profiles[index].name})
 }
 Object.assign(actions,{
   sport:selectSport,role:i=>{query.host=!!i;reloadPanel();if(query.host)editFilter()},
   privacy,school:changeSchool, filters:editFilter,
   flip:()=>withFilter('host',!filter.host),format:i=>withFilter('format',i),
   habit:i=>withFilter('habit',i), filterTime:i=>withFilter('start',slots[i]),
+  filterVenue:i=>withFilter('venue',i),
+  venue:i=>{if(query.sport===2)query.format=i;else query.venue=i;query.need=Math.min(query.need,capacity(query)-1);reloadPanel()},
   minus:()=>withFilter('need',filter.need-1),plus:()=>withFilter('need',filter.need+1),
   apply:()=>{query={...filter};dismiss();reloadPanel()},
   search:startSearch, retry:i=>{query.start=i;reloadPanel();startSearch()},
@@ -4406,7 +4697,7 @@ function canMeet(){
 }
 function drawDual(){
   const [a,b]=demoSides, matched=canMeet(),confirmed=matched&&a.ok&&b.ok,finished=confirmed&&a.arrived&&b.arrived, both=finished&&a.again&&b.again
-  const error=a.school!==b.school?'不同学校的同学不会进入同一个匹配池。':a.start!==b.start?'两人选的时间不同，调整到同一时段再试。':a.sport!==b.sport?'运动项目不同，双方继续等待。':''
+  const error=a.school!==b.school?'不同学校的同学不会进入同一个匹配池。':a.start!==b.start?'两人选的时间不同，调整到同一时段再试。':a.sport!==b.sport?'运动项目不同，双方继续等待。':a.format!==b.format?'比赛形式不同，选择相同的赛制后再试。':''
   let status=both?'双方都想再约，成为常用搭子。':
     finished?'现在两人可以独立互选，单方选择不会通知对方。':
     confirmed?'双方都已同意，集合点现在可见。':
@@ -4416,14 +4707,14 @@ function drawDual(){
   const panel=(p,i)=>{
     const other=demoSides[1-i],s=spec(p)
     const pick=(k,name,list,value)=>`<label><span>${name}</span><select aria-label="${i?'乙':'甲'}的${name}" data-dual="${i}:${k}" ${p.waiting?'disabled':''}>${list.map(([x,label])=>`<option value="${x}" ${x===value?'selected':''}>${label}</option>`).join('')}</select></label>`
-    const panelForm=pick('school','学校',schools.map((c,j)=>[j,c.name]),p.school)+pick('sport','运动',sports.map((item,j)=>[j,item.name]),p.sport)+pick('start','时间',[1140,1200,1260].map(x=>[x,'今晚 '+clock(x)]),p.start)
+    const panelForm=pick('school','学校',Academy.schoolOrder.map(j=>[j,schools[j].name]),p.school)+pick('sport','运动',sports.map((item,j)=>[j,item.name]),p.sport)+(p.sport===2?pick('format','赛制',s.formats.map((title,j)=>[j,title]),p.format):'')+pick('start','时间',[1140,1200,1260].map(x=>[x,'今晚 '+clock(x)]),p.start)
     let inner=`<div class="pair-form">${panelForm}</div>`,
       button=act('duoSearch:'+i,p.waiting?'取消等待':'开始匹配',p.waiting?'secondary wide':'primary wide')
     if(matched){
       inner=`<div class="pair-ticket">
-        <div class="line">${pic(s.image)}<div><b>${s.name} · ${s.formats[0]}</b><p>今晚 ${showTime(p)}</p></div></div>
+        <div class="line">${pic(s.image)}<div><b>${s.name} · ${s.formats[p.format]}</b><p>今晚 ${showTime(p)}</p></div></div>
         <div class="ticket-row">${who(other.person,30)}${other.person.label} <small>本校同学</small></div>
-        <div class="ticket-row">${icon(confirmed?'MapPin':'Lock',17)}${confirmed?schools[p.school].grounds[p.sport]+' · '+schools[p.school].point[p.sport]:'双方确认后显示集合点'}</div>
+        <div class="ticket-row">${icon(confirmed?'MapPin':'Lock',17)}${confirmed?(isLlu(p.school)?Luliang.venue(p).slice(0,2).join(' · '):schools[p.school].grounds[p.sport]+' · '+schools[p.school].point[p.sport]):'双方确认后显示集合点'}</div>
       </div>`
       button=confirmed?finished?both?act('duoReset','再试一次','secondary wide'):act('duoLike:'+i,p.again?'已选择，等互选':'想再约','primary wide',p.again?'disabled':''):
         act('duoFinish:'+i,p.arrived?'本场已完成':'模拟完成运动','primary wide',p.arrived?'disabled':''):
@@ -4444,6 +4735,7 @@ sheet.addEventListener('change',event=>{
   if(!event.target.dataset.dual)return
   const [who,key]=event.target.dataset.dual.split(':')
   if(demoSides[who].waiting)return
+  if(key==='sport')demoSides[who].format=0
   demoSides[who][key]=Number(event.target.value)
   drawDual()
 })
@@ -4612,6 +4904,10 @@ const Race=(()=>{
   const activeKey=()=> 'trial.'+schoolId+'.'+A.studentKey(data())
   const me=s=>A.studentKey(s)
   const label=r=>A.km(r.min)+' km · '+A.mmss(r.fast)+' – '+A.mmss(r.slow)+'/km'
+  function routePlan(i){
+    if(isLlu()&&i===7)return {title:Luliang.trialTitles[7],loop:true,legs:[{meters:400,path:Luliang.course},{meters:600,path:Luliang.exitPath}]}
+    return CampusRoutes.describe(i)
+  }
   const tag=(pass,caption)=>`<span class="grade-badge ${pass?'yes':'no'}">${icon(pass?'BadgeCheck':'Flag',16)}${caption||(pass?'校园跑达标':'未达标')}</span>`
   const bar=(value,total)=>`<div class="grade-progress"><i style="width:${Math.min(100,value/total*100)}%"></i></div>`
   const control=(code,text,attr='')=>act(code,text,'secondary',attr)
@@ -4624,25 +4920,28 @@ const Race=(()=>{
   function summary(){
     const s=data(),r=s.rule,m=A.metrics(s,me(s)),saved=A.read(activeKey(),null)
     return `<section class="r-card r-school">
-      <div class="line"><h2>${icon('Flag',18)}校园跑</h2>${act('raceLog','记录'+icon('ChevronRight',14),'link push')}</div>
+      <div class="line"><h2>${icon('Flag',18)}校园跑${isLlu()?' · 试点演示':''}</h2>${act('raceLog','记录'+icon('ChevronRight',14),'link push')}</div>
       <div class="line"><div><b>${!A.bound(s)?'未绑定学籍':!r.active?'本校暂停考核':label(r)}</b><p>学期 ${m.times} / ${r.quota} 次 · ${m.pending?m.pending+' 条待同步':A.selected(r).map(x=>x.name).join('、')}</p></div>
       ${act('raceSetup',saved?'继续试跑':'模拟试跑','primary push')}</div></section>`
   }
   function setup(){
     const s=data(),r=s.rule,b=A.bound(s),saved=A.read(activeKey(),null)
-    const r0=option.route,name=CampusRoutes.describe(r0).title
+    const choices=isLlu()?[1,7,3]:[1,3,2]
+    if(!choices.includes(option.route))option.route=1
+    const r0=option.route
     modal('体验校园跑',`<section class="race-config">
-      <div class="race-school"><h3>${s.name} · 校园跑标准 <em>V${r.version}</em></h3>
+      <div class="race-school"><h3>${s.name} · ${isLlu()?'演示标准':'校园跑标准'} <em>V${r.version}</em></h3>
        <p>${r.active?label(r):'暂停考核 · 仅计个人'}<br>${A.stamp(r.start)} – ${A.stamp(r.end)}　每天最多 ${r.perDay} 次</p>
-       <p>${A.selected(r).map(z=>z.name).join('、')} · 范围内至少 ${r.coverage}%</p>
+       <p>${isLlu()?'<strong>仅限塑胶田径场 · 须全程在场内</strong>':A.selected(r).map(z=>z.name).join('、')+' · 范围内至少 '+r.coverage+'%'}</p>
        ${b?act('bind',icon('UserRoundCheck',15)+esc(b.group)+' · 已绑定','link'):act('bind',icon('School',15)+'未绑定学籍，去绑定','link')}</div>
        ${saved?`<div class="race-resume"><b>有一次未完成的试跑</b><p>${saved.name} · ${A.km(saved.meters)} 公里</p><div class="actions">${act('raceDiscard','放弃','secondary')+act('raceResume','继续试跑','primary')}</div></div>`:
-       `<div class="line"><h3>选择路线</h3><small class="push">绿色阴影为有效区域</small></div>
+       `<div class="line"><h3>${isLlu()?'试跑场景':'选择路线'}</h3><small class="push">${isLlu()&&r0!==1?'含场外路段，整次仅计个人':'绿色阴影为有效区域'}</small></div>
         <div class="race-route">${makeMap(r,r0)}</div>
-        <div class="race-options">${[1,3,2].map((id,j)=>act('raceTrack:'+id,['操场环跑','星月湖环线','穿越校园'][j],selected(id===r0),pressed(id===r0))).join('')}</div>
+        <div class="race-options">${choices.map((id,j)=>act('raceTrack:'+id,(isLlu()?['田径场环跑','中途离场','东区场外']:['操场环跑','星月湖环线','穿越校园'])[j],selected(id===r0),pressed(id===r0))).join('')}</div>
+        ${isLlu()?`<p class="llu-trial-hint">${r0===1?'每圈 400 米，场内跑满目标后还需满足配速等条件。':r0===7?'先在田径场跑一圈，再出场折返。含场外路段，整次仅计个人运动。':'弘智楼与弘礼楼之间的绿地小环线，全程在田径场外。'}</p>`:''}
         <div class="race-controls"><label>配速 / 公里<select id="trialPace">${[180,240,300,330,360,390,420,480,540,600,660,720].map(n=>`<option value="${n}" ${n===option.pace?'selected':''}>${A.mmss(n)}</option>`).join('')}</select></label>
         <label>模拟出发时间<input id="trialTime" type="time" value="${A.stamp(option.start)}"></label></div>
-        <p class="race-fine">使用虚构路线和加速时钟。保存后联动演示成绩与宿舍，不写入真实 GPS 记录。</p>
+        <p class="race-fine">${isLlu()?'示意路线与标准仅供演示，未接入校方系统。':'使用虚构路线和加速时钟。'}保存后联动演示成绩与宿舍，不写入真实 GPS 记录。</p>
         ${act('raceGo',icon('Play',16,'solid')+'开始模拟跑','primary wide')}`}
       <div class="r-links">${act('raceLog','校园跑记录','link')+act('faculty','去教师端设置规则'+icon('ArrowUpRight',15),'link')}</div>
      </section>`,'race-setup')
@@ -4655,21 +4954,21 @@ const Race=(()=>{
     return A.selected(r).map(z=>`<polygon points="${z.pts.map(p=>p.join(',')).join(' ')}" fill="#05b277" fill-opacity=".19" stroke="#0c8753" stroke-width="6" stroke-dasharray="13 9"/>`).join('')
   }
   function makeMap(r,i,live=false){
-    const desc=CampusRoutes.describe(i)
+    const desc=routePlan(i)
     const route=(i===1?[desc.legs[0]]:desc.legs).map(l=>l.path).join(' ')
-    return `<div class="race-map">${pic('map','race-base','虚构校园路线')}
-     <svg viewBox="0 0 1100 668" stroke-linecap="round" stroke-linejoin="round">
+    const drawing=`<svg viewBox="0 0 ${isLlu()?'1080 1480':'1100 668'}" stroke-linecap="round" stroke-linejoin="round">
       ${polygons(r)}
       <path d="${route}" fill="none" stroke="white" stroke-width="29"/>
       <path d="${route}" fill="none" stroke="${live?'#32525b':'#f16b12'}" stroke-width="15"/>
       <path class="trail" fill="none" stroke="#ff741a" stroke-width="18"/>
       <g class="trail-marker" transform="translate(${route.match(/^M(\d+) (\d+)/).slice(1).join(' ')})"><circle r="52" fill="#ff872858"/><circle r="29" fill="#ff7110" stroke="white" stroke-width="11"/></g>
-     </svg>
-    </div>`
+     </svg>`
+    if(isLlu())return CampusGuide.map(i,'race-map',Luliang.trialTitles[i]+' · 仅塑胶田径场内有效',drawing)
+    return `<div class="race-map">${pic('map','race-base','虚构校园路线')}${drawing}</div>`
   }
   // 分辨率 2 米，用每个子段与围栏交点的长度比例累计，不能把整段按终点归类
   function sample(rule,i){
-    const plan=CampusRoutes.describe(i),polys=A.selected(rule).map(z=>z.pts)
+    const plan=routePlan(i),polys=A.selected(rule).map(z=>z.pts)
     const legs=i===1?[plan.legs[0]]:plan.legs,points=[]
     let total=0,inside=0,prev
     for(const leg of legs){
@@ -4707,7 +5006,7 @@ const Race=(()=>{
       if(!$('#trialTime')?.value)return toast('请填写出发时间')
       option.start=A.minutes($('#trialTime').value)
     }
-    run=resume?A.read(activeKey(),null):{id:'sim-'+A.uid(),number:me(s),school:schoolId,date:A.day(),rule:A.copy(r),name:option.route===1?'操场环跑':CampusRoutes.describe(option.route).title,simulated:true,
+    run=resume?A.read(activeKey(),null):{id:'sim-'+A.uid(),number:me(s),school:schoolId,date:A.day(),rule:A.copy(r),name:isLlu()?Luliang.trialTitles[option.route]:option.route===1?'操场环跑':routePlan(option.route).title,simulated:true,
       ...option,meters:0,inside:0,seconds:0,used:A.forDay(s,me(s),A.day()).length}
     if(!run||run.number!==me(s)||run.school!==schoolId)return setup()
     course=sample(run.rule,run.route)
@@ -4858,7 +5157,7 @@ const Race=(()=>{
   }
   function reading(r,ms,edit=false){
     const c=r.campus||snapshot(),rule=c.rule
-    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
+    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
     const wall=Math.max(ms,(c.stopped??Date.now())-c.began)/1000
     return {id:r.id,number:c.number,rule,date:c.date||r.date,start:c.start??A.minutes(r.start),used:c.used,seconds:ms/1000,wall,inside:r.inside||0,meters:r.meters,issue,name:'户外定位跑',simulated:false}
   }
@@ -4908,11 +5207,12 @@ const Student=(()=>{
   const data=()=>A.school(schoolId)
   function today(){
     const d=A.day(),n=Number(d.slice(5,7)),j=Number(d.slice(-2))
+    if(isLlu())return `<span class="weather">${icon('MapPin',15)} 离石 · 新校区</span><i></i>${n}月${j}日　星期${'一二三四五六日'[A.weekday(d)]}`
     return `<span class="weather">${icon('Sun',18)} 晴 18°C</span><i></i>${n}月${j}日　星期${'一二三四五六日'[A.weekday(d)]}`
   }
   function campusTile(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number),count=me?A.forDay(s,me.number,A.day()).length:0
-    return act('raceSetup',`<div><small>${icon('Flag',14)} 校园跑</small>
+    return act('raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
     <b>${!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
     <em>${me?'本学期 '+v.times+' / '+s.rule.quota+' 次':'按教师名册绑定学籍'}</em>
     <span>体验试跑 ${icon('ArrowRight',14)}</span></div>
@@ -4930,13 +5230,13 @@ const Student=(()=>{
   function mine(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number)
     return `<section class="y-me"><div class="line">${identity()}${act('profile',icon('Settings',22),'push y-settings','aria-label="设置"')}</div>
-       <div class="y-pass"><div class="line"><h2>${icon('GraduationCap')}我的校园跑</h2>${act('bind',(me?'学籍详情':'绑定学籍')+icon('ChevronRight',14),'link push')}</div>
+       <div class="y-pass"><div class="line"><h2>${icon('GraduationCap')}我的校园跑${isLlu()?' · 示例':''}</h2>${act('bind',(me?'学籍详情':'绑定学籍')+icon('ChevronRight',14),'link push')}</div>
        <div class="y-sums"><div><b>${v.times}<em> / ${s.rule.quota}</em></b><small>学期次数</small></div><div><b>${A.km(v.meters)}</b><small>有效公里</small></div><div><b>${v.pending}</b><small>待同步</small></div></div>
        ${act('raceLog','查看校园跑明细'+icon('ArrowRight',15),'secondary')}</div>
        ${Running.summary()}
-       <div class="y-list">${item('nav:4','BookHeart','青春档案')+item('nav:1','Map','校园探索',db.lit.length+' 个地标')+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('bell','Bell','消息提醒')}</div>
+       <div class="y-list">${(isLlu()?item('lluGuide','MapPinned','吕院校园指南','新校区'):'')+item('nav:4','BookHeart','青春档案')+item('nav:1','Map','校园探索',db.lit.length+' 个地标')+item('nav:6','Cat','宿舍与宠物')+item('hub:2','Handshake','常用搭子')+item('bell','Bell','消息提醒')}</div>
        <div class="y-list">${item('faculty','NotebookTabs','教师工作台','切换端')+item('help','CircleHelp','演示指南')+item('campus','School','切换模拟学校',s.name)}</div>
-       <p class="fine">少年跑 · 小程序交互演示。学校、匹配与校园试跑均为模拟，个人记录仅保存在本浏览器。</p></section>`
+       <p class="fine">少年跑 · 小程序交互演示。${isLlu()?'独立试点演示，学籍、成绩和约局均为模拟':'学校、匹配与校园试跑均为模拟'}，个人记录仅保存在本浏览器。</p></section>`
   }
   let confirm=null
   function binding(){
@@ -4950,7 +5250,7 @@ const Student=(()=>{
     const sample=s.students.find(x=>!x.bound)
     modal('绑定学校和班级',`<div class="y-form">
       <p>请使用教师名册中的学号和六位绑定码。系部、班级由名册确认。</p>
-      <label>学校<select id="idSchool">${A.schoolNames.map((n,i)=>`<option value="${i}" ${i===schoolId?'selected':''}>${n}</option>`).join('')}</select></label>
+      <label>学校<select id="idSchool">${A.schoolOrder.map(i=>`<option value="${i}" ${i===schoolId?'selected':''}>${A.schoolNames[i]}</option>`).join('')}</select></label>
       <label>学号<input id="idNum" maxlength="24" placeholder="教师导入的学号"></label>
       <label>绑定码<input id="idCode" type="text" inputmode="numeric" maxlength="6" placeholder="六位数字"></label>
       ${sample?act('fillSample','填入演示学生 '+esc(sample.number),'link y-fill'):''}
@@ -4980,7 +5280,7 @@ const Student=(()=>{
       if(!sheet.open)toast('请先保存、暂停并收起或结束本次运动')
       return
     }
-    const allowed={bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
+    const allowed={guide:()=>isLlu()?CampusGuide.open():schoolPicker(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
     if(Object.hasOwn(allowed,code))allowed[code]()
   }
   function start(){
@@ -5191,7 +5491,7 @@ const Faculty=(()=>{
    ['总览','House','教学总览'],['students','UsersRound','学生名册'],['standards','SlidersHorizontal','校园跑标准'],['region','MapPinned','有效跑步区域'],['results','FileDown','成绩与导出'],['queue','Activity','上传队列']
   ]
   const sessionKey='shaonianpao.demo.facultySession'
-  let staff=null,side=0,tab=0,mode='in',pendingId='',draftRows=null,form=null,region=null
+  let staff=null,side=schoolId,tab=0,mode='in',pendingId='',draftRows=null,form=null,region=null
   let filter={dept:'',group:'',flag:'',q:'',page:0},drag=false,plotting=false
   let sample=0,stressTimer=0,stress=null,lastRevision=0
   const data=()=>A.school(side)
@@ -5199,7 +5499,7 @@ const Faculty=(()=>{
   const btn=(k,l,cls='',extra='')=>`<button type="button" class="${cls}" data-t="${k}" ${extra}>${l}</button>`
   const opt=(val,label,now)=>`<option value="${esc(val)}" ${String(val)===String(now)?'selected':''}>${esc(label)}</option>`
   const note=(s,good=false)=>`<div class="f-note ${good?'f-good':''}">${icon(good?'CheckCircle2':'Info',16)}<span>${s}</span></div>`
-  const options=i=>A.schoolNames.map((name,j)=>opt(j,name,i)).join('')
+  const options=i=>A.schoolOrder.map(j=>opt(j,A.schoolNames[j],i)).join('')
   const formError=msg=>{
     const el=$('#accountError')
     if(el)el.textContent=msg
@@ -5212,9 +5512,9 @@ const Faculty=(()=>{
     $('#app').innerHTML=`<main class="f-login">
      <div class="f-welcome">
        <div>${logo()}<strong>教师工作台</strong></div>
-       <div class="f-tagline"><small>校园体育管理</small><h1>让每一次出发，<br>都被认真记录。</h1>
+       <div class="f-tagline"><small>${isLlu(side)?'吕梁学院 · 新校区试点演示':'校园体育管理'}</small><h1>让每一次出发，<br>都被认真记录。</h1>
        <p>管理班级名册，划定有效跑区，查看学期成绩。</p></div>
-       ${pic('sports-mobile','f-cover','操场上一起运动的大学生')}
+       ${pic(isLlu(side)?'llu-campus':'sports-mobile','f-cover','操场上一起运动的大学生')}
      </div>
      <div class="f-login-main">
        ${btn('student',icon('ArrowLeft',17)+'学生小程序','f-switch')}
@@ -5226,7 +5526,7 @@ const Faculty=(()=>{
          ${btn('approve','模拟校方审核通过','f-btn f-primary')}
          ${btn('loginMode','返回登录','f-btn')}</div>`:
          `<h1>${sign?'注册教师账号':'教师登录'}</h1>
-         <p>${sign?'选择任教学校，提交身份审核申请。':'使用学校已审核的教师账号登录。'}</p>
+         <p>${sign?'选择任教学校，模拟提交身份审核。':isLlu(side)?'吕梁学院新校区 · 独立试点演示':'使用学校已审核的教师账号登录。'}</p>
          <form id="authForm" autocomplete="off">
           ${sign?`<div class="f-grid2"><label>教师姓名<input name="name" required maxlength="18" placeholder="模拟姓名"></label><label>任教学校<select name="school">${options(side)}</select></label></div>`:''}
           <label>教师账号<input name="login" autocomplete="off" placeholder="字母、数字或下划线" required maxlength="32"></label>
@@ -5285,7 +5585,7 @@ const Faculty=(()=>{
     auth()
   }
   function switchTo(route='home'){
-    if(staff)try{localStorage.setItem(keyRoot+'account',String(side))}catch{}
+    if(staff)try{localStorage.setItem(schoolKey,String(side))}catch{}
     window.location.hash=route
   }
   const title=()=>sections[tab][2]
@@ -5306,7 +5606,7 @@ const Faculty=(()=>{
       <div class="f-user"><span>${esc(staff.name.slice(0,1))}</span><div><b>${esc(staff.name)}老师</b><small>${staff.guest?'示例账号':'已模拟审核'}</small></div>${btn('logout',icon('LogOut',18),'push','aria-label="退出登录" title="退出登录"')}</div></div>
      </aside>
      <div class="f-stage"><header class="f-top">
-       <div class="f-school">${icon('School',20)}<b>${s.name}</b></div>
+       <div class="f-school">${icon('School',20)}<b>${s.name}${isLlu(side)?' · 新校区':''}</b></div>
        <span class="f-season">${Number(date[1])<8?'春季':'秋季'}学期</span>
        <span class="push f-date">${date[0]} 年 ${Number(date[1])} 月 ${Number(date[2])} 日　星期${'一二三四五六日'[A.weekday(A.day())]}</span>
        <span class="f-chip orange">本机演示</span>
@@ -5329,6 +5629,10 @@ const Faculty=(()=>{
   const all=s=>s.students.map(u=>({...u,...A.metrics(s,u.number)}))
   const pct=(n,total)=>total?Math.round(100*n/total):0
   function zoneMap(rule,draft=false){
+    if(isLlu(rule.school)){
+      return `<div class="llu-track-preview">${CampusGuide.map(1,'llu-track-card','塑胶田径场跑道外沿内为唯一有效区域',CampusGuide.trackHighlight())}
+        <div>${icon('LockKeyhole',17)}<strong>塑胶田径场</strong><span>全程场内 · 100%</span></div></div>`
+    }
     const content=A.selected(rule).map(z=>`<polygon points="${z.pts.map(p=>p.join(',')).join(' ')}" fill="${z.color}" stroke="${z.color}" fill-opacity=".22" stroke-width="5" stroke-linejoin="round"/>`).join('')
     const labels=A.selected(rule).filter(z=>z.id!=='custom').map(z=>{
       const [x,y]=z.pts.reduce((xy,p)=>[xy[0]+p[0]/z.pts.length,xy[1]+p[1]/z.pts.length],[0,0])
@@ -5346,7 +5650,7 @@ const Faculty=(()=>{
       </div></div>`
     const groups=Array.from(new Set(rows.map(u=>u.group))).slice(0,5)
     const pending=s.runs.filter(r=>r.status!=='done').length
-    return heading('查看本学期的数据与校园跑执行情况。',btn('import',icon('UserRoundPlus',16)+'导入名册','f-btn')+btn('tab:4',icon('FileDown',16)+'导出成绩','f-btn f-primary'),'教学总览')+
+    return heading(isLlu(side)?'试点仅限塑胶田径场。名册、标准和成绩为演示数据，未接入校方系统。':'查看本学期的数据与校园跑执行情况。',btn('import',icon('UserRoundPlus',16)+'导入名册','f-btn')+btn('tab:4',icon('FileDown',16)+'导出成绩','f-btn f-primary'),'教学总览')+
      `<div class="f-stats">
        ${block('在册学生',n,'UsersRound',count+' 人已绑定　·　'+(n-count)+' 人待绑定')}
        ${block('有效跑步次数',rows.reduce((n,x)=>n+x.times,0),'Footprints','本学期累计 · 次','aqua')}
@@ -5368,7 +5672,7 @@ const Faculty=(()=>{
      }).join('')}</tbody></table></div></section>`
   }
   function filters(s){
-    const depts=[...new Set(s.students.map(r=>r.dept))]
+    const depts=[...new Set([...(isLlu(side)?Luliang.departments:[]),...s.students.map(r=>r.dept)])]
     const groups=[...new Set(s.students.filter(r=>!filter.dept||r.dept===filter.dept).map(r=>r.group))]
     const options=(key,ss,placeholder)=>`<select data-ff="${key}" aria-label="${placeholder}">${opt('',placeholder,filter[key])+ss.map(x=>opt(x,x,filter[key])).join('')}</select>`
     return `<div class="f-filters">
@@ -5419,7 +5723,9 @@ const Faculty=(()=>{
       W.download([['学校',...W.columns,'状态'],...list.map(u=>[s.name,u.number,u.name,u.dept,u.group,u.bound?'':u.code,u.bound?'已绑定':'待绑定'])],'学籍绑定码')
     }else{
       const names=['学校','学号','姓名','系部','班级','有效次数','学期目标次数','有效里程（公里）','学期达标率（%）','学期结论','待同步次数']
-      W.download([names,...list.map(u=>[s.name,u.number,u.name,u.dept,u.group,u.times,s.rule.quota,Number(A.km(u.meters)),u.percent,u.complete?'已达标':'未达标',u.pending])],s.name+'-校园跑成绩-'+A.day(),kind)
+      const rows=[names,...list.map(u=>[s.name,u.number,u.name,u.dept,u.group,u.times,s.rule.quota,Number(A.km(u.meters)),u.percent,u.complete?'已达标':'未达标',u.pending])]
+      if(isLlu(side))rows.forEach((row,i)=>row.push(i?'试点演示 · 非正式成绩':'数据性质'))
+      W.download(rows,s.name+(isLlu(side)?'-演示':'')+'-校园跑成绩-'+A.day(),kind)
     }
     toast('已生成 '+list.length+' 人的演示表格')
   }
@@ -5502,12 +5808,14 @@ const Faculty=(()=>{
       <label>最快允许配速 / 公里<select name="fast">${paceOptions(r.fast)}</select></label>
       <label>最慢允许配速 / 公里<select name="slow">${paceOptions(r.slow)}</select></label>
       ${field('有效时段开始','start',A.stamp(r.start),'','time')+field('有效时段结束','end',A.stamp(r.end),'','time')}
-      ${field('区域内里程占比（%）','coverage',r.coverage,'min="1" max="100"')+field('学期目标（次）','quota',r.quota,'min="1" max="200"')}
+      ${field('区域内里程占比（%）','coverage',r.coverage,isLlu(side)?'readonly title="仅塑胶田径场内有效"':'min="1" max="100"')+field('学期目标（次）','quota',r.quota,'min="1" max="200"')}
       </div>
+      ${isLlu(side)?`<div class="llu-outline"><div class="f-line"><b>往年课程参考</b>${btn('historyQuota','填入 30 次','f-text push')}</div>
+        <p>2025 年汇编的<a href="${Luliang.sources.at(-1)[2]}" target="_blank" rel="noopener noreferrer">《大学体育》教学大纲</a>中，部分课程以乐跑 30 次为合格。这里只引用次数，距离、配速和时段为演示值。请以当学期通知为准。</p></div>`:''}
       <div class="f-rule-tip">${icon('Flag',19)}<p>以未经界面取整的总距离和平均配速判定。整次运动需在时间窗内，暂停计入时段检查，不计入配速。</p></div>
       <p class="f-error" id="ruleMessage"></p>
       <div class="f-action">${btn('resetRules','撤销更改','f-btn')}<button type="submit" class="f-btn f-primary">保存标准</button></div></section>
-      <div class="f-stack"><section class="f-panel"><div class="f-line"><h2>当前有效跑区</h2>${btn('tab:3','去编辑'+icon('ChevronRight',14),'f-text push')}</div>
+      <div class="f-stack"><section class="f-panel"><div class="f-line"><h2>当前有效跑区</h2>${btn('tab:3',(isLlu(side)?'查看范围':'去编辑')+icon('ChevronRight',14),'f-text push')}</div>
       ${zoneMap(s.rule)}<p>${A.selected(s.rule).map(z=>z.name).join('、')}</p></section>
       <section class="f-panel"><h2>学生看到的判定</h2>
       <div class="f-badges">${Race.tag(false)}${Race.tag(true)}</div><p>任一条件不满足都只记个人运动。已达标后若配速、时间或区域占比发生变化，标记会重新计算。</p></section></div></form>`
@@ -5531,6 +5839,18 @@ const Faculty=(()=>{
     try{saveRule(r)}catch(e){$('#ruleMessage').textContent=e.message}
   }
   function regionPage(s){
+    if(isLlu(side))return heading('吕梁学院新校区只启用塑胶田径场，绿色边界沿跑道外缘绘制。',chip('试点固定范围'))+
+      `<div class="f-config llu-region"><section class="f-panel">
+        <div class="f-line"><h2>新校区示意图</h2><small class="push">上北下南 · 非导航</small></div>
+        ${CampusGuide.campusMap(true)}</section>
+        <div class="f-stack"><section class="f-panel">
+          <div class="f-line"><h2>唯一有效区域</h2>${chip('已锁定')}</div>
+          ${zoneMap(s.rule)}
+          <p>整次运动须在塑胶田径场范围内。中途离场再返回、东区步道或在校内其他区域运动，都只记录个人运动量。</p>
+          ${btn('tab:2','查看距离和配速标准','f-btn f-primary f-wide')}</section>
+          <section class="f-panel"><h2>实地边界待核验</h2><p>本图仅用于模拟试跑。尚未实测场地边界，真实 GPS 跑步只计个人。本校不套用圆形围栏或全校范围。</p>
+          ${btn('trial','切到学生端试跑'+icon('ArrowRight',15),'f-btn f-wide')}</section>
+        </div></div>`
     if(!region)region=A.copy(s.rule)
     const r=region
     return heading('选择预设区域或依次点按地图绘制多边形。多个区域按并集计算，相交部分只计一次。',chip('当前版本 V'+r.version))+
@@ -5624,14 +5944,17 @@ const Faculty=(()=>{
   }
   const actions={
     register:()=>{mode='new';auth()},loginMode:()=>{mode='in';auth()},approve,
-    guest:()=>enter({name:'陈',school:0,guest:true,id:'guest'}),
+    guest:()=>enter({name:'陈',school:side,guest:true,id:'guest'}),
+    historyQuota:()=>{if(isLlu(side)&&$('#ruleForm')){$('#ruleForm [name="quota"]').value=30;toast('已填入参考次数，保存后生效')}},
+    trial:()=>switchTo('raceSetup'),
     logout:signOut,student:()=>switchTo('home'),toBind:()=>switchTo('bind'),
     tab:k=>navigate(+k),group:k=>{const g=Array.from(new Set(data().students.map(u=>u.group)))[Number(k)];navigate(4);filter.group=g;pageBody()},
-    import:upload,close:dismiss,template:()=>W.download([W.columns,...sampleRows],'学生名册模板'),
+    import:upload,close:dismiss,template:()=>W.download([W.columns,...(isLlu(side)?Luliang.sampleRows:sampleRows)],(isLlu(side)?'吕梁学院-演示-':'')+'学生名册模板'),
     sampleRows:()=>{
-      const s=data();let offset=0
-      while(s.students.some(x=>sampleRows.some(r=>+x.number===+r[0]+offset||+x.code===+r[4]+offset)))offset+=10
-      $('#studentText').value=W.csv([W.columns,...sampleRows.map(([num,name,dept,group,code])=>[+num+offset,name,dept,group,+code+offset])]).slice(1)
+      const s=data(),rows=isLlu(side)?Luliang.sampleRows:sampleRows
+      let offset=0
+      while(s.students.some(x=>rows.some(r=>+x.number===+r[0]+offset||+x.code===+r[4]+offset)))offset+=10
+      $('#studentText').value=W.csv([W.columns,...rows.map(([num,name,dept,group,code])=>[+num+offset,name,dept,group,+code+offset])]).slice(1)
       verify()
     },
     verifyRows:()=>verify(),confirmRows:commit,
@@ -5659,7 +5982,7 @@ const Faculty=(()=>{
     document.title='少年跑 · 教师工作台'
     try{
       const user=JSON.parse(sessionStorage.getItem(sessionKey))
-      if(user?.guest===true)staff={guest:true,name:'陈',school:0,id:'guest'}
+      if(user?.guest===true)staff={guest:true,name:'陈',school:schoolId,id:'guest'}
       else if(user)staff=people().find(t=>t.id===user.id&&t.approved)
     }catch{}
     if(staff){side=staff.school;A.sync(side);navigate(0)}
@@ -5712,6 +6035,102 @@ const Faculty=(()=>{
 })()
 </script>
   <script>
+// campus-guide.js
+// 吕梁学院新校区的地图、场地和资料入口。地图全图与局部视图共享同一绘图坐标
+const CampusGuide=(()=>{
+  const L=Luliang
+  const strip=()=>act('lluGuide',icon('Map',18)+'<b>吕院校园指南</b><span>试点演示</span><small class="push">看地图和场地</small>'+icon('ChevronRight',15),'llu-strip')
+  const textPin=(name,x,y,cls='')=>`<span class="llu-map-text ${cls}" style="left:${x}%;top:${y}%">${name}</span>`
+  const captions=[
+    ['北篮球场',30,11],['文体馆',43,11],['凤凰餐厅',79,29],['怡丁轩',32,32],
+    ['综合训练馆',14,33],['综合楼',69,44],['英雄广场',41,59],
+    ['实验楼',22,71],['文达苑',81,90],['南门',43,96]
+  ]
+  const exploreLabels=()=>captions.filter(row=>['英雄广场','文达苑','南门','北篮球场','综合楼'].includes(row[0])).map(a=>textPin(...a)).join('')
+  function map(i,cls,alt,svg,extra=''){
+    const [left,top,w,h]=L.crops[i]
+    const style=`width:${L.width/w*100}%;height:${L.height/h*100}%;left:${-left/w*100}%;top:${-top/h*100}%`
+    const legend=cls.includes('thumbnail')||cls.includes('race-map')?'':`<span class="llu-map-note">示意路线 · 非导航</span>`
+    return `<div class="${cls} llu-crop llu-crop-${i}" style="aspect-ratio:${w}/${h}" role="img" aria-label="${alt}" ${extra}>
+      <div class="llu-plane" style="${style}">${pic('llu-map','route-base')}${svg}</div>${legend}
+    </div>`
+  }
+  function trackHighlight(){
+    const points=L.zones[0].pts.map(p=>p.map(f=>f.toFixed(2)).join(',')).join(' ')
+    return `<svg class="llu-zone" viewBox="0 0 1080 1480"><polygon points="${points}" fill="#00ad8336" stroke="white" stroke-width="13"/><polygon points="${points}" fill="none" stroke="#008356" stroke-width="8"/></svg>`
+  }
+  function campusMap(teacher=false){
+    return `<div class="llu-full ${teacher?'llu-f-map':''}">
+      ${pic('llu-map','','吕梁学院新校区示意图，上北下南，田径场位于西北侧')}
+      ${trackHighlight()}
+      ${captions.map(a=>textPin(...a)).join('')}
+      ${L.landmarks.map(({name,x,y},i)=>{
+        const label=i===1?'田径场':name
+        return teacher?textPin(label,x,y,i===1?'llu-turn':''):act('lluSpot:'+i,label,'llu-pin '+(i===spot?'current':'')+(i===1?' track':''),`style="left:${x}%;top:${y}%" ${pressed(i===spot)}`)
+      }).join('')}
+      <span class="llu-map-note">新校区示意图 · 非导航</span></div>`
+  }
+  function venueButtons(q){
+    return `<div class="llu-venues" role="group" aria-label="运动场地">${icon('MapPin',15)}
+      ${L.venues[q.sport].map(([name],i)=>act('venue:'+i,q.sport===2?sports[2].formats[i]:name,selected(L.venueIndex(q)===i),pressed(L.venueIndex(q)===i))).join('')}
+      ${act('lluTab:1','场地指南'+icon('ChevronRight',13),'llu-info push')}</div>`
+  }
+  const locations=[
+    ['逸夫图书馆','下自习，过英雄广场，向北去田径场。'],
+    ['塑胶田径场','校园跑唯一有效区。需全程在跑道外沿内，并满足其余演示条件。'],
+    ['弘智楼','下课后，从弘智楼往南走过弘礼楼，绕南区来到田径场。'],
+    ['弘礼楼','在两座楼前的小路走一圈，给下一节课留点时间。'],
+    ['南篮球场','从南门走到球场，顺便在同校圈里凑一局。'],
+    ['文华苑','约上室友，经过怡丁轩餐厅再去田径场。']
+  ]
+  let spot=1
+  function guideCard(){
+    const [title,desc]=locations[spot]
+    return `<div class="llu-place"><div><b>${title}</b><span>${spot===1?'校园跑':'个人探索'}</span></div><p>${desc}</p>
+      <div class="llu-actions">${act('rPlan:'+spot,'预演路线 · '+CampusRoutes.describe(spot).km+' km','secondary')+
+      (spot===1?act('raceSetup','体验试跑','primary'):spot===4?act('lluMeet:10','约篮球','primary'):act('lluExplore:'+spot,'去点亮','primary'))}</div>
+      </div>`
+  }
+  function venueList(){
+    return `<div class="llu-grounds">${L.venues.map((group,j)=>`<div>
+      <div class="line">${pic(sports[j].image)}<h3>${sports[j].name}</h3><small class="push">${['同频跑 · 轻松出发','弘毅杯 · 篮球记忆','砺锋杯 · 足球记忆'][j]}</small></div>
+      ${group.map(([title,,desc],k)=>act('lluMeet:'+(j*10+k),`<span><b>${title}</b><small>${desc}</small></span><strong>找搭子 ${icon('ChevronRight',14)}</strong>`)).join('')}
+    </div>`).join('')}</div><p class="fine">模拟约局仅在本机生成，不预订场地。球场开放情况请以校方当日安排为准。</p>`
+  }
+  function sources(){
+    return `<div class="llu-sources"><div class="llu-origin">${pic('llu-campus','','吕梁学院主题插画')}
+      <b>吕梁学院</b><span>弘毅行知</span></div>
+      <p>山西省吕梁市离石区学院路 1 号</p>
+      <p>少年跑独立制作的试点演示。校名、地标和场馆参考公开资料，插画按校园布局重绘。示意路线和距离未经实测，不能用于导航。</p>
+      <p>仅塑胶田径场内的模拟跑参与校园跑判定。学籍、成绩、场地约局均为虚构，学期目标参考历史大纲，当前要求请以学校通知为准。</p>
+      <details><summary>查看 15 个教学系（院）</summary><div>${L.departments.map(d=>`<span>${d}</span>`).join('')}</div></details>
+      <h3>校方公开资料</h3>
+      ${L.sources.map(([name,info,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><span><b>${name}</b><small>${info}</small></span>${icon('ArrowUpRight',17)}</a>`).join('')}
+      </div>`
+  }
+  function open(tab=0){
+    if(!isLlu())return schoolPicker()
+    modal('吕梁学院 · 新校区',`<div class="llu-tabs">${['校园地图','运动场地','资料说明'].map((n,i)=>act('lluTab:'+i,n,selected(tab===i),pressed(tab===i))).join('')}</div>
+      ${tab===0?`<div id="lluExplorer">${campusMap()}${guideCard()}</div>`:tab===1?venueList():sources()}`,'llu-guide')
+  }
+  Object.assign(actions,{
+    lluGuide:()=>{spot=1;open()},lluTab:open,
+    lluSpot:i=>{
+      spot=i
+      $('#lluExplorer').innerHTML=campusMap()+guideCard()
+      $('.llu-place').scrollIntoView({block:'nearest'})
+    },
+    lluExplore:i=>{focusLandmark=i;go(1)},
+    lluMeet:n=>{
+      const sport=Math.floor(n/10),v=n%10
+      query={...Matching.defaults(sport),start:query.start,venue:v,format:sport===2?v:0}
+      go(0);$('#matchPanel').scrollIntoView({block:'center'})
+    }
+  })
+  return {strip,open,venueButtons,map,campusMap,trackHighlight,exploreLabels}
+})()
+</script>
+  <script>
 // phone.js
 // 在电脑上只展示可交互的竖屏手机。真正的手机直接使用其原生状态栏和安全区域。
 ;(()=>{
@@ -5740,8 +6159,8 @@ const Faculty=(()=>{
   <div class="desk-panel">
     <div class="line brand"><img src="assets/logo.svg" alt=""><b>少年跑</b></div>
     <div class="desk-roles"><button class="chosen" data-quick="nav:0">${icon('CircleUserRound',17)}学生小程序</button><button data-quick="faculty">${icon('NotebookTabs',17)}教师端</button></div>
-    <div class="desk-shortcuts">${[['raceSetup','Flag','校园跑试跑'],['nav:6','Cat','宿舍与宠物'],['bind','School','学籍绑定'],['nav:2','UsersRound','同校约运动']].map(([action,symbol,label])=>`<button data-quick="${action}">${icon(symbol,18)}${label}${icon('ChevronRight',15,'push')}</button>`).join('')}</div>
-    <p>交互演示 · 使用虚构校园<br>两端数据仅在当前浏览器联动</p>
+    <div class="desk-shortcuts">${[['guide','MapPinned','吕院校园指南'],['raceSetup','Flag','校园跑试跑'],['nav:6','Cat','宿舍与宠物'],['bind','School','学籍绑定'],['nav:2','UsersRound','同校约运动']].map(([action,symbol,label])=>`<button data-quick="${action}">${icon(symbol,18)}${label}${icon('ChevronRight',15,'push')}</button>`).join('')}</div>
+    <p>独立演示 · 学籍与成绩均为模拟<br>两端数据仅在当前浏览器联动</p>
   </div>
   <div class="case">
     <div class="key-up"></div><div class="key-down"></div><div class="key-side"></div>

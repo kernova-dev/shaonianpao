@@ -12,7 +12,7 @@ function canMeet(){
 }
 function drawDual(){
   const [a,b]=demoSides, matched=canMeet(),confirmed=matched&&a.ok&&b.ok,finished=confirmed&&a.arrived&&b.arrived, both=finished&&a.again&&b.again
-  const error=a.school!==b.school?'不同学校的同学不会进入同一个匹配池。':a.start!==b.start?'两人选的时间不同，调整到同一时段再试。':a.sport!==b.sport?'运动项目不同，双方继续等待。':''
+  const error=a.school!==b.school?'不同学校的同学不会进入同一个匹配池。':a.start!==b.start?'两人选的时间不同，调整到同一时段再试。':a.sport!==b.sport?'运动项目不同，双方继续等待。':a.format!==b.format?'比赛形式不同，选择相同的赛制后再试。':''
   let status=both?'双方都想再约，成为常用搭子。':
     finished?'现在两人可以独立互选，单方选择不会通知对方。':
     confirmed?'双方都已同意，集合点现在可见。':
@@ -22,14 +22,14 @@ function drawDual(){
   const panel=(p,i)=>{
     const other=demoSides[1-i],s=spec(p)
     const pick=(k,name,list,value)=>`<label><span>${name}</span><select aria-label="${i?'乙':'甲'}的${name}" data-dual="${i}:${k}" ${p.waiting?'disabled':''}>${list.map(([x,label])=>`<option value="${x}" ${x===value?'selected':''}>${label}</option>`).join('')}</select></label>`
-    const panelForm=pick('school','学校',schools.map((c,j)=>[j,c.name]),p.school)+pick('sport','运动',sports.map((item,j)=>[j,item.name]),p.sport)+pick('start','时间',[1140,1200,1260].map(x=>[x,'今晚 '+clock(x)]),p.start)
+    const panelForm=pick('school','学校',Academy.schoolOrder.map(j=>[j,schools[j].name]),p.school)+pick('sport','运动',sports.map((item,j)=>[j,item.name]),p.sport)+(p.sport===2?pick('format','赛制',s.formats.map((title,j)=>[j,title]),p.format):'')+pick('start','时间',[1140,1200,1260].map(x=>[x,'今晚 '+clock(x)]),p.start)
     let inner=`<div class="pair-form">${panelForm}</div>`,
       button=act('duoSearch:'+i,p.waiting?'取消等待':'开始匹配',p.waiting?'secondary wide':'primary wide')
     if(matched){
       inner=`<div class="pair-ticket">
-        <div class="line">${pic(s.image)}<div><b>${s.name} · ${s.formats[0]}</b><p>今晚 ${showTime(p)}</p></div></div>
+        <div class="line">${pic(s.image)}<div><b>${s.name} · ${s.formats[p.format]}</b><p>今晚 ${showTime(p)}</p></div></div>
         <div class="ticket-row">${who(other.person,30)}${other.person.label} <small>本校同学</small></div>
-        <div class="ticket-row">${icon(confirmed?'MapPin':'Lock',17)}${confirmed?schools[p.school].grounds[p.sport]+' · '+schools[p.school].point[p.sport]:'双方确认后显示集合点'}</div>
+        <div class="ticket-row">${icon(confirmed?'MapPin':'Lock',17)}${confirmed?(isLlu(p.school)?Luliang.venue(p).slice(0,2).join(' · '):schools[p.school].grounds[p.sport]+' · '+schools[p.school].point[p.sport]):'双方确认后显示集合点'}</div>
       </div>`
       button=confirmed?finished?both?act('duoReset','再试一次','secondary wide'):act('duoLike:'+i,p.again?'已选择，等互选':'想再约','primary wide',p.again?'disabled':''):
         act('duoFinish:'+i,p.arrived?'本场已完成':'模拟完成运动','primary wide',p.arrived?'disabled':''):
@@ -50,6 +50,7 @@ sheet.addEventListener('change',event=>{
   if(!event.target.dataset.dual)return
   const [who,key]=event.target.dataset.dual.split(':')
   if(demoSides[who].waiting)return
+  if(key==='sport')demoSides[who].format=0
   demoSides[who][key]=Number(event.target.value)
   drawDual()
 })

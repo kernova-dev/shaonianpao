@@ -12,16 +12,17 @@ const CampusAdmin=(()=>{
   const selected=s=>{
     let id
     try{id=sessionStorage.getItem('sp.faculty.site.'+s.id)}catch{}
-    return C.site(s,id)||C.current(s)||C.sites(s)[0]
+    const list=C.sites(s),published=list.filter(x=>x.live||x.survey?.live)
+    return list.find(x=>x.id===id)||published.find(x=>x.id===C.choice(s.id))||published[0]||list[0]
   }
-  function select(id){
+  function select(id,tab){
     if(!C.site(A.school(ctx.side()),id))throw Error('找不到该校区。')
     try{sessionStorage.setItem('sp.faculty.site.'+ctx.side(),id)}catch{}
-    ctx.navigate(7)
+    ctx.navigate(tab||(ctx.tab()===8?8:7))
   }
   function switcher(s){
     const cur=selected(s)
-    return `<select class="cm-switch" aria-label="管理校区" data-cm-select>${C.sites(s).map(x=>`<option value="${x.id}" ${cur.id===x.id?'selected':''}>${esc(C.title(x))}${x.live?'':' · 未发布'}</option>`).join('')}<option value="add">＋ 新增校区</option></select>`
+    return `<select class="cm-switch" aria-label="管理校区" data-cm-select>${C.sites(s).map(x=>`<option value="${x.id}" ${cur.id===x.id?'selected':''}>${esc(C.title(x))}${x.survey?.live?' · GPS V'+x.survey.live.version:x.live?'':' · 未发布'}</option>`).join('')}<option value="add">＋ 新增校区</option></select>`
   }
   function issue(err){
     const slot=sheet.open?sheet.querySelector('.cm-error'):$('#cmInspector .cm-error')
@@ -90,24 +91,24 @@ const CampusAdmin=(()=>{
     const u=C.approve(pending)
     pending=reviewing=''
     ctx.enter(u)
-    ctx.navigate(7)
+    ctx.navigate(ctx.tab()===8?8:7)
     toast('已入驻 '+u.institution.name+'，开始配置首个校区')
   }
   function schools(s){
-    const list=C.sites(s),profile=C.profile(s.id),cur=selected(s)
+    const list=C.sites(s),shown=C.visible(s),profile=C.profile(s.id),cur=selected(s)
     return ctx.heading('管理当前学校的校区与地图。新学校通过模拟审核后会创建独立的空名册。',btn('apply',icon('School',16)+'申请学校入驻')+primary('new','新增校区','Plus'))+
     `<section class="f-panel cm-school">
        <div class="cm-school-title"><span>${icon('School',29)}</span><div><h2>${esc(s.name)}${ctx.chip(profile?'入驻已通过':'示例学校')}</h2><p>${esc(profile?.dept||'校级体育管理')}　·　${esc(profile?profile.date+' 入驻':'已开通教师工作台')}</p></div></div>
-       <div class="cm-counts">${[['校区',list.length],['已发布地图',list.filter(x=>x.live).length],['开放场地',list.reduce((n,x)=>n+(x.live?.fields.filter(f=>f.open).length||0),0)],['在册学生',s.students.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+       <div class="cm-counts">${[['校区',list.length],['已发布地图',shown.length],['开放场地',shown.reduce((n,x)=>n+(x.live?.fields.filter(f=>f.open).length||0),0)],['在册学生',s.students.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
       </section>
       <div class="f-line"><h2>校区列表</h2><small>各校区独立发布</small>${ctx.btn('tab:1','管理学生名册'+icon('ChevronRight',15),'f-text push')}</div>
       <div class="cm-campuses">${list.map(x=>{
         const m=x.draft||x.live,ready=x.live||m.areas.length||m.fields.length||m.art!=='park'
         return `<section class="f-panel cm-campus ${x.id===cur.id?'is-current':''}">
         <div class="cm-thumb">${ready?V.plane(m,{pins:false}):`<div class="cm-blank">${icon('MapPinned',29)}<span>待标注校区地图</span></div>`}</div>
-        <div><div class="f-line"><h3>${esc(m.name)}</h3>${status(x)}</div><p>${esc(m.address||'暂未填写地址')}</p>
-        <div class="cm-stats">${m.fields.length} 个场地　·　${m.areas.length} 个跑区${x.draft?'　·　草稿':''}</div>
-        <div class="cm-actions">${mini('meta:'+x.id,'编辑资料','Pencil')+btn('site:'+x.id,(ready?'管理地图':'开始标注')+icon('ArrowRight',15),'f-btn f-ghost')}</div></div></section>`
+        <div><div class="f-line"><h3>${esc(m.name)}</h3>${x.survey?.live?ctx.chip('GPS V'+x.survey.live.version):status(x)}</div><p>${esc(m.address||'暂未填写地址')}</p>
+        <div class="cm-stats">${x.survey?.live?x.survey.live.fields.length+' 个卫星图场地　·　'+x.survey.live.areas.length+' 个 GPS 跑区':m.fields.length+' 个场地　·　'+m.areas.length+' 个跑区'+(x.draft?'　·　草稿':'')}</div>
+        <div class="cm-actions">${mini('meta:'+x.id,'编辑资料','Pencil')+mini('sat:'+x.id,'卫星标注','Radar')+btn('site:'+x.id,(ready?'管理地图':'开始标注')+icon('ArrowRight',15),'f-btn f-ghost')}</div></div></section>`
       }).join('')}</div>
       ${ctx.note('已入驻的学校可由教师在注册页选择。演示数据只在当前浏览器内共享，不跨设备同步。')}`
   }
@@ -132,7 +133,7 @@ const CampusAdmin=(()=>{
   const locked=()=>C.locked(ctx.side(),editing.id)
   function reset(){
     resize?.disconnect()
-    editing=null;drag=null
+    MapTeacher.reset();editing=null;drag=null
   }
   function editor(s,zone=false){
     const x=selected(s)
@@ -141,7 +142,7 @@ const CampusAdmin=(()=>{
     }
     const e=editing,m=e.map
     const hint=x.live?'学生端正在使用 V'+x.live.version+'，发布后对新运动生效。':'地图尚未发布。试试标注场地、划定跑区，或载入示例。'
-    return ctx.heading(hint,btn('new',icon('Plus',16)+'新增校区')+btn('save','保存草稿')+primary('preview','预览发布','Eye'),zone?'有效跑步区域':'校园地图管理')+
+    return ctx.heading(hint,ctx.btn('tab:8',icon('Radar',16)+'卫星地图标注','f-btn f-ghost')+btn('new',icon('Plus',16)+'新增校区')+btn('save','保存草稿')+primary('preview','预览发布','Eye'),zone?'有效跑步区域':'校园地图管理')+
     `<div class="cm-layout"><section class="cm-stage">
       <div class="cm-topline"><div class="cm-location">${icon('MapPinned',18)}<strong>${esc(m.name)}</strong>${status(x)}</div>
         <div class="cm-links">${mini('meta:'+x.id,'资料','Pencil')+(!locked()?mini('picture','更换底图','Image'):'')}</div></div>
@@ -153,7 +154,7 @@ const CampusAdmin=(()=>{
       <div class="cm-base">${V.legend()}${btn('pins',icon(e.pins?'Eye':'EyeOff',15),'cm-eye',`aria-label="显示或隐藏场地" title="显示或隐藏场地"`)}</div>
     </section>
     <section class="cm-panel"><div id="cmInspector">${inspector()}</div></section></div>
-    <div class="cm-info">${icon('Info',16)}<span>${locked()?'新校区固定使用塑胶田径场。其他场地只用于约运动。':'校区边界限制标注范围，只有划定的有效跑区参与模拟判定。'}底图未经实地校准，真实 GPS 只计个人运动。</span>
+    <div class="cm-info">${icon('Info',16)}<span>${locked()?'新校区固定使用塑胶田径场。其他场地只用于约运动。':'校区边界限制标注范围，只有划定的有效跑区参与模拟判定。'}示意图不参与 GPS 判定，定位跑区请在卫星地图中单独启用。</span>
       ${x.draft&&x.live?mini('discard','撤销草稿','Undo2'):''}</div>`
   }
   function canvas(){
@@ -469,7 +470,7 @@ const CampusAdmin=(()=>{
   }
   const actions={
     apply:()=>apply(),example,approve,revise:()=>apply(ctx.people().find(t=>t.id===pending)),
-    close:dismiss,new:()=>meta(),meta,site:select,toMap:()=>ctx.navigate(7),
+    close:dismiss,new:()=>meta(),meta,site:select,sat:id=>select(id,8),toMap:()=>ctx.navigate(7),
     field:id=>startEdit('field',id),area:id=>startEdit('area',id),boundary:()=>startEdit('boundary'),
     view:k=>{editing.view=k;editing.focus='';editing.pins=k==='field';stopEdit()},
     focus:pick,pick,plus:()=>sizePlane(editing.zoom*1.35),minus:()=>sizePlane(editing.zoom/1.35),fit:()=>sizePlane(1),
@@ -486,7 +487,7 @@ const CampusAdmin=(()=>{
     student:()=>ctx.switchTo('home')
   }
   function init(api){
-    ctx=api
+    ctx=api;MapTeacher.init(api)
     document.addEventListener('pointerdown',grab)
     document.addEventListener('pointermove',move)
     document.addEventListener('pointerup',drop)

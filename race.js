@@ -27,7 +27,7 @@ const Race=(()=>{
     return `<section class="r-card r-school">
       <div class="line"><h2>${icon('Flag',18)}校园跑${isLlu()?' · 试点演示':''}</h2>${act('raceLog','记录'+icon('ChevronRight',14),'link push')}</div>
       <div class="line"><div><b>${!A.bound(s)?'未绑定学籍':!r.active?'本校暂停考核':label(r)}</b><p>学期 ${m.times} / ${r.quota} 次 · ${m.pending?m.pending+' 条待同步':A.selected(r).map(x=>x.name).join('、')}</p></div>
-      ${act('raceSetup',saved?'继续试跑':'模拟试跑','primary push')}</div></section>`
+      ${act('raceSetup',saved?'继续试跑':'模拟试跑','primary push')}</div>${MapStudent.card(r)}</section>`
   }
   function setup(){
     const s=data(),r=s.rule,b=A.bound(s),saved=A.read(activeKey(),null)
@@ -45,7 +45,7 @@ const Race=(()=>{
        <p>${r.active?label(r):'暂停考核 · 仅计个人'}<br>${A.stamp(r.start)} – ${A.stamp(r.end)}　每天最多 ${r.perDay} 次</p>
        <p>${isLlu()?'<strong>仅限塑胶田径场 · 须全程在场内</strong>':A.selected(r).map(z=>z.name).join('、')+' · 范围内至少 '+r.coverage+'%'}</p>
        ${b?act('bind',icon('UserRoundCheck',15)+esc(b.group)+' · 已绑定','link'):act('bind',icon('School',15)+'未绑定学籍，去绑定','link')}</div>
-       ${saved?`<div class="race-resume"><b>有一次未完成的试跑</b><p>${saved.rule.map?esc(saved.rule.map.name)+' · 地图 V'+saved.rule.map.version+' · ':''}${saved.name} · ${A.km(saved.meters)} 公里</p><div class="actions">${act('raceDiscard','放弃','secondary')+act('raceResume','继续试跑','primary')}</div></div>`:
+       ${MapStudent.card(r)}${saved?`<div class="race-resume"><b>有一次未完成的试跑</b><p>${saved.rule.map?esc(saved.rule.map.name)+' · 地图 V'+saved.rule.map.version+' · ':''}${saved.name} · ${A.km(saved.meters)} 公里</p><div class="actions">${act('raceDiscard','放弃','secondary')+act('raceResume','继续试跑','primary')}</div></div>`:
        `<div class="line"><h3>${isLlu()?'试跑场景':'选择路线'}</h3><small class="push">${isLlu()&&r0!==1?'含场外路段，整次仅计个人':'绿色阴影为有效区域'}</small></div>
         ${r.map.custom&&r.areas.length>1?`<div class="cs-tabs">${r.areas.map((a,j)=>act('raceTrack:'+(8+j*3),esc(a.name),selected(j===idx),pressed(j===idx))).join('')}</div>`:''}
         <div class="race-route">${makeMap(r,r0)}</div>
@@ -234,7 +234,7 @@ const Race=(()=>{
     receipt=id
     viewer(`${top('校园跑明细','raceLog',tag(r.pass))}
       <div class="r-card race-detail" data-status="${r.status}" id="runReceipt"><div class="line"><h2>${esc(r.name)}</h2><small class="push">${r.simulated?'模拟跑':'实跑'} · ${status(r)}</small></div>
-       <p>${r.date}　${A.stamp(r.start)}　标准 V${r.rule.version}${r.rule.map?' · '+esc(r.rule.map.name)+' 地图 V'+r.rule.map.version:''}</p>
+       <p>${r.date}　${A.stamp(r.start)}　标准 V${r.rule.version}${r.rule.map?' · '+esc(r.rule.map.name)+(!r.simulated&&GeoFence.isFence(r.rule.geo)?' GPS V'+r.rule.geo.version:' 地图 V'+r.rule.map.version):''}</p>
       <div class="grade-money"><div><b>${A.km(r.meters)}</b><small>个人运动 / km</small></div><div><b>${A.km(r.pass?r.meters:0)}</b><small>校园跑 / km</small></div></div>
       <p class="reason">${esc(r.reason)}</p>
       ${r.simulated?makeMap(r.rule,r.route,true)+`<div class="replay-box"><div class="line">拖动回看模拟路线<b class="push" id="trialScrubText"></b></div>
@@ -272,13 +272,13 @@ const Race=(()=>{
   }
   function reading(r,ms,edit=false){
     const c=r.campus||snapshot(),rule=c.rule
-    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
+    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':GeoFence.isFence(rule.geo)?MapStudent.issue(r,rule):isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
     const wall=Math.max(ms,(c.stopped??Date.now())-c.began)/1000
     return {id:r.id,number:c.number,rule,date:c.date||r.date,start:c.start??A.minutes(r.start),used:c.used,seconds:ms/1000,wall,inside:r.inside||0,meters:r.meters,issue,name:'户外定位跑',simulated:false}
   }
   function gpsLive(r,ms){
     const row=reading(r,ms),v=A.grade(row.rule,row)
-    if($('#gpsBadge'))$('#gpsBadge').innerHTML=tag(v.pass,row.issue?(r.mode===1&&row.rule.geo?'待核验':'仅个人'):v.pass?'校园跑达标':'未达标')
+    if($('#gpsBadge'))$('#gpsBadge').innerHTML=tag(v.pass,row.issue?(r.mode===1&&row.rule.geo&&!r.exited?'待核验':'仅个人'):v.pass?'校园跑达标':'未达标')
     if($('#gpsGrade'))$('#gpsGrade').textContent=row.issue||v.reason
   }
   function record(r,raw){

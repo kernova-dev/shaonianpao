@@ -4,6 +4,7 @@ const CampusStore=(()=>{
   const A=server?require('./academy.js'):Academy
   const M=server?require('./matching.js'):Matching
   const L=server?require('./luliang.js'):Luliang
+  const G=server?require('./geo-fence.js'):GeoFence
   const profiles=new Map()
   const colors=['#05795a','#1464ae','#7b4db8','#ab5512']
   const clean=(v,label='名称',limit=24)=>{
@@ -73,12 +74,20 @@ const CampusStore=(()=>{
   }
   const site=(s,id)=>sites(s).find(x=>x.id===id)
   const choice=i=>A.read('site.'+i,'main')
+  // 学生端只读本校区启用的地图。未在卫星图标注场地时，保留原示意图场地供约球
+  function visible(s){
+    return sites(s).map(x=>{
+      const m=x.survey?.live
+      if(!m||!m.fields.length&&x.live)return x
+      return {...x,live:G.diagram(m)}
+    }).filter(x=>x.live)
+  }
   function current(s,id=choice(s.id)){
-    const live=sites(s).filter(x=>x.live)
+    const live=visible(s)
     return live.find(x=>x.id===id)||live[0]||null
   }
   function select(i,id){
-    if(!site(A.school(i),id)?.live)throw Error('该校区尚未发布，请先选择已开放的校区。')
+    if(!visible(A.school(i)).some(x=>x.id===id))throw Error('该校区尚未发布，请先选择已开放的校区。')
     A.write('site.'+i,id)
   }
   const title=x=>(x.draft||x.live).name
@@ -151,12 +160,64 @@ const CampusStore=(()=>{
     A.persist('school'+i,s)
     return x
   }
+  function survey(s,x){
+    return A.copy(x.survey?.draft||x.survey?.live||{crs:'GCJ-02',center:locked(s.id,x.id)?G.track:[105,35],
+      zoom:locked(s.id,x.id)?16:4,boundary:[],fields:[],areas:[]})
+  }
+  function saveSurvey(i,id,input,revision,action='draft'){
+    const s=A.school(i),list=sites(s),x=list.find(o=>o.id===id)
+    if(!x||revision!==(x.survey?.revision||0))throw Error('其他页面已更新卫星地图，请重新打开本校区。')
+    const state=x.survey||{revision:0,version:0,draft:null,live:null}
+    if(action==='discard')state.draft=null
+    else if(action==='pause'){
+      state.draft=state.draft||state.live
+      state.live=null
+    }else{
+      const m=A.copy(input),base=x.live||x.draft
+      m.name=base.name
+      m.address=base.address
+      const seen=new Set()
+      for(const f of m.fields){
+        f.name=clean(f.name,'场地名称',18)
+        f.meet=clean(f.meet,'集合地点',32)
+        const sport=M.sports[f.sport],tag=f.sport+norm(f.name)
+        if(!Number.isInteger(f.sport)||!sport||!f.formats?.length||!f.formats.every(n=>Number.isInteger(n)&&sport.formats[n]))throw Error('请至少选择一种适用的运动规格。')
+        if(seen.has(tag))throw Error('同类场地不能重名，请加上方位或编号。')
+        seen.add(tag)
+      }
+      for(const [k,a] of m.areas.entries()){
+        a.color=colors[k%colors.length]
+        a.name=clean(a.name,'有效区名称',18)
+        const tag='a'+norm(a.name)
+        if(seen.has(tag))throw Error('请用不同的名称区分跑区。')
+        seen.add(tag)
+      }
+      G.validate(m,i,id)
+      if(action==='publish'){
+        if(!m.areas.length&&!m.fields.length)throw Error('请先标注运动场地或划定有效跑区。')
+        m.version=++state.version
+        m.published=A.day()
+        state.live=m
+        state.draft=null
+      }else state.draft=m
+    }
+    state.revision++
+    x.survey=state
+    s.sites=list
+    if(!A.persist('school'+i,s))throw Error('浏览器已禁止本地存储，请允许后重试。')
+    return x
+  }
   function ruleFor(s,id=choice(s.id)){
-    const r=A.copy(s.rule),x=site(s,id),m=x?.live
+    const r=A.copy(s.rule),x=site(s,id),live=x?.survey?.live
+    const m=live?.areas.length&&!x?.live?.areas.length?G.diagram(live):x?.live||(live?G.diagram(live):null)
     r.map={id,name:m?.name||'未发布校区',version:m?.version||0,width:m?.width||1100,height:m?.height||668,art:m?.art||'map',
       custom:!m||!!m.edited&&!locked(s.id,id),ready:!!m?.areas.length}
     r.areas=m?A.copy(m.areas):[]
     if(r.map.custom){r.geo=null;r.custom=[];r.zones=[]}
+    if(live?.areas.length){
+      r.geo={kind:'polygon',crs:'GCJ-02',school:s.id,site:id,version:live.version,enabled:true,areas:A.copy(live.areas)}
+      if(!G.matches(r))r.geo=null
+    }else if(x?.survey?.version)r.geo=null
     return r
   }
   function studentSchool(i){
@@ -167,6 +228,7 @@ const CampusStore=(()=>{
     return (x?.live?.fields||[]).filter(f=>f.open&&f.sport===sport&&f.formats.includes(format))
   }
   function image(m){
+    if(m.art==='gps-plan')return G.paper
     if(['map','llu-map','park'].includes(m.art))return img(m.art)
     const src=A.read('art.'+m.art,'')
     return /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(src)?src:''
@@ -219,6 +281,6 @@ const CampusStore=(()=>{
   }
   syncCatalog()
   if(!server)window.addEventListener('storage',e=>{if(e.key==='shaonianpao.v1.teachers')syncCatalog()})
-  return {syncCatalog,profile,checkApplication,approve,clean,locked,sites,site,current,choice,select,title,append,save,validateMap,available,blank,frame,exampleFields,colors,ruleFor,studentSchool,image,trials}
+  return {syncCatalog,profile,checkApplication,approve,clean,locked,sites,site,visible,current,choice,select,title,append,save,validateMap,available,blank,frame,exampleFields,colors,ruleFor,studentSchool,image,trials,survey,saveSurvey}
 })()
 if(typeof module!=='undefined')module.exports=CampusStore

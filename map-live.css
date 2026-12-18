@@ -1,0 +1,146 @@
+/* 卫星地图工作区 */
+.tx-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,345px);gap:19px;align-items:start}
+.tx-stage,.tx-panel{border:1px solid var(--stroke);background:white;border-radius:17px;overflow:hidden;min-width:0;box-shadow:0 3px 9px #19352b04}
+.tx-row,.tx-name,.tx-tabs,.tx-entry,.tx-edit,.tx-keyline,.tx-switch,.tx-layer,.tx-quick,.tx-caption span,.tx-bottom>div,.gs-line,.gs-card,.gs-state,.gs-tests{display:flex;align-items:center;gap:10px}
+.tx-title{padding:14px 18px;min-height:60px;flex-wrap:wrap}
+.tx-name{gap:7px;color:#175342;font-size:16px}
+.tx-quick{margin-left:auto;gap:18px}
+#txVersion{display:flex;gap:6px;flex-wrap:wrap}
+.tx-view{height:clamp(494px,calc(100dvh - 366px),790px);position:relative;isolation:isolate;overflow:hidden;background:#deebe7}
+.tx-view.tx-paper,.gs-plan{background-color:#eaf4ee;background-image:linear-gradient(#c8dfd473 1px,transparent 1px),linear-gradient(90deg,#c8dfd473 1px,transparent 1px);background-size:28px 28px}
+#txMap,#txBoard,#txGate{position:absolute;inset:0}
+#txMap{transform-origin:0 0;isolation:isolate;z-index:0!important;position:absolute!important}
+#txBoard{display:none;z-index:2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#txBoard:active{cursor:grabbing}
+#txBoard.visible{display:block}
+#txBoard.placing{cursor:crosshair}
+#txInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #032c2e40)}
+#txTools{position:absolute;inset:16px;pointer-events:none;z-index:3}
+#txTools>*{pointer-events:auto;background:white;border-radius:10px;overflow:hidden;padding:4px;position:absolute;box-shadow:0 3px 11px #081c2840}
+.tx-switch{left:0;top:0;gap:2px}
+.tx-layer{right:0;top:0}
+.tx-zooms{right:0;bottom:57px;display:grid;gap:2px}
+.tx-tool,.tx-switch button,.tx-layer button{min-height:32px;min-width:32px;color:#253e34;border-radius:7px;font-size:13px;font-weight:660;padding:0 10px;gap:6px}
+.tx-tool{padding:0}
+.tx-tool:hover,.tx-switch button:hover,.tx-layer button:hover{color:#086849;background:#eef5f2}
+.tx-switch .selected,.tx-layer .selected{background:#106c54;color:white}
+#txTip{position:absolute;z-index:3;pointer-events:none;left:50%;transform:translateX(-50%);bottom:65px;box-shadow:0 1px 5px #0828221a;background:#102d29ed;color:#fff;padding:9px 14px;border-radius:11px;line-height:1.5;font-size:12px;font-weight:560;text-align:center;width:max-content;max-width:calc(100% - 135px)}
+#txTip:empty{display:none}
+#txTip .f-text{pointer-events:auto;color:#8bf3d3}
+.tx-caption{justify-content:flex-start;gap:18px;padding:14px 19px;font-size:12px;color:#607770}
+.tx-caption span{gap:6px}
+.tx-caption i{width:12px;height:10px;border:1.8px solid #07885a;background:#dbf5e5;border-radius:2px}
+.tx-caption span:nth-child(2) i{background:#e8eeff;border:1.8px dashed #3564bb}
+#txCoord{margin-left:auto;color:#60756d;font-variant-numeric:tabular-nums}
+#txGate{z-index:4;background-size:cover;background-position:center;display:grid;place-items:center;padding:16px;overflow-y:auto}
+#txGate[hidden],#txTools[hidden],#txFile[hidden]{display:none}
+.tx-connect{background:#fff;padding:27px 28px;border-radius:18px;width:min(390px,100%);box-shadow:0 19px 50px #13352b1a;border:1px solid #f8fdfa}
+.tx-emblem{display:grid;place-items:center;background:#dff7eb;color:#037052;width:45px;height:45px;border-radius:13px;margin-bottom:16px}
+.faculty .tx-connect h2{font-size:21px}
+.tx-connect p{margin:8px 0 16px}
+.tx-connect>.f-btn{width:100%;margin-bottom:14px}
+.tx-connect summary,.tx-vertices summary{cursor:pointer;color:#385f53;font-size:13px;font-weight:620}
+.tx-connect details[open] summary{margin-bottom:10px}
+.tx-keyline{gap:7px;margin-bottom:6px}
+.tx-keyline button{min-height:42px;white-space:nowrap}
+.tx-connect .f-text+svg{color:#117353;vertical-align:middle}
+.tx-error{display:block;color:#a4441b;font-size:13px;line-height:1.6;margin:5px 0;overflow-wrap:anywhere}
+.tx-error:empty{display:none}
+.tx-sep{border-top:1px solid #e4ede9;margin:13px 0 8px}
+.tx-panel{display:flex;flex-direction:column;min-height:458px}
+.tx-tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px;border-bottom:1px solid #e5ede9;gap:2px}
+.tx-tabs button{height:58px;position:relative;font-weight:610;color:#687e76;font-size:14px}
+.tx-tabs button.selected{font-weight:760;color:#00694a}
+.tx-tabs button.selected:after{content:'';position:absolute;bottom:-1px;width:56px;height:3px;border-radius:5px;background:#078560}
+.tx-body,.tx-editor,.tx-editor form,.tx-foot{display:grid;gap:14px;padding:19px}
+.tx-editor form{padding:0}
+.tx-editor form>.tx-row,.tx-editor>.tx-row{justify-content:space-between}
+.tx-body>p,.tx-editor>p,.tx-foot span{font-size:13px;line-height:1.7;color:#57716a}
+.tx-editor .tx-row>.f-primary{flex:auto}
+.tx-steps{font-size:13px;font-weight:640;background:#e8f8ee;border-radius:10px;padding:12px;color:#016249;font-variant-numeric:tabular-nums}
+.tx-steps.tx-out{background:#fff2e1;color:#a94c16}
+.tx-empty{display:grid;place-items:center;align-content:center;gap:12px;min-height:110px;color:#6e837c;font-size:13px}
+.tx-empty svg{color:#789d90}
+.tx-list{max-height:365px;overflow:auto}
+.tx-entry{gap:4px;padding:11px 0;border-bottom:1px solid var(--stroke)}
+.tx-entry .tx-tool{color:#92756e}
+.tx-entry .tx-tool:hover{color:#bc421e;background:#fff2ee}
+.tx-edit{flex:1;text-align:left;min-width:0;color:#16664c}
+.tx-edit span{display:grid;gap:3px;flex:1;color:var(--ink);overflow-wrap:anywhere}
+.tx-edit small{color:#617770;line-height:1.55}
+.tx-foot{margin-top:auto;background:#f9fbfa;border-top:1px solid #e6edea;gap:6px}
+.tx-foot>button{margin-top:9px}
+.tx-foot>b{font-size:14px}
+.tx-vertices #txPoints{overflow:auto;max-height:176px;display:grid;gap:6px;margin-top:8px}
+.tx-vertices #txPoints>div{display:flex;gap:3px;align-items:center}
+.faculty #txPoints input:not([type=checkbox]){font-size:12px;padding:4px 7px;font-variant-numeric:tabular-nums;height:32px}
+#txFormats{display:flex;gap:12px;flex-wrap:wrap}
+.faculty #txFormats label{gap:5px;font-size:13px}
+.tx-bottom{color:#5d736c;font-size:13px;line-height:1.7;padding:0 2px}
+.tx-bottom>div{margin-left:auto;flex-shrink:0;gap:15px}
+.tx-bottom>svg{flex-shrink:0}
+@media(max-width:1220px){
+  .tx-layout{gap:14px;grid-template-columns:minmax(0,1fr) 285px}
+  .tx-title,.tx-caption{padding:12px;gap:8px}
+  .tx-quick{gap:12px}
+  .tx-quick button{font-size:12px}
+  .tx-body,.tx-foot,.tx-editor{padding:15px}
+  .tx-tabs button{font-size:13px}
+  .tx-bottom{flex-wrap:wrap}
+  .tx-bottom>span{flex:1}
+}
+@media(max-width:1079px){.f-heading{flex-wrap:wrap}.tx-caption{flex-wrap:wrap}.tx-quick{flex-wrap:wrap}.tx-quick .f-text{white-space:nowrap}.tx-quick .f-text svg{display:none}}
+@media(max-width:960px) and (min-width:861px), (max-width:770px){
+  .tx-layout{grid-template-columns:1fr;gap:13px}
+  .tx-panel{min-height:0}
+  .tx-tabs button{height:47px}
+  .tx-body{gap:11px}
+  .tx-foot{grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+  .tx-foot>button{grid-column:2;grid-row:1/3;margin:0;padding:0 12px}
+  .tx-foot span{font-size:11px}
+  .tx-empty{min-height:70px}
+  .tx-bottom>span{min-width:80%}
+  .tx-bottom>div{margin:0 0 0 24px;flex-wrap:wrap}
+  .tx-view{height:clamp(360px,54dvh,480px)}
+  .tx-board{overscroll-behavior:contain}
+}
+@media(max-width:560px){
+  .tx-title{gap:4px 8px}.tx-name{font-size:14px}.tx-quick{gap:12px}
+  .tx-connect{padding:17px 19px}
+  .tx-emblem{display:none}
+  .tx-connect p{font-size:12px;margin:6px 0 11px}
+  #txGate{padding:10px}
+  .tx-caption{font-size:11px}
+  #txTools{inset:10px}
+  .tx-switch button,.tx-layer button{padding:0 9px;font-size:12px}
+  #txTip{max-width:calc(100% - 112px);font-size:11px;padding:7px 9px}
+  #txVersion .f-chip{font-size:11px;padding:4px 6px}
+}
+@media(max-height:755px) and (min-width:861px){.f-nav{gap:3px}.f-nav button{height:39px}.f-side{padding-top:19px}}
+/* 学生端定位卡片与实时位置 */
+.gs-card{width:100%;border:1px solid #0a714315;background:#ffffffba;color:#04694c;padding:11px 10px;border-radius:13px;gap:7px;text-align:left}
+.gs-card>span{display:grid;gap:3px;flex:auto;min-width:0}
+.gs-card b,.r-school .gs-card b{font-size:13px;font-weight:730}
+.gs-card strong{white-space:nowrap;font-size:12px}
+.gs-card small{font-size:11px;color:#576e67;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-map .gs-card,.race-config .gs-card{background:#e6f7ed;margin:12px 0}
+.gs-detail{display:grid;gap:13px}
+.gs-line{justify-content:space-between;gap:6px;font-size:13px}
+.gs-detail p{font-size:13px;line-height:1.65;color:#526a60}
+.gs-plan{position:relative;overflow:hidden;border-radius:14px;border:1px solid #d5e6dc}
+.gs-plan svg{display:block;width:100%;height:auto}
+.gs-plan small{position:absolute;right:10px;bottom:9px;color:#44675a;font-size:10px}
+.gs-state{gap:6px;border-radius:50px;background:#fff0da;color:#995210;padding:5px 10px;font-weight:690;white-space:nowrap}
+.gs-state i{width:7px;height:7px;background:currentColor;border-radius:100%}
+.gs-state.gs-in{color:#006443;background:#d4f6e2}
+.gs-state.gs-out,.gs-state.gs-off,.gs-state.gs-lost{color:#a53717;background:#ffe4d9}
+.gs-tests{background:#eef3ef;border-radius:12px;padding:4px;gap:5px}
+.gs-tests button{flex:1;font-size:13px;border-radius:9px;min-height:35px;color:#50675f}
+.gs-tests button.selected,.gs-tests button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #1f583a12;color:#056447;font-weight:690}
+.gs-rules{display:grid;gap:5px;padding:13px 14px;background:#f4f7f5;border-radius:12px;font-size:14px}
+.gs-rules span{font-size:12px;color:#48675c;line-height:1.6}
+#geoLive .gs-line{margin:6px 0 9px;color:#4d6b5e}
+#geoLive .gs-state{font-size:13px}
+#geoLive .gs-plan{max-width:420px;margin:auto}
+#geoLive .gs-plan small{font-size:10px}
+.live-run:has(#geoLive) .stop-pad{z-index:2}

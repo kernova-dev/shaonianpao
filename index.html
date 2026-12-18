@@ -2280,6 +2280,155 @@ button.cm-dot:active:not(:disabled){transform:translate(-50%,-50%) scale(.97)}
   .cs-tabs>button,.cs-formats>button{padding:5px 8px}
 }
 </style>
+  <style>
+/* map-live.css */
+/* 卫星地图工作区 */
+.tx-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,345px);gap:19px;align-items:start}
+.tx-stage,.tx-panel{border:1px solid var(--stroke);background:white;border-radius:17px;overflow:hidden;min-width:0;box-shadow:0 3px 9px #19352b04}
+.tx-row,.tx-name,.tx-tabs,.tx-entry,.tx-edit,.tx-keyline,.tx-switch,.tx-layer,.tx-quick,.tx-caption span,.tx-bottom>div,.gs-line,.gs-card,.gs-state,.gs-tests{display:flex;align-items:center;gap:10px}
+.tx-title{padding:14px 18px;min-height:60px;flex-wrap:wrap}
+.tx-name{gap:7px;color:#175342;font-size:16px}
+.tx-quick{margin-left:auto;gap:18px}
+#txVersion{display:flex;gap:6px;flex-wrap:wrap}
+.tx-view{height:clamp(494px,calc(100dvh - 366px),790px);position:relative;isolation:isolate;overflow:hidden;background:#deebe7}
+.tx-view.tx-paper,.gs-plan{background-color:#eaf4ee;background-image:linear-gradient(#c8dfd473 1px,transparent 1px),linear-gradient(90deg,#c8dfd473 1px,transparent 1px);background-size:28px 28px}
+#txMap,#txBoard,#txGate{position:absolute;inset:0}
+#txMap{transform-origin:0 0;isolation:isolate;z-index:0!important;position:absolute!important}
+#txBoard{display:none;z-index:2;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#txBoard:active{cursor:grabbing}
+#txBoard.visible{display:block}
+#txBoard.placing{cursor:crosshair}
+#txInk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #032c2e40)}
+#txTools{position:absolute;inset:16px;pointer-events:none;z-index:3}
+#txTools>*{pointer-events:auto;background:white;border-radius:10px;overflow:hidden;padding:4px;position:absolute;box-shadow:0 3px 11px #081c2840}
+.tx-switch{left:0;top:0;gap:2px}
+.tx-layer{right:0;top:0}
+.tx-zooms{right:0;bottom:57px;display:grid;gap:2px}
+.tx-tool,.tx-switch button,.tx-layer button{min-height:32px;min-width:32px;color:#253e34;border-radius:7px;font-size:13px;font-weight:660;padding:0 10px;gap:6px}
+.tx-tool{padding:0}
+.tx-tool:hover,.tx-switch button:hover,.tx-layer button:hover{color:#086849;background:#eef5f2}
+.tx-switch .selected,.tx-layer .selected{background:#106c54;color:white}
+#txTip{position:absolute;z-index:3;pointer-events:none;left:50%;transform:translateX(-50%);bottom:65px;box-shadow:0 1px 5px #0828221a;background:#102d29ed;color:#fff;padding:9px 14px;border-radius:11px;line-height:1.5;font-size:12px;font-weight:560;text-align:center;width:max-content;max-width:calc(100% - 135px)}
+#txTip:empty{display:none}
+#txTip .f-text{pointer-events:auto;color:#8bf3d3}
+.tx-caption{justify-content:flex-start;gap:18px;padding:14px 19px;font-size:12px;color:#607770}
+.tx-caption span{gap:6px}
+.tx-caption i{width:12px;height:10px;border:1.8px solid #07885a;background:#dbf5e5;border-radius:2px}
+.tx-caption span:nth-child(2) i{background:#e8eeff;border:1.8px dashed #3564bb}
+#txCoord{margin-left:auto;color:#60756d;font-variant-numeric:tabular-nums}
+#txGate{z-index:4;background-size:cover;background-position:center;display:grid;place-items:center;padding:16px;overflow-y:auto}
+#txGate[hidden],#txTools[hidden],#txFile[hidden]{display:none}
+.tx-connect{background:#fff;padding:27px 28px;border-radius:18px;width:min(390px,100%);box-shadow:0 19px 50px #13352b1a;border:1px solid #f8fdfa}
+.tx-emblem{display:grid;place-items:center;background:#dff7eb;color:#037052;width:45px;height:45px;border-radius:13px;margin-bottom:16px}
+.faculty .tx-connect h2{font-size:21px}
+.tx-connect p{margin:8px 0 16px}
+.tx-connect>.f-btn{width:100%;margin-bottom:14px}
+.tx-connect summary,.tx-vertices summary{cursor:pointer;color:#385f53;font-size:13px;font-weight:620}
+.tx-connect details[open] summary{margin-bottom:10px}
+.tx-keyline{gap:7px;margin-bottom:6px}
+.tx-keyline button{min-height:42px;white-space:nowrap}
+.tx-connect .f-text+svg{color:#117353;vertical-align:middle}
+.tx-error{display:block;color:#a4441b;font-size:13px;line-height:1.6;margin:5px 0;overflow-wrap:anywhere}
+.tx-error:empty{display:none}
+.tx-sep{border-top:1px solid #e4ede9;margin:13px 0 8px}
+.tx-panel{display:flex;flex-direction:column;min-height:458px}
+.tx-tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px;border-bottom:1px solid #e5ede9;gap:2px}
+.tx-tabs button{height:58px;position:relative;font-weight:610;color:#687e76;font-size:14px}
+.tx-tabs button.selected{font-weight:760;color:#00694a}
+.tx-tabs button.selected:after{content:'';position:absolute;bottom:-1px;width:56px;height:3px;border-radius:5px;background:#078560}
+.tx-body,.tx-editor,.tx-editor form,.tx-foot{display:grid;gap:14px;padding:19px}
+.tx-editor form{padding:0}
+.tx-editor form>.tx-row,.tx-editor>.tx-row{justify-content:space-between}
+.tx-body>p,.tx-editor>p,.tx-foot span{font-size:13px;line-height:1.7;color:#57716a}
+.tx-editor .tx-row>.f-primary{flex:auto}
+.tx-steps{font-size:13px;font-weight:640;background:#e8f8ee;border-radius:10px;padding:12px;color:#016249;font-variant-numeric:tabular-nums}
+.tx-steps.tx-out{background:#fff2e1;color:#a94c16}
+.tx-empty{display:grid;place-items:center;align-content:center;gap:12px;min-height:110px;color:#6e837c;font-size:13px}
+.tx-empty svg{color:#789d90}
+.tx-list{max-height:365px;overflow:auto}
+.tx-entry{gap:4px;padding:11px 0;border-bottom:1px solid var(--stroke)}
+.tx-entry .tx-tool{color:#92756e}
+.tx-entry .tx-tool:hover{color:#bc421e;background:#fff2ee}
+.tx-edit{flex:1;text-align:left;min-width:0;color:#16664c}
+.tx-edit span{display:grid;gap:3px;flex:1;color:var(--ink);overflow-wrap:anywhere}
+.tx-edit small{color:#617770;line-height:1.55}
+.tx-foot{margin-top:auto;background:#f9fbfa;border-top:1px solid #e6edea;gap:6px}
+.tx-foot>button{margin-top:9px}
+.tx-foot>b{font-size:14px}
+.tx-vertices #txPoints{overflow:auto;max-height:176px;display:grid;gap:6px;margin-top:8px}
+.tx-vertices #txPoints>div{display:flex;gap:3px;align-items:center}
+.faculty #txPoints input:not([type=checkbox]){font-size:12px;padding:4px 7px;font-variant-numeric:tabular-nums;height:32px}
+#txFormats{display:flex;gap:12px;flex-wrap:wrap}
+.faculty #txFormats label{gap:5px;font-size:13px}
+.tx-bottom{color:#5d736c;font-size:13px;line-height:1.7;padding:0 2px}
+.tx-bottom>div{margin-left:auto;flex-shrink:0;gap:15px}
+.tx-bottom>svg{flex-shrink:0}
+@media(max-width:1220px){
+  .tx-layout{gap:14px;grid-template-columns:minmax(0,1fr) 285px}
+  .tx-title,.tx-caption{padding:12px;gap:8px}
+  .tx-quick{gap:12px}
+  .tx-quick button{font-size:12px}
+  .tx-body,.tx-foot,.tx-editor{padding:15px}
+  .tx-tabs button{font-size:13px}
+  .tx-bottom{flex-wrap:wrap}
+  .tx-bottom>span{flex:1}
+}
+@media(max-width:1079px){.f-heading{flex-wrap:wrap}.tx-caption{flex-wrap:wrap}.tx-quick{flex-wrap:wrap}.tx-quick .f-text{white-space:nowrap}.tx-quick .f-text svg{display:none}}
+@media(max-width:960px) and (min-width:861px), (max-width:770px){
+  .tx-layout{grid-template-columns:1fr;gap:13px}
+  .tx-panel{min-height:0}
+  .tx-tabs button{height:47px}
+  .tx-body{gap:11px}
+  .tx-foot{grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
+  .tx-foot>button{grid-column:2;grid-row:1/3;margin:0;padding:0 12px}
+  .tx-foot span{font-size:11px}
+  .tx-empty{min-height:70px}
+  .tx-bottom>span{min-width:80%}
+  .tx-bottom>div{margin:0 0 0 24px;flex-wrap:wrap}
+  .tx-view{height:clamp(360px,54dvh,480px)}
+  .tx-board{overscroll-behavior:contain}
+}
+@media(max-width:560px){
+  .tx-title{gap:4px 8px}.tx-name{font-size:14px}.tx-quick{gap:12px}
+  .tx-connect{padding:17px 19px}
+  .tx-emblem{display:none}
+  .tx-connect p{font-size:12px;margin:6px 0 11px}
+  #txGate{padding:10px}
+  .tx-caption{font-size:11px}
+  #txTools{inset:10px}
+  .tx-switch button,.tx-layer button{padding:0 9px;font-size:12px}
+  #txTip{max-width:calc(100% - 112px);font-size:11px;padding:7px 9px}
+  #txVersion .f-chip{font-size:11px;padding:4px 6px}
+}
+@media(max-height:755px) and (min-width:861px){.f-nav{gap:3px}.f-nav button{height:39px}.f-side{padding-top:19px}}
+/* 学生端定位卡片与实时位置 */
+.gs-card{width:100%;border:1px solid #0a714315;background:#ffffffba;color:#04694c;padding:11px 10px;border-radius:13px;gap:7px;text-align:left}
+.gs-card>span{display:grid;gap:3px;flex:auto;min-width:0}
+.gs-card b,.r-school .gs-card b{font-size:13px;font-weight:730}
+.gs-card strong{white-space:nowrap;font-size:12px}
+.gs-card small{font-size:11px;color:#576e67;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-map .gs-card,.race-config .gs-card{background:#e6f7ed;margin:12px 0}
+.gs-detail{display:grid;gap:13px}
+.gs-line{justify-content:space-between;gap:6px;font-size:13px}
+.gs-detail p{font-size:13px;line-height:1.65;color:#526a60}
+.gs-plan{position:relative;overflow:hidden;border-radius:14px;border:1px solid #d5e6dc}
+.gs-plan svg{display:block;width:100%;height:auto}
+.gs-plan small{position:absolute;right:10px;bottom:9px;color:#44675a;font-size:10px}
+.gs-state{gap:6px;border-radius:50px;background:#fff0da;color:#995210;padding:5px 10px;font-weight:690;white-space:nowrap}
+.gs-state i{width:7px;height:7px;background:currentColor;border-radius:100%}
+.gs-state.gs-in{color:#006443;background:#d4f6e2}
+.gs-state.gs-out,.gs-state.gs-off,.gs-state.gs-lost{color:#a53717;background:#ffe4d9}
+.gs-tests{background:#eef3ef;border-radius:12px;padding:4px;gap:5px}
+.gs-tests button{flex:1;font-size:13px;border-radius:9px;min-height:35px;color:#50675f}
+.gs-tests button.selected,.gs-tests button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #1f583a12;color:#056447;font-weight:690}
+.gs-rules{display:grid;gap:5px;padding:13px 14px;background:#f4f7f5;border-radius:12px;font-size:14px}
+.gs-rules span{font-size:12px;color:#48675c;line-height:1.6}
+#geoLive .gs-line{margin:6px 0 9px;color:#4d6b5e}
+#geoLive .gs-state{font-size:13px}
+#geoLive .gs-plan{max-width:420px;margin:auto}
+#geoLive .gs-plan small{font-size:10px}
+.live-run:has(#geoLive) .stop-pad{z-index:2}
+</style>
 </head>
 <body>
   <div id="app"><div style="min-height:72vh;display:grid;place-content:center;justify-items:center;gap:14px;color:#00885a;font-weight:700">
@@ -2763,10 +2912,167 @@ const Matching = (() => {
 if(typeof module!=='undefined')module.exports=Matching
 </script>
   <script>
+// assets/gcoord.js
+/* gcoord 1.0.7 | https://github.com/hujiulong/gcoord
+MIT License
+
+Copyright (c) 2018-present, Jiulong Hu
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/**
+ * @preserve
+ * gcoord 1.0.7, geographic coordinate library
+ * Copyright (c) 2025 Jiulong Hu <me@hujiulong.com>
+ */
+var gcoord=function(){"use strict";var r=function(){return r=Object.assign||function(r){for(var t,e=1,n=arguments.length;e<n;e++)for(var a in t=arguments[e])Object.prototype.hasOwnProperty.call(t,a)&&(r[a]=t[a]);return r},r.apply(this,arguments)};"function"==typeof SuppressedError&&SuppressedError;var t=Math.sin,e=Math.cos,n=Math.sqrt,a=Math.abs,o=Math.PI,i=6378245,u=.006693421622965823;function c(r,t){return r>=72.004&&r<=137.8347&&t>=.8293&&t<=55.8271}function f(r,c){var f,l,s,h=(s=300+(f=r-105)+2*(l=c-35)+.1*f*f+.1*f*l+.1*n(a(f)),s+=2*(20*t(6*f*o)+20*t(2*f*o))/3,(s+=2*(20*t(f*o)+40*t(f/3*o))/3)+2*(150*t(f/12*o)+300*t(f/30*o))/3),g=function(r,e){var i=2*r-100+3*e+.2*e*e+.1*r*e+.2*n(a(r));return i+=2*(20*t(6*r*o)+20*t(2*r*o))/3,i+=2*(20*t(e*o)+40*t(e/3*o))/3,i+2*(160*t(e/12*o)+320*t(e*o/30))/3}(r-105,c-35),M=c/180*o,v=t(M),p=n(v=1-u*v*v);return[h=180*h/(i/p*e(M)*o),g=180*g/(i*(1-u)/(v*p)*o)]}function l(r){var t=r[0],e=r[1];if(!c(t,e))return[t,e];var n=f(t,e);return[t+n[0],e+n[1]]}function s(r){var t=r[0],e=r[1];if(!c(t,e))return[t,e];for(var n=[t,e],o=n[0],i=n[1],u=l([o,i]),f=u[0]-t,s=u[1]-e;a(f)>1e-6||a(s)>1e-6;)f=(u=l([o-=f,i-=s]))[0]-t,s=u[1]-e;return[o,i]}var h=Math.sin,g=Math.cos,M=Math.atan2,v=Math.sqrt,p=3e3*Math.PI/180;function G(r){var t=r[0]-.0065,e=r[1]-.006,n=v(t*t+e*e)-2e-5*h(e*p),a=M(e,t)-3e-6*g(t*p);return[n*g(a),n*h(a)]}function d(r){var t=r[0],e=r[1],n=v(t*t+e*e)+2e-5*h(e*p),a=M(e,t)+3e-6*g(t*p);return[n*g(a)+.0065,n*h(a)+.006]}var S=180/Math.PI,y=Math.PI/180,P=6378137,b=20037508.342789244;function B(r){return[r[0]*S/P,(.5*Math.PI-2*Math.atan(Math.exp(-r[1]/P)))*S]}function C(r){var t=Math.abs(r[0])<=180?r[0]:r[0]-360*(r[0]<0?-1:1),e=[P*t*y,P*Math.log(Math.tan(.25*Math.PI+.5*r[1]*y))];return e[0]>b&&(e[0]=b),e[0]<-b&&(e[0]=-b),e[1]>b&&(e[1]=b),e[1]<-b&&(e[1]=-b),e}var D,E,m,w,I,W,k=Math.abs,J=[12890594.86,8362377.87,5591021,3481989.83,1678043.12,0],x=[75,60,45,30,15,0],L=[[1.410526172116255e-8,898305509648872e-20,-1.9939833816331,200.9824383106796,-187.2403703815547,91.6087516669843,-23.38765649603339,2.57121317296198,-.03801003308653,17337981.2],[-7.435856389565537e-9,8983055097726239e-21,-.78625201886289,96.32687599759846,-1.85204757529826,-59.36935905485877,47.40033549296737,-16.50741931063887,2.28786674699375,10260144.86],[-3.030883460898826e-8,898305509983578e-20,.30071316287616,59.74293618442277,7.357984074871,-25.38371002664745,13.45380521110908,-3.29883767235584,.32710905363475,6856817.37],[-1.981981304930552e-8,8983055099779535e-21,.03278182852591,40.31678527705744,.65659298677277,-4.44255534477492,.85341911805263,.12923347998204,-.04625736007561,4482777.06],[3.09191371068437e-9,8983055096812155e-21,6995724062e-14,23.10934304144901,-.00023663490511,-.6321817810242,-.00663494467273,.03430082397953,-.00466043876332,2555164.4],[2.890871144776878e-9,8983055095805407e-21,-3.068298e-8,7.47137025468032,-353937994e-14,-.02145144861037,-1234426596e-14,.00010322952773,-323890364e-14,826088.5]],j=[[-.0015702102444,111320.7020616939,0x60e374c3105a3,-0x24bb4115e2e164,0x5cc55543bb0ae8,-0x7ce070193f3784,0x5e7ca61ddf8150,-0x261a578d8b24d0,0x665d60f3742ca,82.5],[.0008277824516172526,111320.7020463578,647795574.6671607,-4082003173.641316,10774905663.51142,-15171875531.51559,12053065338.62167,-5124939663.577472,913311935.9512032,67.5],[.00337398766765,111320.7020202162,4481351.045890365,-23393751.19931662,79682215.47186455,-115964993.2797253,97236711.15602145,-43661946.33752821,8477230.501135234,52.5],[.00220636496208,111320.7020209128,51751.86112841131,3796837.749470245,992013.7397791013,-1221952.21711287,1340652.697009075,-620943.6990984312,144416.9293806241,37.5],[-.0003441963504368392,111320.7020576856,278.2353980772752,2485758.690035394,6070.750963243378,54821.18345352118,9540.606633304236,-2710.55326746645,1405.483844121726,22.5],[-.0003218135878613132,111320.7020701615,.00369383431289,823725.6402795718,.46104986909093,2351.343141331292,1.58060784298199,8.77738589078284,.37238884252424,7.45]];function q(r,t,e){var n=k(t)/e[9],a=e[0]+e[1]*k(r),o=e[2]+e[3]*n+e[4]*Math.pow(n,2)+e[5]*Math.pow(n,3)+e[6]*Math.pow(n,4)+e[7]*Math.pow(n,5)+e[8]*Math.pow(n,6);return[a*=r<0?-1:1,o*=t<0?-1:1]}function N(r){for(var t=r[0],e=r[1],n=[],a=0;a<x.length;a++)if(k(e)>x[a]){n=j[a];break}return q(t,e,n)}function O(r){for(var t=r[0],e=r[1],n=[],a=0;a<J.length;a++)if(k(e)>=J[a]){n=L[a];break}return q(t,e,n)}function T(r,t){if(!r)throw new Error(t)}function A(r){return!!r&&"[object Array]"===Object.prototype.toString.call(r)}function F(r){return!isNaN(Number(r))&&null!==r&&!A(r)}function R(){for(var r=[],t=0;t<arguments.length;t++)r[t]=arguments[t];var e=r.length-1;return function(){for(var t=[],n=0;n<arguments.length;n++)t[n]=arguments[n];for(var a=e,o=r[e].apply(null,t);a--;)o=r[a].call(null,o);return o}}function U(r,t,e){if(void 0===e&&(e=!1),null!==r)for(var n,a,o,i,u,c,f,l,s=0,h=0,g=r.type,M="FeatureCollection"===g,v="Feature"===g,p=M?r.features.length:1,G=0;G<p;G++){c=(l=!!(f=M?r.features[G].geometry:v?r.geometry:r)&&"GeometryCollection"===f.type)?f.geometries.length:1;for(var d=0;d<c;d++){var S=0,y=0;if(null!==(i=l?f.geometries[d]:f)){var P=i.type;switch(s=!e||"Polygon"!==P&&"MultiPolygon"!==P?0:1,P){case null:break;case"Point":if(!1===t(u=i.coordinates,h,G,S,y))return!1;h++,S++;break;case"LineString":case"MultiPoint":for(u=i.coordinates,n=0;n<u.length;n++){if(!1===t(u[n],h,G,S,y))return!1;h++,"MultiPoint"===P&&S++}"LineString"===P&&S++;break;case"Polygon":case"MultiLineString":for(u=i.coordinates,n=0;n<u.length;n++){for(a=0;a<u[n].length-s;a++){if(!1===t(u[n][a],h,G,S,y))return!1;h++}"MultiLineString"===P&&S++,"Polygon"===P&&y++}"Polygon"===P&&S++;break;case"MultiPolygon":for(u=i.coordinates,n=0;n<u.length;n++){for(y=0,a=0;a<u[n].length;a++){for(o=0;o<u[n][a].length-s;o++){if(!1===t(u[n][a][o],h,G,S,y))return!1;h++}y++}S++}break;case"GeometryCollection":for(n=0;n<i.geometries.length;n++)if(!1===U(i.geometries[n],t,e))return!1;break;default:throw new Error("Unknown Geometry Type")}}}}}!function(r){r.WGS84="WGS84",r.WGS1984="WGS84",r.EPSG4326="WGS84",r.GCJ02="GCJ02",r.AMap="GCJ02",r.BD09="BD09",r.BD09LL="BD09",r.Baidu="BD09",r.BMap="BD09",r.BD09MC="BD09MC",r.BD09Meter="BD09MC",r.EPSG3857="EPSG3857",r.EPSG900913="EPSG3857",r.EPSG102100="EPSG3857",r.WebMercator="EPSG3857",r.WM="EPSG3857"}(W||(W={}));var z={WGS84:{to:(D={},D[W.GCJ02]=l,D[W.BD09]=R(d,l),D[W.BD09MC]=R(N,d,l),D[W.EPSG3857]=C,D)},GCJ02:{to:(E={},E[W.WGS84]=s,E[W.BD09]=d,E[W.BD09MC]=R(N,d),E[W.EPSG3857]=R(C,s),E)},BD09:{to:(m={},m[W.WGS84]=R(s,G),m[W.GCJ02]=G,m[W.EPSG3857]=R(C,s,G),m[W.BD09MC]=N,m)},EPSG3857:{to:(w={},w[W.WGS84]=B,w[W.GCJ02]=R(l,B),w[W.BD09]=R(d,l,B),w[W.BD09MC]=R(N,d,l,B),w)},BD09MC:{to:(I={},I[W.WGS84]=R(s,G,O),I[W.GCJ02]=R(G,O),I[W.EPSG3857]=R(C,s,G,O),I[W.BD09]=O,I)}};var H=r(r({},W),{CRSTypes:W,transform:function(r,t,e){if(T(!!r,"The args[0] input coordinate is required"),T(!!t,"The args[1] original coordinate system is required"),T(!!e,"The args[2] target coordinate system is required"),t===e)return r;var n=z[t];T(!!n,"Invalid original coordinate system: ".concat(t));var a=n.to[e];T(!!a,"Invalid target coordinate system: ".concat(e));var o=typeof r;if(T("string"===o||"object"===o,"Invalid input coordinate type: ".concat(o)),"string"===o)try{r=JSON.parse(r)}catch(c){throw new Error("Invalid input coordinate: ".concat(r))}var i=!1;A(r)&&(T(r.length>=2,"Invalid input coordinate: ".concat(r)),T(F(r[0])&&F(r[1]),"Invalid input coordinate: ".concat(r)),r=r.map(Number),i=!0);var u=a;return i?u(r):(U(r,(function(r){var t;t=u(r),r[0]=t[0],r[1]=t[1]})),r)}});return H}();
+if(typeof module!=='undefined')module.exports=gcoord
+</script>
+  <script>
+// geo-fence.js
+// 教师端和学生端共用的坐标约定。地图点均为 [经度, 纬度]，只有浏览器原始定位使用 WGS84
+const GeoFence=(()=>{
+  const node=typeof module!=='undefined'
+  const convert=node?require('./assets/gcoord.js'):gcoord
+  const model=()=>node?require('./academy.js'):Academy
+  const track=[111.14454,37.58566],campus=[111.1474,37.58254]
+  const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=85
+  const round=p=>p.map(x=>+x.toFixed(7))
+  const isFence=f=>f?.kind==='polygon'&&f.crs==='GCJ-02'&&f.enabled===true&&Number.isSafeInteger(f.version)&&f.version>0&&Array.isArray(f.areas)&&!!f.areas.length
+  function toMap(p){
+    if(!point(p))throw Error('坐标无效')
+    return convert.transform(p,convert.WGS84,convert.GCJ02)
+  }
+  // 局部米制坐标用于边界相交、近边提醒和示意图。跑步测距由 Precision 单独使用 WGS84
+  function frame(center){
+    const lat=center[1]*Math.PI/180,w=1-.00669437999014*Math.sin(lat)**2
+    const sx=111319.490793*Math.cos(lat)/Math.sqrt(w),sy=111319.490793*.99330562000986/Math.pow(w,1.5)
+    return {xy:([x,y])=>[(x-center[0])*sx,(y-center[1])*sy],ll:([x,y])=>[x/sx+center[0],y/sy+center[1]]}
+  }
+  // 吕梁学院的定位参考，不是校方测绘数据，不自动发布
+  function ring(radius=46,straight=42.2){
+    const {ll}=frame(track),pts=[]
+    for(let s=0;s<2;s++)for(let k=0;k<=12;k++){
+      const a=(s+k/12)*Math.PI
+      pts.push(round(ll([Math.cos(a)*radius,Math.sin(a)*radius+(s?-straight:straight)])))
+    }
+    return pts
+  }
+  function size(pts){
+    if(!pts.length)return 0
+    const p=pts.map(frame(pts[0]).xy)
+    return Math.abs(p.reduce((n,[x,y],k)=>n+x*p[(k+1)%p.length][1]-y*p[(k+1)%p.length][0],0))/2
+  }
+  function limitTrack(pts){
+    const {xy}=frame(track)
+    return pts.every(p=>{
+      const [x,y]=xy(p)
+      return Math.hypot(x,Math.max(0,Math.abs(y)-42.2))<=55
+    })
+  }
+  function validate(shape,school,id){
+    const A=model(),h=shape.boundary,areas=shape.areas
+    if(!Array.isArray(h)||!Array.isArray(shape.fields)||!Array.isArray(areas)||shape.crs!=='GCJ-02'||!point(shape.center))throw Error('请检查腾讯地图坐标。')
+    if(shape.fields.length>60||areas.length>12)throw Error('每个校区最多标注 60 个场地、12 个跑区。')
+    if(school===A.pilotId&&(areas.length>1||areas.some(a=>a.name!=='塑胶田径场')))throw Error('吕梁学院每个校区仅可划定一个塑胶田径场。')
+    const list=[...h,...areas.flatMap(a=>a.pts),...shape.fields.map(f=>f.point)]
+    if(!list.every(point))throw Error('坐标超出范围，请检查经纬度顺序。')
+    const {xy}=frame(list[0]||shape.center)
+    if(list.some(p=>Math.hypot(...xy(p))>30000))throw Error('标记距离过远，请检查坐标或分校区绘制。')
+    const poly=pts=>{
+      const p=pts.map(xy)
+      if(!A.validPolygon(p)||p.some((a,i)=>{
+        const b=p[(i+1)%p.length],c=p[(i+2)%p.length]
+        return Math.abs((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))<1e-6&&(b[0]-a[0])*(c[0]-b[0])+(b[1]-a[1])*(c[1]-b[1])<0
+      }))throw Error('请标出 3 至 32 个不相交的顶点，边长至少 3 米，面积超过 400 平方米。')
+      return p
+    }
+    const bounds=h.length?poly(h):null
+    for(const a of areas){
+      const p=poly(a.pts)
+      if(school===A.pilotId&&id==='main'&&!limitTrack(a.pts))throw Error('试点只开放新校区塑胶田径场，请沿田径场外缘重新选点。')
+      if(bounds&&p.some((v,k)=>!A.contains(v,bounds)||A.portion(v,p[(k+1)%p.length],[bounds])<1-1e-7))throw Error('有效跑区超出校区边界，请检查所有边线。')
+    }
+    if(bounds&&shape.fields.some(f=>!A.contains(xy(f.point),bounds)))throw Error('有场地超出校区边界，请先移动场地或调整边界。')
+    return shape
+  }
+  function matches(r){
+    const f=r?.geo
+    if(!isFence(f)||f.school!==r.school||f.site!==r.map?.id)return false
+    try{
+      validate({boundary:[],fields:[],center:f.areas[0].pts[0],areas:f.areas,crs:f.crs},r.school,f.site)
+      return true
+    }catch{return false}
+  }
+  function distance(p,a,b){
+    const x=b[0]-a[0],y=b[1]-a[1]
+    const f=Math.min(1,Math.max(0,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1)))
+    return Math.hypot(p[0]-a[0]-x*f,p[1]-a[1]-y*f)
+  }
+  function tracker(f){
+    const A=model(),{xy}=frame(f.areas[0].pts[0])
+    const polygons=f.areas.map(a=>a.pts.map(xy))
+    function locate(p,error=0){
+      const pt=xy(p)
+      let margin=-Infinity,zone=''
+      for(let i=0;i<polygons.length;i++){
+        const poly=polygons[i],inside=A.contains(pt,poly)
+        const d=Math.min(...poly.map((a,k)=>distance(pt,a,poly[(k+1)%poly.length])))
+        const signed=inside?d:-d
+        if(signed>margin){margin=signed;zone=inside?f.areas[i].name:''}
+      }
+      return {state:error>0&&Math.abs(margin)<=error?'edge':margin>=0?'in':'out',zone,margin,point:p}
+    }
+    return {locate,portion:(a,b)=>A.portion(xy(a),xy(b),polygons)}
+  }
+  // 北向等比例投影，仅显示相对关系。图片和经纬度围栏互不反推
+  function fit(points,width,height,pad){
+    const {xy}=frame(points[0]||track),p=points.map(xy)
+    const ranges=[0,1].map(k=>{
+      const values=p.length?p.map(v=>v[k]):[0],min=Math.min(...values),max=Math.max(...values)
+      return {mid:(min+max)/2,size:Math.max(max-min,32)}
+    })
+    const scale=Math.min((width-2*pad)/ranges[0].size,(height-2*pad)/ranges[1].size)
+    const map=v=>{
+      const [x,y]=xy(v)
+      return [width/2+(x-ranges[0].mid)*scale,height/2-(y-ranges[1].mid)*scale]
+    }
+    return {map,scale}
+  }
+  function diagram(m){
+    const points=[...m.boundary,...m.areas.flatMap(a=>a.pts),...m.fields.map(f=>f.point)]
+    const width=1100,height=668,{map}=fit(points,width,height,82)
+    const boundary=m.boundary.length?m.boundary.map(map):[[0,0],[width,0],[width,height],[0,height]]
+    return {width,height,art:'gps-plan',edited:true,boundary,name:m.name,version:m.version,address:m.address,
+      fields:m.fields.map(f=>({...f,point:map(f.point)})),areas:m.areas.map(a=>({...a,pts:a.pts.map(map)}))}
+  }
+  const paper='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="668" viewBox="0 0 1100 668"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#eaf3ee"/><path fill="none" stroke="#b6d4c5" d="M40 0H0V40"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/><path fill="#356252" d="M1040 42l-13 38 13-9 13 9z"/><text x="1040" y="105" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#356252">N</text></svg>')
+  return {toMap,point,round,track,campus,frame,isFence,matches,limitTrack,ring,validate,size,tracker,fit,diagram,paper}
+})()
+if(typeof module!=='undefined')module.exports=GeoFence
+</script>
+  <script>
 // academy.js
 // 学生与教师共用当前浏览器的演示数据，各校按编号隔离
 const Academy=(()=>{
   const pilot=typeof module!=='undefined'?require('./luliang.js'):Luliang
+  const geo=typeof module!=='undefined'?require('./geo-fence.js'):GeoFence
   const key='shaonianpao.v1.', mem={}, schoolNames=['南川大学','星海理工大学','青禾大学',pilot.school.name]
   const schoolOrder=[pilot.id,0,1,2]
   let failed=false
@@ -2925,7 +3231,7 @@ const Academy=(()=>{
     return Math.abs(area)>800
   }
   function validate(r){
-    if(fixed(r)&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
+    if(fixed(r)&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo&&!geo.matches(r)))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
     if(r.school===pilot.id&&r.coverage!==100)throw Error('吕梁学院试点须全程在塑胶田径场内。')
     for(const [k,min,max] of [['min',100,20000],['fast',120,1200],['slow',120,1800],['start',0,1439],['end',0,1439],['coverage',1,100],['perDay',1,9],['quota',1,200]]){
       if(!Number.isInteger(r[k])||r[k]<min||r[k]>max)throw Error('请按提示范围填写数字，配速和时间要完整。')
@@ -2948,7 +3254,7 @@ const Academy=(()=>{
       ['距离',meters>=r.min,'至少 '+km(r.min)+' km'],
       ['配速',pace>=r.fast-1e-9&&pace<=r.slow+1e-9,mmss(r.fast)+' – '+mmss(r.slow)+'/km'],
       ['时段',start>=r.start&&end<=r.end,stamp(r.start)+' – '+stamp(r.end)],
-      ['区域',inRange&&(r.map?selected(r).length>0:!(r.school>=4)),limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
+      ['区域',inRange&&(r.map?selected(r).length>0||!run.simulated&&geo.isFence(r.geo):!(r.school>=4)),limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
       ['次数',(run.used||0)<r.perDay,'每日最多 '+r.perDay+' 次']
     ]
     if(!r.active)tests.unshift(['状态',false,'本校已暂停校园跑'])
@@ -2964,11 +3270,13 @@ const Academy=(()=>{
     if(known)return known
     const data={...run,used:forDay(s,run.number,run.date).length}
     if(data.rule?.map&&data.rule.school!==s.id)throw Error('地图与当前学校不一致。')
-    if(data.rule?.map?.custom&&!data.simulated)data.issue='校区地图尚未实测，仅计个人运动'
+    const polygon=!data.simulated&&geo.matches(data.rule)
+    if(data.rule?.map?.custom&&!data.simulated&&!polygon)data.issue='校区地图尚未实测，仅计个人运动'
+    if(!data.simulated&&data.rule?.geo?.kind==='polygon'&&!polygon)data.issue='定位跑区无效，仅计个人运动'
     if(s.id===pilot.id){
       if(data.rule?.school!==s.id)throw Error('校园跑标准与当前学校不一致。')
       validate(data.rule)
-      if(!data.simulated)data.issue='田径场边界尚未实测，仅计个人运动'
+      if(!data.simulated&&!polygon)data.issue='田径场边界尚未实测，仅计个人运动'
     }
     const assessment=grade(data.rule,data)
     const row={...data,pass:assessment.pass,reason:assessment.reason,status:assessment.pass?'queued':'done',created:at,due:at+1200,tries:0}
@@ -3006,6 +3314,7 @@ const CampusStore=(()=>{
   const A=server?require('./academy.js'):Academy
   const M=server?require('./matching.js'):Matching
   const L=server?require('./luliang.js'):Luliang
+  const G=server?require('./geo-fence.js'):GeoFence
   const profiles=new Map()
   const colors=['#05795a','#1464ae','#7b4db8','#ab5512']
   const clean=(v,label='名称',limit=24)=>{
@@ -3075,12 +3384,20 @@ const CampusStore=(()=>{
   }
   const site=(s,id)=>sites(s).find(x=>x.id===id)
   const choice=i=>A.read('site.'+i,'main')
+  // 学生端只读本校区启用的地图。未在卫星图标注场地时，保留原示意图场地供约球
+  function visible(s){
+    return sites(s).map(x=>{
+      const m=x.survey?.live
+      if(!m||!m.fields.length&&x.live)return x
+      return {...x,live:G.diagram(m)}
+    }).filter(x=>x.live)
+  }
   function current(s,id=choice(s.id)){
-    const live=sites(s).filter(x=>x.live)
+    const live=visible(s)
     return live.find(x=>x.id===id)||live[0]||null
   }
   function select(i,id){
-    if(!site(A.school(i),id)?.live)throw Error('该校区尚未发布，请先选择已开放的校区。')
+    if(!visible(A.school(i)).some(x=>x.id===id))throw Error('该校区尚未发布，请先选择已开放的校区。')
     A.write('site.'+i,id)
   }
   const title=x=>(x.draft||x.live).name
@@ -3153,12 +3470,64 @@ const CampusStore=(()=>{
     A.persist('school'+i,s)
     return x
   }
+  function survey(s,x){
+    return A.copy(x.survey?.draft||x.survey?.live||{crs:'GCJ-02',center:locked(s.id,x.id)?G.track:[105,35],
+      zoom:locked(s.id,x.id)?16:4,boundary:[],fields:[],areas:[]})
+  }
+  function saveSurvey(i,id,input,revision,action='draft'){
+    const s=A.school(i),list=sites(s),x=list.find(o=>o.id===id)
+    if(!x||revision!==(x.survey?.revision||0))throw Error('其他页面已更新卫星地图，请重新打开本校区。')
+    const state=x.survey||{revision:0,version:0,draft:null,live:null}
+    if(action==='discard')state.draft=null
+    else if(action==='pause'){
+      state.draft=state.draft||state.live
+      state.live=null
+    }else{
+      const m=A.copy(input),base=x.live||x.draft
+      m.name=base.name
+      m.address=base.address
+      const seen=new Set()
+      for(const f of m.fields){
+        f.name=clean(f.name,'场地名称',18)
+        f.meet=clean(f.meet,'集合地点',32)
+        const sport=M.sports[f.sport],tag=f.sport+norm(f.name)
+        if(!Number.isInteger(f.sport)||!sport||!f.formats?.length||!f.formats.every(n=>Number.isInteger(n)&&sport.formats[n]))throw Error('请至少选择一种适用的运动规格。')
+        if(seen.has(tag))throw Error('同类场地不能重名，请加上方位或编号。')
+        seen.add(tag)
+      }
+      for(const [k,a] of m.areas.entries()){
+        a.color=colors[k%colors.length]
+        a.name=clean(a.name,'有效区名称',18)
+        const tag='a'+norm(a.name)
+        if(seen.has(tag))throw Error('请用不同的名称区分跑区。')
+        seen.add(tag)
+      }
+      G.validate(m,i,id)
+      if(action==='publish'){
+        if(!m.areas.length&&!m.fields.length)throw Error('请先标注运动场地或划定有效跑区。')
+        m.version=++state.version
+        m.published=A.day()
+        state.live=m
+        state.draft=null
+      }else state.draft=m
+    }
+    state.revision++
+    x.survey=state
+    s.sites=list
+    if(!A.persist('school'+i,s))throw Error('浏览器已禁止本地存储，请允许后重试。')
+    return x
+  }
   function ruleFor(s,id=choice(s.id)){
-    const r=A.copy(s.rule),x=site(s,id),m=x?.live
+    const r=A.copy(s.rule),x=site(s,id),live=x?.survey?.live
+    const m=live?.areas.length&&!x?.live?.areas.length?G.diagram(live):x?.live||(live?G.diagram(live):null)
     r.map={id,name:m?.name||'未发布校区',version:m?.version||0,width:m?.width||1100,height:m?.height||668,art:m?.art||'map',
       custom:!m||!!m.edited&&!locked(s.id,id),ready:!!m?.areas.length}
     r.areas=m?A.copy(m.areas):[]
     if(r.map.custom){r.geo=null;r.custom=[];r.zones=[]}
+    if(live?.areas.length){
+      r.geo={kind:'polygon',crs:'GCJ-02',school:s.id,site:id,version:live.version,enabled:true,areas:A.copy(live.areas)}
+      if(!G.matches(r))r.geo=null
+    }else if(x?.survey?.version)r.geo=null
     return r
   }
   function studentSchool(i){
@@ -3169,6 +3538,7 @@ const CampusStore=(()=>{
     return (x?.live?.fields||[]).filter(f=>f.open&&f.sport===sport&&f.formats.includes(format))
   }
   function image(m){
+    if(m.art==='gps-plan')return G.paper
     if(['map','llu-map','park'].includes(m.art))return img(m.art)
     const src=A.read('art.'+m.art,'')
     return /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(src)?src:''
@@ -3221,7 +3591,7 @@ const CampusStore=(()=>{
   }
   syncCatalog()
   if(!server)window.addEventListener('storage',e=>{if(e.key==='shaonianpao.v1.teachers')syncCatalog()})
-  return {syncCatalog,profile,checkApplication,approve,clean,locked,sites,site,current,choice,select,title,append,save,validateMap,available,blank,frame,exampleFields,colors,ruleFor,studentSchool,image,trials}
+  return {syncCatalog,profile,checkApplication,approve,clean,locked,sites,site,visible,current,choice,select,title,append,save,validateMap,available,blank,frame,exampleFields,colors,ruleFor,studentSchool,image,trials,survey,saveSurvey}
 })()
 if(typeof module!=='undefined')module.exports=CampusStore
 </script>
@@ -3431,6 +3801,7 @@ const Kitten=(()=>{
 // precision.js
 // 浏览器 GPS 采样。绝对坐标仅在跟踪器闭包使用，导出相对点和每段的有效区域长度
 const Precision=(()=>{
+  const G=typeof module!=='undefined'?require('./geo-fence.js'):GeoFence
   const rad=Math.PI/180,a=6378137,e2=0.00669437999014
   function vector(o,p){
     const mid=(o.lat+p.lat)*rad/2,w=1-e2*Math.sin(mid)**2
@@ -3447,6 +3818,7 @@ const Precision=(()=>{
     return Math.max(0,Math.min(1,hi)-Math.max(0,lo))
   }
   function gps(fence){
+    const zone=G.isFence(fence)?G.tracker(fence):null
     let origin=null,prev=null,last=null,lastTime=-Infinity,raw=[],valid=0
     function reset(){prev=null;last=null;raw=[]}
     function point(pos,ageMs=0){
@@ -3454,6 +3826,7 @@ const Precision=(()=>{
       if(!c||![c.latitude,c.longitude,c.accuracy,t,ageMs].every(Number.isFinite)||Math.abs(c.latitude)>90||Math.abs(c.longitude)>180||
         c.accuracy<=0||c.accuracy>12||ageMs>8000||ageMs< -2000)return {status:'weak',distance:0}
       if(t<=lastTime)return {status:'ignore',distance:0}
+      if(zone&&Math.abs(c.latitude)>85)return {status:'weak',distance:0}
       const r={lat:c.latitude,lon:c.longitude,t,acc:c.accuracy}
       const gap=!!last&&t-last.t>12000
       if(gap)reset()
@@ -3464,9 +3837,12 @@ const Precision=(()=>{
         if(d>8.7*s+Math.min(4,r.acc*.5))return {status:'jump',distance:0}
       }
       if(!origin)origin=r
+      const at=v=>G.toMap([v.lon,v.lat])
+      // 接受的原始点即时提示位置。平滑后的分段再裁剪里程，避免跨越场外时按整段计入
+      const area=zone?zone.locate(at(r),c.accuracy):null
       const result=(v,status,distance=0,inside=0)=>{
         const q=vector(origin,v)
-        return {x:q.x,y:q.y,status,distance,inside,gap,valid}
+        return {x:q.x,y:q.y,status,distance,inside,gap,valid,...(area?{area,trackPoint:at(v)}:{})}
       }
       prev=r;lastTime=t
       // 误差较大的点适当延长平滑窗口，避免在弯道累计过多锯齿
@@ -3492,9 +3868,9 @@ const Precision=(()=>{
       if(seg.d<limit||(quiet&&seg.d<limit*1.7)){
         // 正常连续的静止采样也会刷新时间，不将静止误判为断线
         last.t=t
-        return {status:'still',distance:0}
+        return {status:'still',distance:0,...(area?{area}:{})}
       }
-      const inside=fence?circlePart(vector(fence,last),vector(fence,v),fence.radius)*seg.d:0
+      const inside=zone?zone.portion(at(last),at(v))*seg.d:fence?circlePart(vector(fence,last),vector(fence,v),fence.radius)*seg.d:0
       valid+=inside;last=v
       return result(v,'ok',seg.d,inside)
     }
@@ -4378,10 +4754,11 @@ const Running=(()=>{
     if(draft())return live()
     const d=new Date(now())
     const r=account().active={
-      id:'r'+d.getTime(),date:dateKey(d),start:dateTime(d),mode,unit:mode===0?lapSize:mode===1?1000:0,
+      id:'r'+d.getTime()+'-'+Math.random().toString(36).slice(2,10),date:dateKey(d),start:dateTime(d),mode,unit:mode===0?lapSize:mode===1?1000:0,
       meters:0,used:0,since:d.getTime(),marks:[],points:[],partial:false,inside:0,campus:Race.snapshot()
     }
     reader=Precision.gps(r.campus.rule.geo)
+    MapStudent.begin(r)
     currentPace=''
     gpsText='正在获取定位…'
     persist();live()
@@ -4395,6 +4772,7 @@ const Running=(()=>{
   function checkSignal(r){
     if(r.mode!==1||r.since==null||!r.fixAt||now()-r.fixAt<=12000)return
     r.partial=true
+    MapStudent.signal(r,'lost')
     gpsText='定位已中断，等待恢复。断点不补算里程'
     currentPace=''
   }
@@ -4403,11 +4781,13 @@ const Running=(()=>{
     if(!r||r.mode!==1||r.since==null)return
     stopWatch()
     if(!reader)reader=Precision.gps(r.campus?.rule.geo)
+    MapStudent.signal(r,'wait')
     gpsText='定位中，已开始计时'
     r.fixAt=now()
     const mark=generation
     if(!window.isSecureContext||!navigator.geolocation){
       gpsText='当前环境不支持定位，结束时可补录里程'
+      MapStudent.signal(r,'off')
       r.partial=true;paint();return
     }
     let sampleTime=elapsed(r,now())
@@ -4417,11 +4797,13 @@ const Running=(()=>{
       const fix=reader.point(pos,now()-pos.timestamp)
       if(fix.status==='ignore')return
       if(fix.status==='weak'||fix.status==='jump'){
+        MapStudent.signal(r,'weak')
         gpsText=pos.coords.accuracy>12?'定位误差超过 12 米，等信号稳定后再测距':'信号不稳，已忽略异常点'
         currentPace='';paint();return
       }
       checkSignal(r)
       r.fixAt=now()
+      MapStudent.fix(r,fix)
       if(fix.status==='still'){
         gpsText='定位正常 · 正在确认位移'
         currentPace='';paint();return
@@ -4444,6 +4826,7 @@ const Running=(()=>{
       if(mark!==generation||r.since==null||r!==draft())return
       gpsText=e.code===1?'未授权定位，结束时可补录里程':'暂未获取位置，正在重试'
       if(e.code===1)stopWatch()
+      MapStudent.signal(r,e.code===1?'off':'lost')
       r.partial=true;currentPace='';paint()
     }
     try{geoWatch=navigator.geolocation.watchPosition(onPosition,onError,{enableHighAccuracy:true,maximumAge:0,timeout:16000})}
@@ -4523,9 +4906,10 @@ const Running=(()=>{
     if(r.mode===1){
       const gps=$('#runGPS')
       if(force||plotSize!==r.points.length){
-        gps.innerHTML='<p id="fixText"></p>'+pathPlot(r.points)
+        gps.innerHTML='<p id="fixText"></p>'+(GeoFence.isFence(r.campus?.rule.geo)?'<div id="geoLive"></div>':pathPlot(r.points))
         plotSize=r.points.length
       }
+      MapStudent.paint(r,pathPlot)
       $('#fixText').textContent=r.since==null?'已暂停，定位已关闭':gpsText+(currentPace&&now()-lastGeo<12000?' · 当前 '+currentPace+'/km':'')
     }
     if(now()-savedAt>4000){savedAt=now();persist()}
@@ -4569,7 +4953,7 @@ const Running=(()=>{
     modal('放弃这次跑步？',`<p>本次未保存的时间和里程会被清空，之前的记录不受影响。</p><div class="actions">${act('close','保留记录','secondary')+act('rDrop','确认放弃','end-run')}</div>`)
   }
   function clear(){
-    stopWatch();clearInterval(interval);reader=null;account().active=null
+    stopWatch();clearInterval(interval);reader=null;MapStudent.clear();account().active=null
     persist()
   }
   // 记录表单和历史页
@@ -4732,6 +5116,7 @@ const Running=(()=>{
   Object.assign(actions,{
     rMode:i=>{if(!draft()){mode=i;refresh()}},rLength:n=>{if(!draft()){lapSize=n;refresh()}},
     rStart:start,rOpen:live,rLap:lap,rUndo:undo,rFold:()=>{pause();go(5)},rPause:()=>{pause();live()},
+    geoStart:()=>{if(!draft())mode=1;start()},
     rResume:resume,rEnd:finish,rDiscard:discard,rDrop:()=>{clear();go(5)},
     runHistory:history,rRange:i=>{range=i;history()},rDetails:details,rManual:()=>{mood='';form(true)},
     rSave:saveRecord,rMood:i=>{
@@ -5230,7 +5615,7 @@ resetPage()
 // 双视角演示。两边各自操作，用正式演示的同一匹配函数，独立于个人进度。
 let demoSides=[], demoId=4
 function dualPlaces(p){
-  const list=CampusStore.sites(Academy.school(p.school)).filter(x=>x.live)
+  const list=CampusStore.visible(Academy.school(p.school))
   if(list.length===1&&!list[0].live.edited)return null
   return list.flatMap(x=>CampusStore.available(x,p.sport,p.format).map(f=>({
     key:p.school+'/'+x.id+'/'+f.id,title:x.live.name+' · '+f.name,meet:f.meet
@@ -5485,7 +5870,7 @@ const Race=(()=>{
     return `<section class="r-card r-school">
       <div class="line"><h2>${icon('Flag',18)}校园跑${isLlu()?' · 试点演示':''}</h2>${act('raceLog','记录'+icon('ChevronRight',14),'link push')}</div>
       <div class="line"><div><b>${!A.bound(s)?'未绑定学籍':!r.active?'本校暂停考核':label(r)}</b><p>学期 ${m.times} / ${r.quota} 次 · ${m.pending?m.pending+' 条待同步':A.selected(r).map(x=>x.name).join('、')}</p></div>
-      ${act('raceSetup',saved?'继续试跑':'模拟试跑','primary push')}</div></section>`
+      ${act('raceSetup',saved?'继续试跑':'模拟试跑','primary push')}</div>${MapStudent.card(r)}</section>`
   }
   function setup(){
     const s=data(),r=s.rule,b=A.bound(s),saved=A.read(activeKey(),null)
@@ -5503,7 +5888,7 @@ const Race=(()=>{
        <p>${r.active?label(r):'暂停考核 · 仅计个人'}<br>${A.stamp(r.start)} – ${A.stamp(r.end)}　每天最多 ${r.perDay} 次</p>
        <p>${isLlu()?'<strong>仅限塑胶田径场 · 须全程在场内</strong>':A.selected(r).map(z=>z.name).join('、')+' · 范围内至少 '+r.coverage+'%'}</p>
        ${b?act('bind',icon('UserRoundCheck',15)+esc(b.group)+' · 已绑定','link'):act('bind',icon('School',15)+'未绑定学籍，去绑定','link')}</div>
-       ${saved?`<div class="race-resume"><b>有一次未完成的试跑</b><p>${saved.rule.map?esc(saved.rule.map.name)+' · 地图 V'+saved.rule.map.version+' · ':''}${saved.name} · ${A.km(saved.meters)} 公里</p><div class="actions">${act('raceDiscard','放弃','secondary')+act('raceResume','继续试跑','primary')}</div></div>`:
+       ${MapStudent.card(r)}${saved?`<div class="race-resume"><b>有一次未完成的试跑</b><p>${saved.rule.map?esc(saved.rule.map.name)+' · 地图 V'+saved.rule.map.version+' · ':''}${saved.name} · ${A.km(saved.meters)} 公里</p><div class="actions">${act('raceDiscard','放弃','secondary')+act('raceResume','继续试跑','primary')}</div></div>`:
        `<div class="line"><h3>${isLlu()?'试跑场景':'选择路线'}</h3><small class="push">${isLlu()&&r0!==1?'含场外路段，整次仅计个人':'绿色阴影为有效区域'}</small></div>
         ${r.map.custom&&r.areas.length>1?`<div class="cs-tabs">${r.areas.map((a,j)=>act('raceTrack:'+(8+j*3),esc(a.name),selected(j===idx),pressed(j===idx))).join('')}</div>`:''}
         <div class="race-route">${makeMap(r,r0)}</div>
@@ -5692,7 +6077,7 @@ const Race=(()=>{
     receipt=id
     viewer(`${top('校园跑明细','raceLog',tag(r.pass))}
       <div class="r-card race-detail" data-status="${r.status}" id="runReceipt"><div class="line"><h2>${esc(r.name)}</h2><small class="push">${r.simulated?'模拟跑':'实跑'} · ${status(r)}</small></div>
-       <p>${r.date}　${A.stamp(r.start)}　标准 V${r.rule.version}${r.rule.map?' · '+esc(r.rule.map.name)+' 地图 V'+r.rule.map.version:''}</p>
+       <p>${r.date}　${A.stamp(r.start)}　标准 V${r.rule.version}${r.rule.map?' · '+esc(r.rule.map.name)+(!r.simulated&&GeoFence.isFence(r.rule.geo)?' GPS V'+r.rule.geo.version:' 地图 V'+r.rule.map.version):''}</p>
       <div class="grade-money"><div><b>${A.km(r.meters)}</b><small>个人运动 / km</small></div><div><b>${A.km(r.pass?r.meters:0)}</b><small>校园跑 / km</small></div></div>
       <p class="reason">${esc(r.reason)}</p>
       ${r.simulated?makeMap(r.rule,r.route,true)+`<div class="replay-box"><div class="line">拖动回看模拟路线<b class="push" id="trialScrubText"></b></div>
@@ -5730,13 +6115,13 @@ const Race=(()=>{
   }
   function reading(r,ms,edit=false){
     const c=r.campus||snapshot(),rule=c.rule
-    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
+    const issue=r.mode!==1?'手动或室内跑仅计个人':edit?'修改里程仅计个人':GeoFence.isFence(rule.geo)?MapStudent.issue(r,rule):isLlu(rule.school)?'田径场边界尚未实测，仅计个人运动':!rule.geo?'本校未配置实地定位围栏':r.partial?'定位存在中断，待核验':!r.meters?'等待有效位移':''
     const wall=Math.max(ms,(c.stopped??Date.now())-c.began)/1000
     return {id:r.id,number:c.number,rule,date:c.date||r.date,start:c.start??A.minutes(r.start),used:c.used,seconds:ms/1000,wall,inside:r.inside||0,meters:r.meters,issue,name:'户外定位跑',simulated:false}
   }
   function gpsLive(r,ms){
     const row=reading(r,ms),v=A.grade(row.rule,row)
-    if($('#gpsBadge'))$('#gpsBadge').innerHTML=tag(v.pass,row.issue?(r.mode===1&&row.rule.geo?'待核验':'仅个人'):v.pass?'校园跑达标':'未达标')
+    if($('#gpsBadge'))$('#gpsBadge').innerHTML=tag(v.pass,row.issue?(r.mode===1&&row.rule.geo&&!r.exited?'待核验':'仅个人'):v.pass?'校园跑达标':'未达标')
     if($('#gpsGrade'))$('#gpsGrade').textContent=row.issue||v.reason
   }
   function record(r,raw){
@@ -5785,11 +6170,11 @@ const Student=(()=>{
   }
   function campusTile(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number),count=me?A.forDay(s,me.number,A.day()).length:0
-    const active=CampusStudent.current()
-    return act('raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
-     <b>${!active?'地图待发布':!active.live.areas.length?'跑区待发布':!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
+    const active=CampusStudent.current(),gps=GeoFence.isFence(CampusStore.studentSchool(schoolId).rule.geo)
+    return act(gps?'geoInspect':'raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
+     <b>${!active?'地图待发布':!gps&&!active.live.areas.length?'跑区待发布':!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
     <em>${me?'本学期 '+v.times+' / '+s.rule.quota+' 次':'按教师名册绑定学籍'}</em>
-    <span>体验试跑 ${icon('ArrowRight',14)}</span></div>
+    <span>${gps?'GPS 跑区':'体验试跑'} ${icon('ArrowRight',14)}</span></div>
     <svg class="y-lanes" viewBox="0 0 115 128" fill="none"><g transform="rotate(32 65 70)">${[0,1,2,3,4,5].map(i=>`<rect x="${15+i*7}" y="${6+i*7}" width="${94-i*14}" height="${180-i*14}" rx="${47-i*7}" stroke="currentColor" stroke-width="2"/>`).join('')}</g></svg>`,'y-tile y-campus')
   }
   function extras(){
@@ -5854,7 +6239,7 @@ const Student=(()=>{
       if(!sheet.open)toast('请先保存、暂停并收起或结束本次运动')
       return
     }
-    const allowed={guide:()=>isLlu()&&!CampusStudent.managed()?CampusGuide.open():CampusStudent.map(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
+    const allowed={gps:()=>{go(5);MapStudent.inspect()},'nav:5':()=>go(5),guide:()=>isLlu()&&!CampusStudent.managed()?CampusGuide.open():CampusStudent.map(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
     if(Object.hasOwn(allowed,code))allowed[code]()
   }
   function start(){
@@ -5873,11 +6258,12 @@ const Student=(()=>{
     setInterval(sync,1400)
     addEventListener('storage',e=>{
       if(e.key==='shaonianpao.v1.school'+schoolId||e.key==='shaonianpao.v1.site.'+schoolId){
-        if(activeSocial!==socialKey())return location.reload()
         if($('#simStage')||$('#runMain'))return
+        if(activeSocial!==socialKey())return location.reload()
         if(!sheet.open&&$('.mast'))refresh()
         if(sheet.classList.contains('race-setup')&&sheet.open)Race.setup()
         if(sheet.classList.contains('cs-map')&&sheet.open)CampusStudent.map()
+        if(sheet.classList.contains('gs-sheet')&&sheet.open)MapStudent.inspect()
         Race.updateReceipt()
       }
     })
@@ -6064,9 +6450,10 @@ const Faculty=(()=>{
   const A=Academy,W=Workbook
   const sections=[
    ['总览','House','教学总览'],['students','UsersRound','学生名册'],['standards','SlidersHorizontal','校园跑标准'],['region','MapPinned','有效跑步区域'],['results','FileDown','成绩与导出'],['queue','Activity','上传队列'],
-   ['school','School','学校入驻'],['campus','Map','校园地图管理']
+   ['school','School','学校入驻'],['campus','Map','校园地图管理'],['satellite','Radar','卫星地图标注']
   ]
   const sessionKey='shaonianpao.demo.facultySession'
+  const startTab=()=>new URLSearchParams(location.search).get('map')==='1'?8:0
   let staff=null,side=schoolId,tab=0,mode='in',pendingId='',draftRows=null,form=null,region=null
   let filter={dept:'',group:'',flag:'',q:'',page:0},drag=false,plotting=false
   let sample=0,stressTimer=0,stress=null,lastRevision=0
@@ -6148,7 +6535,7 @@ const Faculty=(()=>{
   function enter(u){
     side=u.school;staff={id:u.id,name:u.name,school:u.school,guest:!!u.guest}
     try{sessionStorage.setItem(sessionKey,JSON.stringify(staff))}catch{}
-    navigate(0)
+    navigate(startTab())
   }
   function approve(){
     const items=people(),u=items.find(x=>x.id===pendingId)
@@ -6158,7 +6545,7 @@ const Faculty=(()=>{
     toast('模拟审核通过，请使用刚注册的账号登录')
   }
   function signOut(){
-    staff=null;mode='in';clearInterval(stressTimer);stress=null;dismiss()
+    MapTeacher.reset();staff=null;mode='in';clearInterval(stressTimer);stress=null;dismiss()
     try{sessionStorage.removeItem(sessionKey)}catch{}
     auth()
   }
@@ -6166,7 +6553,7 @@ const Faculty=(()=>{
     if(staff)try{
       localStorage.setItem(schoolKey,String(side))
       const x=CampusAdmin.selected(data())
-      if(x.live)CampusStore.select(side,x.id)
+      if(x.live||x.survey?.live)CampusStore.select(side,x.id)
     }catch{}
     window.location.hash=route
   }
@@ -6181,7 +6568,7 @@ const Faculty=(()=>{
   function render(){
     const s=data()
     const date=A.day().split('-')
-    const links=[0,6,7,1,2,3,4,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
+    const links=[0,6,7,8,1,2,3,4,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
     $('#app').innerHTML=`<div class="f-shell">
      <aside class="f-side"><div class="f-sidehead">${logo()}<small>教师工作台</small></div>
       <div class="f-section">教学管理</div><div class="f-nav">${links}</div>
@@ -6204,6 +6591,7 @@ const Faculty=(()=>{
   function pageBody(){
     const s=data()
     const x=CampusAdmin.selected(s)
+    if(tab===8)return MapTeacher.render(s,x)
     const manager=tab===7||tab===3&&(x.id!=='main'||!x.live||x.live.edited&&!isLlu(side))
     $('#fMain').innerHTML=manager?CampusAdmin.editor(s,tab===3):tab===6?CampusAdmin.schools(s):([dashboard,roster,standards,regionPage,results,queue])[tab](s)
     if(manager)CampusAdmin.fit()
@@ -6428,7 +6816,7 @@ const Faculty=(()=>{
     try{saveRule(r)}catch(e){$('#ruleMessage').textContent=e.message}
   }
   function regionPage(s){
-    if(isLlu(side))return heading('吕梁学院新校区只启用塑胶田径场，绿色边界沿跑道外缘绘制。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn f-primary'))+
+    if(isLlu(side))return heading('吕梁学院新校区只启用塑胶田径场，绿色边界沿跑道外缘绘制。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn')+btn('tab:8',icon('Radar',16)+'卫星地图标注','f-btn f-primary'))+
       `<div class="f-config llu-region"><section class="f-panel">
         <div class="f-line"><h2>新校区示意图</h2><small class="push">上北下南 · 非导航</small></div>
         ${CampusGuide.campusMap(true)}</section>
@@ -6437,12 +6825,12 @@ const Faculty=(()=>{
           ${zoneMap(s.rule)}
           <p>整次运动须在塑胶田径场范围内。中途离场再返回、东区步道或在校内其他区域运动，都只记录个人运动量。</p>
           ${btn('tab:2','查看距离和配速标准','f-btn f-primary f-wide')}</section>
-          <section class="f-panel"><h2>实地边界待核验</h2><p>本图仅用于模拟试跑。尚未实测场地边界，真实 GPS 跑步只计个人。本校不套用圆形围栏或全校范围。</p>
+          <section class="f-panel"><h2>GPS 跑区 · ${GeoFence.isFence(CampusStore.ruleFor(s,'main').geo)?'本机已启用':'待标注'}</h2><p>本图仅用于模拟试跑。卫星地图上的跑区单独启用，未经实地核验，仅可用于本机测试。</p>
           ${btn('trial','切到学生端试跑'+icon('ArrowRight',15),'f-btn f-wide')}</section>
         </div></div>`
     if(!region)region=A.copy(s.rule)
     const r=region
-    return heading('选择预设区域或点按地图绘制多边形。发布新版校区地图后，在地图管理中编辑跑区。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn f-primary'))+
+    return heading('选择预设区域或点按地图绘制多边形。发布新版校区地图后，在地图管理中编辑跑区。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn')+btn('tab:8',icon('Radar',16)+'卫星地图标注','f-btn f-primary'))+
      `<div class="f-config f-region">
       <div class="f-stack"><section class="f-panel">
        <div class="f-line"><h2>校园示意图</h2><small class="push">模拟坐标 · 不用于导航</small></div>
@@ -6575,7 +6963,7 @@ const Faculty=(()=>{
       if(user?.guest===true)staff={guest:true,name:'陈',school:schoolId>=4?Luliang.id:schoolId,id:'guest'}
       else if(user)staff=people().find(t=>t.id===user.id&&t.approved)
     }catch{}
-    if(staff){side=staff.school;A.sync(side);navigate(0)}
+    if(staff){side=staff.school;A.sync(side);navigate(startTab())}
     else auth()
     document.addEventListener('click',e=>{
       const canvas=e.target.closest('#zoneCanvas')
@@ -6733,7 +7121,7 @@ const CampusView=(()=>{
   const xy=(m,p)=>`left:${100*p[0]/m.width}%;top:${100*p[1]/m.height}%`
   const pts=points=>points.map(p=>p.join(',')).join(' ')
   const shape=(p,c,attr='')=>`<polygon points="${pts(p)}" stroke="${c}" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${attr}/>`
-  const artName=m=>m.art==='llu-map'?'新校区示意图':m.art==='park'||m.art==='map'?'通用示意图':'本机上传底图'
+  const artName=m=>m.art==='gps-plan'?'GPS 相对位置图':m.art==='llu-map'?'新校区示意图':m.art==='park'||m.art==='map'?'通用示意图':'本机上传底图'
   function plane(m,{mode='',focus='',edit='',points=[],probe=null,pins=true,tags=false,exclude='',student=false}={}){
     const ring=m.boundary||[]
     const attr=student?'data-act="cmField:':'data-cm="pick:'
@@ -6768,13 +7156,13 @@ const CampusStudent=(()=>{
   const A=Academy,C=CampusStore,V=CampusView
   const current=(i=schoolId)=>C.current(A.school(i))
   const managed=()=>{const x=current();return !x||!!x.live.edited}
-  const count=i=>C.sites(A.school(i)).filter(x=>x.live).length
+  const count=i=>C.visible(A.school(i)).length
   const schoolText=i=>{
     const x=current(i)
     return !x?'校区地图待发布':count(i)>1?count(i)+' 个校区 · '+x.live.name:C.locked(i,x.id)?'新校区 · 试点演示':x.live.edited?x.live.name+' · 已开放':i===schoolId?'当前学校':schools[i].grounds.join(' / ')
   }
   function tabs(){
-    const list=C.sites(A.school(schoolId)).filter(x=>x.live)
+    const list=C.visible(A.school(schoolId))
     return list.length<2?'':`<h3 class="cs-title">切换校区</h3><div class="cs-tabs">${list.map(x=>act('cmSite:'+x.id,esc(x.live.name),selected(x.id===current()?.id),pressed(x.id===current()?.id))).join('')}</div>`
   }
   function choose(id){
@@ -6805,7 +7193,7 @@ const CampusStudent=(()=>{
       <div class="cs-art">${V.plane(m,{student:true,focus})}</div>${V.legend()}
       ${chosen?`<div class="cs-picked"><b>${esc(chosen.name)}</b>${act('cmMeet:'+chosen.id,'约'+sports[chosen.sport].name+icon('ArrowRight',15),'link')}</div>`:''}
       <div class="cs-run"><div><b>校园跑有效区域</b><small>${esc(m.areas.map(a=>a.name).join('、')||'尚未划定，暂只计个人运动')}</small></div>${m.areas.length?act('raceSetup','体验试跑','secondary'):act('nav:5','个人跑步','secondary')}</div>
-      <div class="cs-fields">${rows}</div>
+      ${MapStudent.card(C.studentSchool(schoolId).rule)}<div class="cs-fields">${rows}</div>
       <p class="fine">${V.artName(m)} · V${m.version}。仅用于模拟试跑，未经实测，不能用于导航。场地用于约运动，确认成局后才显示集合点。</p>
       ${isLlu()?act('lluGuide','吕院校园指南','link wide'):''}`,'cs-map')
     if(previous)sheet.scrollTop=previous
@@ -6900,16 +7288,17 @@ const CampusAdmin=(()=>{
   const selected=s=>{
     let id
     try{id=sessionStorage.getItem('sp.faculty.site.'+s.id)}catch{}
-    return C.site(s,id)||C.current(s)||C.sites(s)[0]
+    const list=C.sites(s),published=list.filter(x=>x.live||x.survey?.live)
+    return list.find(x=>x.id===id)||published.find(x=>x.id===C.choice(s.id))||published[0]||list[0]
   }
-  function select(id){
+  function select(id,tab){
     if(!C.site(A.school(ctx.side()),id))throw Error('找不到该校区。')
     try{sessionStorage.setItem('sp.faculty.site.'+ctx.side(),id)}catch{}
-    ctx.navigate(7)
+    ctx.navigate(tab||(ctx.tab()===8?8:7))
   }
   function switcher(s){
     const cur=selected(s)
-    return `<select class="cm-switch" aria-label="管理校区" data-cm-select>${C.sites(s).map(x=>`<option value="${x.id}" ${cur.id===x.id?'selected':''}>${esc(C.title(x))}${x.live?'':' · 未发布'}</option>`).join('')}<option value="add">＋ 新增校区</option></select>`
+    return `<select class="cm-switch" aria-label="管理校区" data-cm-select>${C.sites(s).map(x=>`<option value="${x.id}" ${cur.id===x.id?'selected':''}>${esc(C.title(x))}${x.survey?.live?' · GPS V'+x.survey.live.version:x.live?'':' · 未发布'}</option>`).join('')}<option value="add">＋ 新增校区</option></select>`
   }
   function issue(err){
     const slot=sheet.open?sheet.querySelector('.cm-error'):$('#cmInspector .cm-error')
@@ -6978,24 +7367,24 @@ const CampusAdmin=(()=>{
     const u=C.approve(pending)
     pending=reviewing=''
     ctx.enter(u)
-    ctx.navigate(7)
+    ctx.navigate(ctx.tab()===8?8:7)
     toast('已入驻 '+u.institution.name+'，开始配置首个校区')
   }
   function schools(s){
-    const list=C.sites(s),profile=C.profile(s.id),cur=selected(s)
+    const list=C.sites(s),shown=C.visible(s),profile=C.profile(s.id),cur=selected(s)
     return ctx.heading('管理当前学校的校区与地图。新学校通过模拟审核后会创建独立的空名册。',btn('apply',icon('School',16)+'申请学校入驻')+primary('new','新增校区','Plus'))+
     `<section class="f-panel cm-school">
        <div class="cm-school-title"><span>${icon('School',29)}</span><div><h2>${esc(s.name)}${ctx.chip(profile?'入驻已通过':'示例学校')}</h2><p>${esc(profile?.dept||'校级体育管理')}　·　${esc(profile?profile.date+' 入驻':'已开通教师工作台')}</p></div></div>
-       <div class="cm-counts">${[['校区',list.length],['已发布地图',list.filter(x=>x.live).length],['开放场地',list.reduce((n,x)=>n+(x.live?.fields.filter(f=>f.open).length||0),0)],['在册学生',s.students.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
+       <div class="cm-counts">${[['校区',list.length],['已发布地图',shown.length],['开放场地',shown.reduce((n,x)=>n+(x.live?.fields.filter(f=>f.open).length||0),0)],['在册学生',s.students.length]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
       </section>
       <div class="f-line"><h2>校区列表</h2><small>各校区独立发布</small>${ctx.btn('tab:1','管理学生名册'+icon('ChevronRight',15),'f-text push')}</div>
       <div class="cm-campuses">${list.map(x=>{
         const m=x.draft||x.live,ready=x.live||m.areas.length||m.fields.length||m.art!=='park'
         return `<section class="f-panel cm-campus ${x.id===cur.id?'is-current':''}">
         <div class="cm-thumb">${ready?V.plane(m,{pins:false}):`<div class="cm-blank">${icon('MapPinned',29)}<span>待标注校区地图</span></div>`}</div>
-        <div><div class="f-line"><h3>${esc(m.name)}</h3>${status(x)}</div><p>${esc(m.address||'暂未填写地址')}</p>
-        <div class="cm-stats">${m.fields.length} 个场地　·　${m.areas.length} 个跑区${x.draft?'　·　草稿':''}</div>
-        <div class="cm-actions">${mini('meta:'+x.id,'编辑资料','Pencil')+btn('site:'+x.id,(ready?'管理地图':'开始标注')+icon('ArrowRight',15),'f-btn f-ghost')}</div></div></section>`
+        <div><div class="f-line"><h3>${esc(m.name)}</h3>${x.survey?.live?ctx.chip('GPS V'+x.survey.live.version):status(x)}</div><p>${esc(m.address||'暂未填写地址')}</p>
+        <div class="cm-stats">${x.survey?.live?x.survey.live.fields.length+' 个卫星图场地　·　'+x.survey.live.areas.length+' 个 GPS 跑区':m.fields.length+' 个场地　·　'+m.areas.length+' 个跑区'+(x.draft?'　·　草稿':'')}</div>
+        <div class="cm-actions">${mini('meta:'+x.id,'编辑资料','Pencil')+mini('sat:'+x.id,'卫星标注','Radar')+btn('site:'+x.id,(ready?'管理地图':'开始标注')+icon('ArrowRight',15),'f-btn f-ghost')}</div></div></section>`
       }).join('')}</div>
       ${ctx.note('已入驻的学校可由教师在注册页选择。演示数据只在当前浏览器内共享，不跨设备同步。')}`
   }
@@ -7020,7 +7409,7 @@ const CampusAdmin=(()=>{
   const locked=()=>C.locked(ctx.side(),editing.id)
   function reset(){
     resize?.disconnect()
-    editing=null;drag=null
+    MapTeacher.reset();editing=null;drag=null
   }
   function editor(s,zone=false){
     const x=selected(s)
@@ -7029,7 +7418,7 @@ const CampusAdmin=(()=>{
     }
     const e=editing,m=e.map
     const hint=x.live?'学生端正在使用 V'+x.live.version+'，发布后对新运动生效。':'地图尚未发布。试试标注场地、划定跑区，或载入示例。'
-    return ctx.heading(hint,btn('new',icon('Plus',16)+'新增校区')+btn('save','保存草稿')+primary('preview','预览发布','Eye'),zone?'有效跑步区域':'校园地图管理')+
+    return ctx.heading(hint,ctx.btn('tab:8',icon('Radar',16)+'卫星地图标注','f-btn f-ghost')+btn('new',icon('Plus',16)+'新增校区')+btn('save','保存草稿')+primary('preview','预览发布','Eye'),zone?'有效跑步区域':'校园地图管理')+
     `<div class="cm-layout"><section class="cm-stage">
       <div class="cm-topline"><div class="cm-location">${icon('MapPinned',18)}<strong>${esc(m.name)}</strong>${status(x)}</div>
         <div class="cm-links">${mini('meta:'+x.id,'资料','Pencil')+(!locked()?mini('picture','更换底图','Image'):'')}</div></div>
@@ -7041,7 +7430,7 @@ const CampusAdmin=(()=>{
       <div class="cm-base">${V.legend()}${btn('pins',icon(e.pins?'Eye':'EyeOff',15),'cm-eye',`aria-label="显示或隐藏场地" title="显示或隐藏场地"`)}</div>
     </section>
     <section class="cm-panel"><div id="cmInspector">${inspector()}</div></section></div>
-    <div class="cm-info">${icon('Info',16)}<span>${locked()?'新校区固定使用塑胶田径场。其他场地只用于约运动。':'校区边界限制标注范围，只有划定的有效跑区参与模拟判定。'}底图未经实地校准，真实 GPS 只计个人运动。</span>
+    <div class="cm-info">${icon('Info',16)}<span>${locked()?'新校区固定使用塑胶田径场。其他场地只用于约运动。':'校区边界限制标注范围，只有划定的有效跑区参与模拟判定。'}示意图不参与 GPS 判定，定位跑区请在卫星地图中单独启用。</span>
       ${x.draft&&x.live?mini('discard','撤销草稿','Undo2'):''}</div>`
   }
   function canvas(){
@@ -7357,7 +7746,7 @@ const CampusAdmin=(()=>{
   }
   const actions={
     apply:()=>apply(),example,approve,revise:()=>apply(ctx.people().find(t=>t.id===pending)),
-    close:dismiss,new:()=>meta(),meta,site:select,toMap:()=>ctx.navigate(7),
+    close:dismiss,new:()=>meta(),meta,site:select,sat:id=>select(id,8),toMap:()=>ctx.navigate(7),
     field:id=>startEdit('field',id),area:id=>startEdit('area',id),boundary:()=>startEdit('boundary'),
     view:k=>{editing.view=k;editing.focus='';editing.pins=k==='field';stopEdit()},
     focus:pick,pick,plus:()=>sizePlane(editing.zoom*1.35),minus:()=>sizePlane(editing.zoom/1.35),fit:()=>sizePlane(1),
@@ -7374,7 +7763,7 @@ const CampusAdmin=(()=>{
     student:()=>ctx.switchTo('home')
   }
   function init(api){
-    ctx=api
+    ctx=api;MapTeacher.init(api)
     document.addEventListener('pointerdown',grab)
     document.addEventListener('pointermove',move)
     document.addEventListener('pointerup',drop)
@@ -7424,6 +7813,664 @@ const CampusAdmin=(()=>{
     })
   }
   return {init,reset,editor,schools,selected,switcher,fit,preview,review}
+})()
+</script>
+  <script>
+// map-teacher.js
+// 卫星图编辑器。地图只在教师主动连接后加载；学生端不依赖腾讯脚本
+const MapTeacher=(()=>{
+  const A=Academy,C=CampusStore,V=CampusView,G=GeoFence
+  const capability=document.querySelector('meta[name="sp-loopback"]')
+  const local=location.hostname==='127.0.0.1'&&capability?.content
+  capability?.remove()
+  const button=(id,text,cls='f-btn',extra='')=>`<button type="button" class="${cls}" data-tx="${id}" ${extra}>${text}</button>`
+  const tool=(id,label,symbol,more='')=>button(id,icon(symbol,17),'tx-tool',`aria-label="${label}" title="${label}" ${more}`)
+  const main=(id,label,ic='')=>button(id,(ic?icon(ic,16):'')+label,'f-btn f-primary')
+  const short=(id,label,ic='')=>button(id,(ic?icon(ic,15):'')+label,'f-text')
+  const xy=p=>p.map(v=>v.toFixed(6)).join(', ')
+  const palette=['#27dfa0','#ffb22f','#79b4ff','#ffa2e1']
+  const formatSize=pts=>Math.round(G.size(pts)).toLocaleString('zh-CN')+' ㎡'
+  const limits=()=>e.locked&&e.type==='satellite'?16.4:20
+  const clamp=(z,min=3,max=limits())=>Math.max(min,Math.min(z,max))
+  let ctx,e=null,loadTask=null,count=0
+  const keyPat=/^[A-Za-z0-9-]{16,80}$/
+  function reset(){
+    if(!e)return
+    const old=e
+    e=null
+    cancelAnimationFrame(old.frame)
+    clearTimeout(old.deadline)
+    old.observer?.disconnect()
+    try{old.map?.destroy()}catch{}
+  }
+  function render(s,x){
+    reset()
+    const m=C.survey(s,x),locked=C.locked(s.id,x.id)
+    e={s,x,m,locked,rev:x.survey?.revision||0,pilot:s.id===A.pilotId,center:m.center,zoom:m.zoom,type:'satellite',
+      gain:1,map:null,paper:false,tab:'area',mode:'',points:[],item:null,focus:'',test:null,loaded:false,drag:null}
+    $('#fMain').innerHTML=ctx.heading('标注约运动的集合点，沿场地外缘绘制 GPS 跑区。修改仅在本浏览器生效。',ctx.btn('tab:7',icon('Map',16)+'示意图管理','f-btn')+main('preview','预览启用','Eye'))+
+      `<div class="tx-layout"><section class="tx-stage" aria-label="卫星地图">
+        <div class="tx-row tx-title"><div class="tx-name">${icon('MapPin',17)}<b>${esc(C.title(x))}</b></div><span id="txVersion"></span><div class="tx-row tx-quick">
+        ${locked?short('track','田径场','Target')+short('campus','全校','School'):''}${short('locate','坐标定位','Navigation')}</div></div>
+        <div id="txView" class="tx-view">
+          <div id="txMap"></div><div id="txBoard" aria-label="在地图上点选或拖动标记"><svg id="txInk" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
+          <div id="txTools" hidden></div><div id="txTip" role="status"></div><div id="txGate"></div>
+        </div>
+        <div class="tx-row tx-caption"><span><i></i>有效跑区</span><span><i></i>校区边界</span><span id="txCoord">GCJ-02</span></div>
+      </section><section class="tx-panel" id="txPanel" aria-label="标注工具"></section></div>
+      <div class="tx-row tx-bottom">${icon('Info',16)}<span id="txNote"></span><div id="txLinks"></div></div>`
+    $('#txView').addEventListener('wheel',wheel,{passive:false})
+    const board=$('#txBoard')
+    board.addEventListener('pointerdown',down)
+    board.addEventListener('pointermove',move)
+    board.addEventListener('pointerup',up)
+    board.addEventListener('pointercancel',cancelDrag)
+    e.observer=new ResizeObserver(()=>{if(e){if(e.gain>1)resizeMap(2);else e.map?.resize?.();schedule()}})
+    e.observer.observe($('#txView'))
+    gate();redraw()
+    if(window.TMap?.Map)open(false)
+  }
+  function gate(){
+    const file=location.protocol==='file:'
+    const b=$('#txGate')
+    b.hidden=false
+    b.style.backgroundImage='linear-gradient(120deg,#eaf5efca,#f2f6e9df),url("'+img(e.locked?'llu-map':'park')+'")'
+    b.innerHTML=`<div class="tx-connect">
+      <div class="tx-emblem">${icon('Radar',24)}</div>
+      <h2>连接腾讯地图</h2>
+      <p>${file?'请通过本机预览或 HTTPS 网址加载在线底图。离线可用坐标示意图体验绘制。':local?'已找到本机配置。点下方按钮加载卫星影像，学生端无需填写 Key。':'使用腾讯位置服务的 JavaScript API GL 浏览器 Key。仅本次页面连接使用。'}</p>
+      ${file?'':`${local?main('local','加载腾讯卫星图','Map'):''}
+      <details ${local?'':'open'}><summary>手动连接</summary>
+        <div class="tx-keyline"><input aria-label="地图浏览器 Key" id="txKey" type="password" maxlength="80" placeholder="输入 Web Key" autocomplete="off" spellcheck="false">${main('connect','加载地图')}</div>
+        <input type="file" hidden id="txFile" accept=".txt,text/plain">${short('file','选择本机接入文件','FileText')}
+      </details>`}
+      <span class="tx-error" id="txMessage" role="alert"></span>
+      <div class="tx-sep"></div>${short('paper','先用坐标示意图体验','PencilLine')}${icon('ChevronRight',15)}
+    </div>`
+    $('#txKey')?.addEventListener('keydown',ev=>{if(ev.key==='Enter')connect('manual')})
+  }
+  function sdk(k){
+    if(window.TMap?.Map)return Promise.resolve()
+    if(loadTask)return loadTask
+    if(!keyPat.test(k))throw Error('请填写有效的 Web Key，或选择本机接入文件。')
+    loadTask=new Promise((resolve,reject)=>{
+      const s=document.createElement('script'),callback='spMapReady'+(++count)
+      let closed=false
+      function finish(ok){
+        if(closed)return
+        closed=true
+        clearTimeout(timeout);s.remove()
+        delete window[callback]
+        if(ok)resolve()
+        else reject(Error('未能加载腾讯地图。请检查网络、GL JS 权限和域名白名单，再重试。'))
+      }
+      const timeout=setTimeout(()=>finish(false),16000)
+      window[callback]=()=>finish(!!window.TMap?.Map)
+      s.onerror=()=>finish(false)
+      s.referrerPolicy='strict-origin-when-cross-origin'
+      s.src='https://map.qq.com/api/gljs?v=1.exp&key='+encodeURIComponent(k)+'&callback='+callback
+      document.head.append(s)
+    }).finally(()=>{loadTask=null})
+    return loadTask
+  }
+  async function connect(source,file){
+    const target=e,msg=$('#txMessage'),input=$('#txKey')
+    if(!target||target.loading||!msg)return
+    target.loading=true
+    let k=''
+    try{
+      msg.textContent='正在连接腾讯地图…'
+      if(source==='local'&&local){
+        const res=await fetch('/local-map',{method:'POST',headers:{'X-SP-Session':local},cache:'no-store',redirect:'error',credentials:'omit'})
+        if(!res.ok)throw Error('未读到本机配置，请检查接入文件。')
+        k=(await res.text()).trim()
+      }else if(source==='file'){
+        if(!file||file.size>65536)throw Error('请选择小于 64 KB 的接入文本。')
+        k=(await file.text()).match(/^\s*TENCENT_MAP_WEB_KEY\s*=\s*['"]?([a-z0-9-]+)['"]?\s*$/im)?.[1]||''
+      }else k=input.value.trim()
+      input.value=''
+      if(e!==target||$('#txGate').hidden)return
+      await sdk(k)
+      if(e===target&&!$('#txGate').hidden)open(false)
+    }catch(err){
+      msg.textContent=err.message.startsWith('请')||err.message.startsWith('未')?err.message:'连接未完成，请重试或切换到坐标示意图。'
+    }finally{k='';target.loading=false}
+  }
+  const latlng=p=>new TMap.LatLng(p[1],p[0])
+  const baseMap=()=>e.type==='satellite'?{type:'satellite',features:['base']}:{type:'vector'}
+  function ready(target){
+    if(e!==target||!target.map)return
+    target.loaded=true
+    clearTimeout(target.deadline)
+    schedule();hint()
+  }
+  function open(paper){
+    if(!e||e.map)return
+    const target=e
+    e.paper=paper;e.zoom=clamp(e.zoom);e.loaded=paper
+    if($('#txMessage'))$('#txMessage').textContent=''
+    $('#txGate').hidden=true
+    $('#txTools').hidden=false
+    $('#txView').classList.toggle('tx-paper',paper)
+    $('#txBoard').classList.add('visible')
+    if(!paper){
+      try{
+        e.map=new TMap.Map('txMap',{center:latlng(e.center),zoom:e.zoom,pitch:0,rotation:0,showControl:false,
+          minZoom:3,maxZoom:20,baseMap:baseMap(),viewMode:'2D'})
+        for(const ev of ['bounds_changed','center_changed','zoom_changed','idle','resize'])e.map.on(ev,()=>{if(e===target)schedule()})
+        e.map.on('tilesloaded',()=>ready(target))
+        e.deadline=setTimeout(()=>{
+          if(e===target&&!e.loaded)$('#txTip').innerHTML='影像加载较慢，请检查网络和域名授权。'+short('paper','切换示意图')
+        },12000)
+      }catch{
+        try{e.map?.destroy()}catch{}
+        e.map=null;$('#txMap').replaceChildren()
+        $('#txBoard').classList.remove('visible')
+        $('#txGate').hidden=false;$('#txTools').hidden=true
+        $('#txMessage').textContent='当前浏览器无法初始化 WebGL 地图。请检查硬件加速或使用坐标示意图。'
+        return
+      }
+    }
+    resizeMap(1);tools();redraw()
+  }
+  function disconnect(paper){
+    if(!e)return
+    clearTimeout(e.deadline)
+    try{e.map?.destroy()}catch{}
+    e.map=null;e.paper=false;e.loaded=false
+    $('#txMap').replaceChildren();resizeMap(1)
+    $('#txTools').hidden=true
+    $('#txBoard').classList.remove('visible')
+    if(paper)open(true)
+    else{gate();redraw()}
+  }
+  function tools(){
+    $('#txTools').innerHTML=`<div class="tx-switch">${e.paper?button('gate',icon('Map',16)+'连接腾讯地图',''):['satellite','vector'].map((k,i)=>button(k,i?'道路图':'卫星图',e.type===k?'selected':'',`aria-pressed="${e.type===k}"`)).join('')}</div>
+      <div class="tx-zooms">${tool('plus','放大','Plus')+tool('minus','缩小','Minus')+tool('reset','回到标注','Target')}</div>
+      <div class="tx-layer">${button('gain',icon('Maximize2',15)+(e.gain>1?'还原':'放大编辑'),e.gain>1?'selected':'')}</div>`
+  }
+  function resizeMap(gain){
+    // 小屏放大时仍保留底部完整地图署名和审图号
+    if(e.map&&gain>1)gain=Math.min(gain,Math.max(1,Math.floor($('#txView').clientWidth/25.8)/10))
+    e.gain=gain
+    const node=$('#txMap')
+    $('#txBoard').style.clipPath=e.map?'inset(0 0 '+(gain*25)+'px 0)':''
+    Object.assign(node.style,{width:(100/gain)+'%',height:(100/gain)+'%',transform:'scale('+gain+')'})
+    e.map?.resize?.()
+    schedule()
+  }
+  function center(){
+    if(!e.map)return e.center
+    const p=e.map.getCenter()
+    return [p.lng,p.lat]
+  }
+  function moveTo(p,z=e.zoom){
+    if(!G.point(p))throw Error('请核对经纬度。')
+    e.center=G.round(p);e.zoom=clamp(z)
+    if(e.map){
+      e.map.setZoom(e.zoom)
+      e.map.setCenter(latlng(p))
+    }
+    schedule()
+  }
+  function zoom(d){
+    const z=clamp(e.zoom+d)
+    if(z===e.zoom&&d>0&&e.gain===1)resizeMap(2)
+    else if(d<0&&e.gain>1)resizeMap(1)
+    else moveTo(center(),z)
+    tools();hint()
+  }
+  function wheel(event){
+    if(!e||!e.map&&!e.paper||event.ctrlKey||!event.target.closest('#txBoard'))return
+    event.preventDefault()
+    if(Date.now()-(e.wheelAt||0)<170)return
+    e.wheelAt=Date.now()
+    zoom(event.deltaY<0?1:-1)
+  }
+  function layer(k){
+    if(!e.map||e.type===k)return
+    const c=center()
+    e.type=k
+    e.map.setBaseMap(baseMap())
+    moveTo(c,e.locked&&k==='vector'?Math.max(e.zoom,17):e.zoom)
+    tools();hint()
+  }
+  // 示意图用局部米制投影；连接后所有点选、拖动与绘制只走腾讯原生投影
+  function transform(){
+    const w=$('#txBoard').clientWidth,h=$('#txBoard').clientHeight,mag=e.gain
+    if(e.map)return {
+      draw(p){const v=e.map.projectToContainer(latlng(p));return [v.x*mag,v.y*mag]},
+      point(x,y){const p=e.map.unprojectFromContainer({x:x/mag,y:y/mag});return [p.lng,p.lat]}
+    }
+    const {ll,xy}=G.frame(e.center),units=156543.0339*Math.cos(e.center[1]*Math.PI/180)/2**e.zoom/mag
+    return {
+      draw(p){const [x,y]=xy(p);return [w/2+x/units,h/2-y/units]},
+      point(x,y){return ll([(x-w/2)*units,(h/2-y)*units])}
+    }
+  }
+  function schedule(){
+    if(!e||e.frame)return
+    e.frame=requestAnimationFrame(()=>{if(!e)return;e.frame=0;paint()})
+  }
+  function paint(){
+    if(!e||!e.map&&!e.paper)return
+    const {draw}=transform(),m=e.m,view=$('#txBoard')
+    const path=points=>points.map(p=>draw(p).map(n=>+n.toFixed(2)).join(',')).join(' ')
+    const color=e.paper?'#008460':'#00f3a2',blue=e.paper?'#3564bb':'#8bcaff'
+    const shape=(pts,c,b=false)=>`<polygon points="${path(pts)}" fill="${c}" fill-opacity="${b?'.035':'.19'}" stroke="${c}" stroke-width="${b?'2':'2.6'}" ${b?'stroke-dasharray="8 5"':''}/>`
+    const circle=(p,c,r=6,attr='')=>{
+      const [x,y]=draw(p)
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="white" stroke-width="2" ${attr}/>`
+    }
+    const label=(p,name,k)=>{
+      const [x,y]=draw(p),w=name.length*12+30
+      const left=x>view.clientWidth*.57?x-w+18:x-18
+      return `<g class="tx-pin" transform="translate(${x} ${y})">
+        <rect x="${left-x}" y="-40" width="${w}" height="26" rx="8" fill="white"/>
+        <circle cx="${left-x+11}" cy="-27" r="4" fill="${['#018866','#ed8132','#365ebb'][k]}"/>
+        <text x="${left-x+20}" y="-23" font-size="12" fill="#17372f" font-weight="600">${esc(name)}</text>
+        <path d="M-6 -15h12L0 -8Z" fill="white"/></g>`+circle(p,['#018866','#ed8132','#365ebb'][k])
+    }
+    let svg=''
+    if(m.boundary.length&&e.mode!=='boundary')svg+=shape(m.boundary,blue,true)
+    m.areas.forEach((a,i)=>{if(a.id!==e.item?.id)svg+=shape(a.pts,i?palette[i%4]:color)})
+    if(!e.mode||e.mode==='field')for(const f of m.fields)if(f.id!==e.item?.id)svg+=label(f.point,f.name,f.sport)
+    if(e.points.length){
+      const edge=e.mode==='boundary'?blue:color
+      if(e.mode==='field')svg+=label(e.points[0],'标注位置',Number($('#txSport')?.value||0))
+      else if(e.mode==='test')svg+=circle(e.points[0],e.test?.state==='in'?'#00704b':'#e8651b',8)
+      else{
+        if(e.points.length>1)svg+=`<polyline points="${path(e.points)}" fill="${edge}" fill-opacity=".22" stroke="${edge}" stroke-width="2.5"/>`
+        if(e.points.length>2)svg+=`<polyline points="${path([e.points[0],e.points.at(-1)])}" stroke="${edge}" stroke-width="2.5" stroke-dasharray="5 4"/>`
+        svg+=e.points.map((p,i)=>circle(p,i?'#077154':'#f26c22',i?4:6,`data-pt="${i}"`)).join('')
+      }
+    }
+    $('#txInk').innerHTML=svg
+    $('#txCoord').textContent=(e.paper?'坐标示意':'腾讯地图')+' · '+Number(e.zoom.toFixed(1))+' 级'+(e.gain>1?' ×'+e.gain:'')+' · GCJ-02'
+  }
+  function hint(){
+    if(!e)return
+    const tip=$('#txTip')
+    if(!e.map&&!e.paper){tip.textContent='';return}
+    tip.textContent=e.paper&&!e.mode?'坐标示意图 · 未连接卫星影像':!e.loaded?'正在加载地图…':
+      e.mode==='field'?'点选场地位置，再点可移动':e.mode==='test'?'点选地图，检查跑区内外':
+      e.mode?'沿外缘点选，拖动白边圆点微调':e.locked&&e.type==='satellite'?'田径场影像最高约 16 级，可放大编辑':e.zoom<13?'请先用坐标定位到校区，或滚动放大':'拖动地图平移，滚轮或 ＋／－ 缩放'
+    $('#txBoard').classList.toggle('placing',!!e.mode)
+  }
+  const rel=ev=>{const box=$('#txBoard').getBoundingClientRect();return [ev.clientX-box.left,ev.clientY-box.top]}
+  function down(ev){
+    if(!e||ev.button!==0||!ev.isPrimary||e.drag||!e.map&&!e.paper)return
+    const t=transform(),[x,y]=rel(ev),p=t.point(x,y)
+    let node=-1,d=ev.pointerType==='touch'?17:9
+    if(e.mode&&e.mode!=='test')e.points.forEach((pt,k)=>{
+      const [a,b]=t.draw(pt),dist=Math.hypot(x-a,y-b)
+      if(dist<d){node=k;d=dist}
+    })
+    e.drag={x,y,p,node,old:e.points[node],pid:ev.pointerId,moved:false}
+    $('#txBoard').setPointerCapture(ev.pointerId)
+  }
+  function move(ev){
+    const d=e?.drag
+    if(!d||d.pid!==ev.pointerId)return
+    const [x,y]=rel(ev),t=transform()
+    if(!d.moved&&Math.hypot(d.x-x,d.y-y)<4)return
+    d.moved=true
+    if(d.node>=0){
+      const p=t.point(x,y)
+      if(G.point(p)){e.points[d.node]=G.round(p);progress();schedule()}
+    }else{
+      const [a,b]=t.draw(d.p),bdr=$('#txBoard')
+      const p=t.point(bdr.clientWidth/2+a-x,bdr.clientHeight/2+b-y)
+      if(G.point(p)){
+        e.center=G.round(p)
+        e.map?.setCenter(latlng(p))
+        schedule()
+      }
+    }
+  }
+  function cancelDrag(){
+    if(e?.drag?.node>=0)e.points[e.drag.node]=e.drag.old
+    if(e){e.drag=null;progress();schedule()}
+  }
+  function up(ev){
+    if(!e?.drag||e.drag.pid!==ev.pointerId)return
+    const d=e.drag;e.drag=null
+    if(d.moved||d.node!==-1)return
+    const t=transform(),[x,y]=rel(ev),p=G.round(t.point(x,y))
+    if(!G.point(p))return
+    if(e.mode&&e.zoom<13)return toast('请先使用坐标定位或放大到校区，再标注位置')
+    if(!e.mode){
+      const field=e.m.fields.find(f=>{const [a,b]=t.draw(f.point);return Math.hypot(x-a,y-b)<13})
+      if(field)return start('field',field.id)
+      const area=e.m.areas.find(a=>G.tracker({areas:[a]}).locate(p).state==='in')
+      if(area)return start('area',area.id)
+      return
+    }
+    if(e.mode==='test'){
+      e.points=[p];e.test=G.tracker(e.m).locate(p)
+    }else if(e.mode==='field')e.points=[p]
+    else{
+      if(e.points.length>=32)return toast('最多标注 32 个点')
+      e.points.push(p)
+    }
+    progress();schedule()
+  }
+  function focus(pts,max=18){
+    if(!pts.length)return moveTo(e.m.center,e.m.zoom)
+    const x=pts.map(p=>p[0]),y=pts.map(p=>p[1])
+    const c=[(Math.min(...x)+Math.max(...x))/2,(Math.min(...y)+Math.max(...y))/2]
+    const box=$('#txBoard')
+    const {scale}=G.fit(pts,Math.max(200,box.clientWidth),Math.max(200,box.clientHeight),76)
+    moveTo(c,Math.min(max,Math.log2(156543.0339*Math.cos(c[1]*Math.PI/180)*scale/e.gain)))
+  }
+  function redraw(){
+    e.mode='';e.item=null;e.points=[];e.test=null;e.drag=null
+    const live=e.x.survey?.live,draft=e.x.survey?.draft
+    $('#txVersion').innerHTML=(live?ctx.chip('已启用 V'+live.version):ctx.chip('待启用','gray'))+(draft?ctx.chip('有草稿','orange'):'')
+    $('#txNote').textContent=(e.locked?'吕梁学院新校区仅限塑胶田径场，要求全程在场内。':'只有有效跑区参与成绩判定，场地标记用于约运动。')+'坐标未经实地核验，请勿用于正式计分。'
+    $('#txLinks').innerHTML=(draft?short('discard','撤销草稿','Undo2'):'')+(live?short('pause','停用本机版本')+short('student','学生端查看','ArrowUpRight'):'')
+    panel();hint();schedule()
+  }
+  function panel(){
+    const m=e.m,active=e.tab,live=e.x.survey?.live
+    const tabs=[['area','有效跑区'],['field','运动场地'],['boundary','校区边界']]
+    const ctxRow=(type,id,badge,name,desc)=>`<div class="tx-entry">${button('edit:'+type+':'+id,badge+`<span><b>${esc(name)}</b><small>${esc(desc)}</small></span>`+icon('Pencil',14,'push'),'tx-edit')+tool('delete:'+type+':'+id,'移除'+esc(name),'Trash2')}</div>`
+    const field=active==='field',area=active==='area'
+    const rows=field?m.fields.map(f=>ctxRow('field',f.id,V.badge(f.sport),f.name,(f.open?'':'已关闭 · ')+f.formats.map(n=>sports[f.sport].formats[n]).join(' / '))).join(''):
+      area?m.areas.map(a=>ctxRow('area',a.id,icon('Flag',19),a.name,a.pts.length+' 个点 · 约 '+formatSize(a.pts))).join(''):
+      m.boundary.length?ctxRow('boundary','',icon('School',18),'校区边界',m.boundary.length+' 个点 · 约 '+formatSize(m.boundary)):''
+    const empty=field?'还没有卫星图场地':area?'还没有 GPS 跑区':'尚未限制标注范围'
+    const help=field?'在地图上标记位置，设置集合点和运动规格。启用后学生可从地图发起约跑或约球。':area?e.pilot?'只开放塑胶田径场。请沿跑道最外缘绘制，不包含看台、篮球场和周边道路。':'沿可以计入校园跑的场地外缘逐点绘制。多个跑区相交时，重叠路段只计算一次。':'可选。校区边界只用于约束标注范围，校内道路不会自动成为有效跑区。'
+    const canAdd=field||area&&(!e.pilot||!rows)||!area&&!field&&!rows
+    $('#txPanel').innerHTML=`<div class="tx-tabs">${tabs.map(([id,name])=>button('tab:'+id,name,active===id?'selected':'',`aria-pressed="${active===id}"`)).join('')}</div>
+      <div class="tx-body"><p>${help}</p>
+        ${canAdd?main('edit:'+active,field?'标注运动场地':area?'绘制有效跑区':'绘制校区边界',field?'MapPin':'PencilLine'):''}
+        ${area&&e.locked&&!rows?button('seed',icon('Waypoints',16)+'载入田径场参考轮廓','f-btn f-ghost'):''}
+        <div class="tx-list">${rows||`<div class="tx-empty">${icon(field?'MapPinned':area?'FlagTriangleRight':'School',26)}${empty}</div>`}</div>
+        ${area&&rows?button('test',icon('MousePointerClick',16)+'点选试判')+`<p>仅试判当前图层，结果不会写入学生记录。</p>`:''}
+      </div><div class="tx-foot"><b>${live?'学生端正在使用 V'+live.version:'尚未同步到学生端'}</b>
+        <span>${m.fields.length} 个场地 · ${m.areas.length} 个跑区 · ${e.x.survey?.draft?'草稿已保存':'本机演示'}</span>
+        ${main('preview','预览启用','Eye')}</div>`
+  }
+  const formats=(k,chosen)=>sports[k].formats.map((name,j)=>`<label class="f-check"><input name="format" type="checkbox" value="${j}" ${!chosen||chosen.includes(j)?'checked':''}>${esc(name)}</label>`).join('')
+  function start(mode,id,seed=false){
+    if(!e.paper&&!e.map)open(true)
+    if(e.zoom<13&&!id&&mode!=='test'){locate();return}
+    e.mode=mode
+    e.tab=mode==='test'?'area':mode
+    const field=mode==='field',area=mode==='area',test=mode==='test'
+    const item=id?(field?e.m.fields:e.m.areas).find(v=>v.id===id):null
+    e.item=item
+    e.points=seed?G.ring():A.copy(item?(field?[item.point]:item.pts):mode==='boundary'?e.m.boundary:[])
+    e.test=null
+    const n=item?.sport||0,defaults=e.pilot&&area?'塑胶田径场':item?.name||''
+    const title=test?'点选试判':field?'运动场地':area?'有效跑区':'校区边界'
+    $('#txPanel').innerHTML=`<div class="tx-editor"><div class="tx-row"><h2>${title}</h2>${short('cancel','返回','ChevronLeft')}</div>
+      <div id="txSteps" class="tx-steps"></div>
+      ${test?`<p>点击地图测试一个位置。此处按点判定，实跑还需要结合定位误差和区内路段长度。</p>${main('cancel','结束试判')}`:
+      `${seed?ctx.note('参考轮廓按田径场大致位置生成。请根据影像拖动圆点修正，正式使用前需实地校准。'):''}
+      <form id="txEdit">
+        ${field?`<label>运动类型<select id="txSport" name="sport">${sports.map((s,i)=>`<option value="${i}" ${i===n?'selected':''}>${s.name}</option>`).join('')}</select></label>`:''}
+        ${area||field?`<label>${field?'场地':'跑区'}名称<input name="name" value="${esc(defaults)}" placeholder="${field?'例如 北侧足球场':'例如 西操场'}" maxlength="18" required ${e.pilot&&area?'readonly':''}></label>`:''}
+        ${field?`<label>集合地点<input name="meet" maxlength="32" value="${esc(item?.meet||'')}" placeholder="例如 看台南侧入口" required></label>
+        <div id="txFormats">${formats(n,item?.formats)}</div>
+        <label class="f-check"><input type="checkbox" name="open" ${item?.open===false?'':'checked'}>允许学生在这里约运动</label>`:
+        `<div class="tx-row">${short('undo','撤销一点','Undo2')+short('clear','重新绘制','RotateCcw')}</div><p>至少 3 个点，完成时自动闭合。可拖动顶点调整，也可在下方按经纬度微调。</p>`}
+        <details class="tx-vertices"><summary>${field?'精调场地坐标':'查看并精调顶点'} · GCJ-02</summary><div id="txPoints"></div></details>
+        <span class="tx-error" id="txError" role="alert"></span>
+        <div class="tx-row">${button('cancel','取消')}<button class="f-btn f-primary" type="submit">${icon('Check',16)}保存到草稿</button></div>
+      </form>`}</div>`
+    if(e.points.length)focus(e.points)
+    progress();hint();schedule()
+  }
+  function progress(){
+    if(!e?.mode)return
+    const b=$('#txSteps')
+    if(!b)return
+    const n=e.points.length
+    b.textContent=e.mode==='test'?e.test?(e.test.state==='in'?'区内 · '+e.test.zone:'区外 · 仅计个人里程'):'请选择试判位置':
+      e.mode==='field'?n?xy(e.points[0]):'点击地图选择场地位置':n+' / 32 个点'+(n>=3?' · 约 '+formatSize(e.points):' · 继续点选地图')
+    b.classList.toggle('tx-out',e.test?.state==='out')
+    if($('#txError'))$('#txError').textContent=''
+    if($('#txPoints'))$('#txPoints').innerHTML=e.points.map((p,i)=>`<div><input data-vertex="${i}" value="${xy(p)}" aria-label="第 ${i+1} 个点的经纬度">${tool('vertex:'+i,'更新坐标','Check')}${e.mode==='field'?'':tool('remove:'+i,'移除顶点','Minus')}</div>`).join('')||'<small>请先在地图上点选位置</small>'
+  }
+  const coord=text=>{
+    const p=text.trim().split(/[,，\s]+/).map(Number)
+    if(!G.point(p)||!p[0]||!p[1])throw Error('请输入经度、纬度，例如 '+xy(G.track))
+    return G.round(p)
+  }
+  function store(m,action='draft'){
+    if(action==='publish'||action==='draft'){
+      m.center=G.round(center());m.zoom=e.zoom
+    }
+    const x=C.saveSurvey(e.s.id,e.x.id,m,e.rev,action)
+    e.rev=x.survey.revision;e.x=x;e.m=C.survey(e.s,x)
+    dismiss();redraw()
+  }
+  function save(f){
+    const fd=new FormData(f),m=A.copy(e.m),id=e.item?.id||A.uid()
+    const pointInputs=Array.from(document.querySelectorAll('[data-vertex]'))
+    const pts=e.points.map((p,k)=>pointInputs[k]&&pointInputs[k].value!==xy(p)?coord(pointInputs[k].value):p)
+    if(e.mode==='field'){
+      if(!pts.length)throw Error('请先在地图上点选场地位置。')
+      const field={id,sport:Number(fd.get('sport')),name:fd.get('name'),meet:fd.get('meet'),open:fd.has('open'),formats:fd.getAll('format').map(Number),point:pts[0]}
+      if(e.item)m.fields[m.fields.findIndex(x=>x.id===id)]=field
+      else m.fields.push(field)
+    }else{
+      if(pts.length<3)throw Error('请在地图上标出至少 3 个顶点。')
+      if(e.mode==='boundary')m.boundary=pts
+      else{
+        const area={id,name:fd.get('name'),pts}
+        if(e.item)m.areas[m.areas.findIndex(x=>x.id===id)]=area
+        else m.areas.push(area)
+      }
+    }
+    store(m)
+    toast('已保存草稿，预览启用后学生可见')
+  }
+  function preview(){
+    if(e.mode&&e.mode!=='test')throw Error('请先保存正在编辑的标注。')
+    if(!e.m.fields.length&&!e.m.areas.length)throw Error('请先绘制跑区或标注场地。')
+    const m=G.diagram(e.m),v=(e.x.survey?.version||0)+1
+    m.name=C.title(e.x)
+    modal('启用 GPS 地图',`<div class="cm-form"><div class="cm-release-head"><h3>${esc(e.s.name)} · ${esc(m.name)}</h3>${ctx.chip('本机 V'+v)}</div>
+      <div class="cm-preview">${V.plane(m,{pins:true})}</div>
+      <p>上北下南 · 标注相对位置示意</p>
+      <dl class="cm-dl"><div><dt>GPS 跑区</dt><dd>${esc(m.areas.map(a=>a.name).join('、')||'未划定，定位跑只计个人')}</dd></div>
+      <div><dt>区内里程</dt><dd>${m.areas.length?e.pilot?'全程在塑胶田径场内':'至少 '+e.s.rule.coverage+'%':'未启用'}</dd></div>
+      <div><dt>场地</dt><dd>${m.fields.length?m.fields.filter(f=>f.open).length+' 个开放场地，将替换示意图场地列表':'保留原有示意图场地'}</dd></div></dl>
+      ${ctx.note('仅供同一浏览器试用。启用后新开始的户外跑会使用此版本，已有记录不变。影像和参考轮廓未经实地校准，不作为正式成绩依据。')}
+      <div class="cm-actions">${button('close','继续编辑')+main('publish','确认本机启用','Check')}</div></div>`,'f-modal cm-modal cm-preview-sheet')
+  }
+  function publish(){
+    store(e.m,'publish')
+    C.select(e.s.id,e.x.id)
+    const live=e.x.survey.live
+    modal('已同步到学生端',`<div class="cm-form"><div class="cm-card-icon">${icon('Check',26)}</div><h2>${esc(live.name)} · V${live.version}</h2>
+      <p>${live.areas.length?'打开学生端可试判场内、场外和边界位置。点击「定位开跑」后才会读取位置。':'本次只启用场地。绘制并启用有效跑区后，学生可进行 GPS 试判。'}</p>
+      <div class="cm-actions">${button('close','继续管理')+main('student','去学生端','ArrowRight')}</div></div>`,'f-modal')
+  }
+  function ask(k,type,id){
+    if(e.mode&&e.mode!=='test')throw Error('请先保存或取消当前标注。')
+    const info=k==='pause'?['停用当前版本？','学生下次开跑将不再使用此 GPS 跑区，已保存的运动不受影响。','确认停用']:
+      k==='discard'?['撤销未启用的修改？','将还原至上次启用的版本。','确认撤销']:['移除该标注？','只更新草稿，已启用的地图不受影响。','移除']
+    modal(info[0],`<div class="cm-form"><p>${info[1]}</p><div class="cm-actions">${button('close','取消')+main(['confirm',k,type||'',id||''].join(':'),info[2])}</div></div>`,'f-modal')
+  }
+  function confirm(k,type,id){
+    if(k==='delete'){
+      const m=A.copy(e.m)
+      if(type==='boundary')m.boundary=[]
+      else m[type+'s']=m[type+'s'].filter(x=>x.id!==id)
+      store(m)
+    }else store(null,k)
+    toast(k==='pause'?'已停用 GPS 地图':'已更新草稿')
+  }
+  function locate(){
+    modal('按坐标定位',`<div class="cm-form"><p>输入腾讯地图中的 GCJ-02 经纬度，或拖动地图找到学校。定位中心不会改变跑区。</p>
+      <form class="cm-form" id="txLocate"><label>经度，纬度<input name="position" value="${xy(center())}" required></label>
+      <span class="tx-error" id="txLocateError" role="alert"></span>
+      <div class="cm-actions">${button('close','取消')}<button type="submit" class="f-btn f-primary">定位到这里</button></div></form></div>`,'f-modal')
+  }
+  const run={
+    local:()=>connect('local'),connect:()=>connect('manual'),file:()=>$('#txFile').click(),paper:()=>disconnect(true),gate:()=>disconnect(false),
+    plus:()=>zoom(1),minus:()=>zoom(-1),gain:()=>{resizeMap(e.gain===1?2:1);tools()},
+    vector:()=>layer('vector'),satellite:()=>layer('satellite'),
+    track:()=>{if(!e.paper&&!e.map)open(true);moveTo(G.track,16.4)},
+    campus:()=>{if(!e.paper&&!e.map)open(true);resizeMap(1);tools();moveTo(G.campus,15.4)},
+    reset:()=>focus(e.points.length?e.points:[...e.m.boundary,...e.m.areas.flatMap(a=>a.pts),...e.m.fields.map(f=>f.point)]),
+    tab:k=>{e.tab=k;panel()},test:()=>start('test'),cancel:redraw,
+    edit:start,seed:()=>start('area',null,true),undo:()=>{e.points.pop();progress();schedule()},clear:()=>{e.points=[];progress();schedule()},
+    remove:i=>{e.points.splice(Number(i),1);progress();schedule()},
+    vertex:i=>{e.points[i]=coord($('[data-vertex="'+i+'"]').value);progress();schedule()},
+    delete:(type,id)=>ask('delete',type,id),pause:()=>ask('pause'),discard:()=>ask('discard'),confirm,
+    preview,publish,close:dismiss,locate,student:()=>ctx.switchTo(e.x.survey.live.areas.length?'gps':'guide')
+  }
+  function report(err){
+    const node=$('#txLocateError')||$('#txError')
+    const message=/[\u4e00-\u9fff]/.test(err.message)?err.message:'地图操作暂未完成，请刷新后重试。'
+    if(node)node.textContent=message
+    else toast(message)
+  }
+  function init(api){
+    ctx=api
+    document.addEventListener('click',ev=>{
+      const el=ev.target.closest('[data-tx]')
+      if(!el||el.disabled||!e||!ctx.staff())return
+      const [k,...args]=el.dataset.tx.split(':')
+      if(!Object.hasOwn(run,k))return
+      try{run[k](...args)}catch(err){report(err)}
+    })
+    document.addEventListener('submit',ev=>{
+      const f=ev.target
+      if(!e||!ctx.staff()||!['txEdit','txLocate'].includes(f.id))return
+      ev.preventDefault()
+      try{
+        if(f.id==='txEdit')save(f)
+        else{
+          const p=coord(new FormData(f).get('position'))
+          if(!e.paper&&!e.map)open(true)
+          moveTo(p,16)
+          dismiss()
+        }
+      }catch(err){report(err)}
+    })
+    document.addEventListener('change',ev=>{
+      if(!e||!ctx.staff())return
+      const el=ev.target
+      if(el.id==='txSport'){$('#txFormats').innerHTML=formats(Number(el.value));schedule()}
+      if(el.id==='txFile'&&el.files[0]){connect('file',el.files[0]);el.value=''}
+    })
+  }
+  return {init,reset,render}
+})()
+</script>
+  <script>
+// map-student.js
+// 浏览器端只在一次户外跑内持有绝对位置，既不调用地图网络服务，也不把学生定位交给教师页
+const MapStudent=(()=>{
+  const G=GeoFence,A=Academy,C=CampusStore
+  const labels={wait:'等待定位',in:'有效区内',out:'有效区外',edge:'靠近边界',weak:'信号不稳',lost:'定位中断',off:'定位未开启',pause:'已暂停'}
+  const mark=k=>`<b class="gs-state gs-${k}"><i></i>${labels[k]||labels.wait}</b>`
+  let id='',here=null,route=[],stamp=0
+  function clear(){id='';here=null;route=[];stamp++}
+  function begin(r){clear();id=r.id}
+  function signal(r,state){
+    if(!G.isFence(r.campus?.rule.geo))return
+    if(id!==r.id)begin(r)
+    if(r.areaState!==state||here){here=null;stamp++}
+    r.areaState=state
+  }
+  function fix(r,receipt){
+    const a=receipt.area
+    if(!a)return
+    if(r.id!==id)begin(r)
+    r.areaState=a.state
+    if(a.state==='out'&&r.campus.rule.coverage===100)r.exited=true
+    if(a.state==='in')r.confirmedIn=true
+    here=a.point
+    if(receipt.trackPoint)route.push([receipt.trackPoint,receipt.status==='anchor'])
+    stamp++
+  }
+  function issue(r,rule){
+    if(r.exited)return rule.school===A.pilotId?'已在田径场外定位，仅计个人运动':'有区外定位，仅计个人运动'
+    if(r.partial)return '定位存在中断，待核验'
+    if(['weak','lost','off','wait'].includes(r.areaState))return labels[r.areaState]+'，等待有效定位'
+    if(r.areaState==='edge')return '定位误差覆盖边界，待核验'
+    if(!r.meters)return '等待有效位移'
+    if(!r.confirmedIn)return '未确认进入有效跑区'
+    return ''
+  }
+  function drawing(f,p=null,path=[],height=168){
+    const pts=f.areas.flatMap(a=>a.pts),w=340
+    const {map,scale}=G.fit(pts,w,height,19)
+    const coords=q=>map(q).map(x=>+x.toFixed(2))
+    const shapes=f.areas.map(a=>`<polygon points="${a.pts.map(coords).join(' ')}" fill="#0aaa78" fill-opacity=".16" stroke="#0c855c" stroke-width="2" stroke-linejoin="round"/>`).join('')
+    let dot='',note=''
+    if(p){
+      const [x,y]=coords(p)
+      if(x>5&&x<w-5&&y>5&&y<height-5)dot=`<g transform="translate(${x} ${y})"><circle r="10" fill="#1365f4" opacity=".16"/><circle r="5.5" fill="#1365f4" stroke="white" stroke-width="2"/></g>`
+      else note='当前位置在图外'
+    }
+    const line=path.length>1?`<path d="${path.map(([q,b],i)=>(b||!i?'M':'L')+coords(q).join(' ')).join('')}" stroke="#e8641c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`:''
+    const meters=[1,2,5,10,20,50,100,200,500,1000,2000,5000].filter(v=>v*scale<65).pop()||1
+    return `<div class="gs-plan"><svg viewBox="0 0 ${w} ${height}" aria-label="校园跑区相对位置图，北向上" role="img">
+      ${shapes}${line}${dot}
+      <g fill="#416860" font-size="10" text-anchor="middle"><text x="319" y="20">N</text><path d="M319 23l-5 12 5-3 5 3z"/></g>
+      <path d="M14 ${height-17}v4h${meters*scale}v-4" fill="none" stroke="#416860" stroke-width="1.6"/><text x="14" y="${height-21}" font-size="10" fill="#416860">${meters} m</text>
+      </svg><small>${note||'跑区示意 · 上北下南'}</small></div>`
+  }
+  function paint(r,pathPlot){
+    const box=$('#geoLive'),f=r.campus?.rule.geo
+    if(!box||!G.isFence(f))return
+    const state=r.since==null?'pause':r.areaState||'wait',key=stamp+'-'+state
+    if(box.dataset.key===key)return
+    box.dataset.key=key
+    const last=id===r.id?(here||route.at(-1)?.[0]):null
+    const q=last&&G.fit(f.areas.flatMap(a=>a.pts),340,168,19).map(last)
+    const away=q&&(q[0]<5||q[0]>335||q[1]<5||q[1]>163)
+    const chart=away&&r.points.length>1?pathPlot(r.points):drawing(f,state==='pause'||id!==r.id?null:here,id===r.id?route:[])
+    box.innerHTML=`<div class="gs-line">${mark(state)}<span>区内 ${Math.floor(r.inside||0)} 米 · V${f.version}</span></div>`+chart
+  }
+  function card(r){
+    if(!G.isFence(r.geo))return ''
+    return act('geoInspect',icon('Navigation',19)+`<span><b>GPS 跑区已启用 · V${r.geo.version}</b><small>${esc(r.map.name)} · ${esc(r.geo.areas.map(a=>a.name).join('、'))}</small></span><strong>查看跑区</strong>`+icon('ChevronRight',15),'gs-card')
+  }
+  // 在一条内部水平截线上取样。即使是不规则多边形，也不依赖可能位于图外的形心
+  function sample(f,scenario){
+    const pts=f.areas[0].pts,all=f.areas.flatMap(a=>a.pts),ref=G.frame(pts[0])
+    if(scenario===1)return ref.ll([Math.min(...all.map(p=>ref.xy(p)[0]))-6,0])
+    if(scenario===2)return pts[0]
+    const poly=pts.map(ref.xy),ys=[...new Set(poly.map(p=>p[1]))].sort((a,b)=>a-b)
+    let best=0,pos=pts[0]
+    for(let i=1;i<ys.length;i++){
+      const y=(ys[i-1]+ys[i])/2,xs=[]
+      poly.forEach(([u,v],k)=>{
+        const [x2,y2]=poly[(k+1)%poly.length]
+        if((v>y)!==(y2>y))xs.push(u+(x2-u)*(y-v)/(y2-v))
+      })
+      xs.sort((a,b)=>a-b)
+      for(let k=1;k<xs.length;k+=2)if(xs[k]-xs[k-1]>best){
+        best=xs[k]-xs[k-1];pos=ref.ll([(xs[k]+xs[k-1])/2,y])
+      }
+    }
+    return pos
+  }
+  function inspect(scenario=0){
+    const r=C.studentSchool(schoolId).rule,f=r.geo
+    if(!G.isFence(f)){dismiss();go(5);toast('当前校区未启用 GPS 跑区');return}
+    const p=sample(f,scenario),result=G.tracker(f).locate(p,scenario===2?4:0)
+    modal('GPS 跑区',`<div class="gs-detail">
+      <div class="gs-line"><b>${esc(r.map.name)} · V${f.version}</b>${mark(result.state)}</div>
+      ${drawing(f,p,207)}
+      <div class="gs-tests">${['场内','场外','边界附近'].map((s,i)=>act('geoInspect:'+i,s,selected(i===scenario),pressed(i===scenario))).join('')}</div>
+      <p>蓝点为试判样本，不读取当前位置，也不计成绩。${scenario===2?'定位误差可能覆盖边界，需等信号稳定。':scenario===1?r.coverage===100?'场外运动仅计个人里程。':'场外路段不计入有效里程。':'当前样本在绿色跑区内。'}</p>
+      <div class="gs-rules"><b>${esc(f.areas.map(a=>a.name).join('、'))}</b><span>${r.coverage===100?'须全程在场内':'区内占比至少 '+r.coverage+'%'} · 至少 ${A.km(r.min)} 公里 · ${A.stamp(r.start)}–${A.stamp(r.end)}</span></div>
+      <p>启用浏览器定位后请保持前台运行。位置仅在本机判定，跑区尚未实测校准，成绩仅供演示。</p>
+      ${act('geoStart',icon('Navigation',17)+(Running.draft()?'查看未完成的运动':'定位开跑'),'primary wide')+act('raceSetup','体验模拟跑','link wide')}
+    </div>`,'gs-sheet')
+  }
+  Object.assign(actions,{geoInspect:i=>inspect(i||0)})
+  return {clear,begin,signal,fix,issue,paint,card,inspect,drawing}
 })()
 </script>
   <script>

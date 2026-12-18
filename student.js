@@ -8,11 +8,11 @@ const Student=(()=>{
   }
   function campusTile(){
     const s=data(),me=A.bound(s),v=A.metrics(s,me?.number),count=me?A.forDay(s,me.number,A.day()).length:0
-    const active=CampusStudent.current()
-    return act('raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
-     <b>${!active?'地图待发布':!active.live.areas.length?'跑区待发布':!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
+    const active=CampusStudent.current(),gps=GeoFence.isFence(CampusStore.studentSchool(schoolId).rule.geo)
+    return act(gps?'geoInspect':'raceSetup',`<div><small>${icon('Flag',14)} 校园跑${isLlu()?' · 仅田径场':''}</small>
+     <b>${!active?'地图待发布':!gps&&!active.live.areas.length?'跑区待发布':!me?'绑定学校':!s.rule.active?'自由运动日':count>=s.rule.perDay?'今日已达标':'目标 '+A.km(s.rule.min)+' <small>km</small>'}</b>
     <em>${me?'本学期 '+v.times+' / '+s.rule.quota+' 次':'按教师名册绑定学籍'}</em>
-    <span>体验试跑 ${icon('ArrowRight',14)}</span></div>
+    <span>${gps?'GPS 跑区':'体验试跑'} ${icon('ArrowRight',14)}</span></div>
     <svg class="y-lanes" viewBox="0 0 115 128" fill="none"><g transform="rotate(32 65 70)">${[0,1,2,3,4,5].map(i=>`<rect x="${15+i*7}" y="${6+i*7}" width="${94-i*14}" height="${180-i*14}" rx="${47-i*7}" stroke="currentColor" stroke-width="2"/>`).join('')}</g></svg>`,'y-tile y-campus')
   }
   function extras(){
@@ -77,7 +77,7 @@ const Student=(()=>{
       if(!sheet.open)toast('请先保存、暂停并收起或结束本次运动')
       return
     }
-    const allowed={guide:()=>isLlu()&&!CampusStudent.managed()?CampusGuide.open():CampusStudent.map(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
+    const allowed={gps:()=>{go(5);MapStudent.inspect()},'nav:5':()=>go(5),guide:()=>isLlu()&&!CampusStudent.managed()?CampusGuide.open():CampusStudent.map(),explore:()=>go(1),routes:()=>CampusRoutes.catalogue(),bind:binding,raceSetup:()=>Race.setup(),dorm:()=>go(6),home:()=>go(0),social:()=>showHub(0),'nav:0':()=>go(0),'nav:2':()=>showHub(0),'nav:6':()=>go(6)}
     if(Object.hasOwn(allowed,code))allowed[code]()
   }
   function start(){
@@ -96,11 +96,12 @@ const Student=(()=>{
     setInterval(sync,1400)
     addEventListener('storage',e=>{
       if(e.key==='shaonianpao.v1.school'+schoolId||e.key==='shaonianpao.v1.site.'+schoolId){
-        if(activeSocial!==socialKey())return location.reload()
         if($('#simStage')||$('#runMain'))return
+        if(activeSocial!==socialKey())return location.reload()
         if(!sheet.open&&$('.mast'))refresh()
         if(sheet.classList.contains('race-setup')&&sheet.open)Race.setup()
         if(sheet.classList.contains('cs-map')&&sheet.open)CampusStudent.map()
+        if(sheet.classList.contains('gs-sheet')&&sheet.open)MapStudent.inspect()
         Race.updateReceipt()
       }
     })

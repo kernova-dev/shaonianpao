@@ -91,10 +91,11 @@ const Running=(()=>{
     if(draft())return live()
     const d=new Date(now())
     const r=account().active={
-      id:'r'+d.getTime(),date:dateKey(d),start:dateTime(d),mode,unit:mode===0?lapSize:mode===1?1000:0,
+      id:'r'+d.getTime()+'-'+Math.random().toString(36).slice(2,10),date:dateKey(d),start:dateTime(d),mode,unit:mode===0?lapSize:mode===1?1000:0,
       meters:0,used:0,since:d.getTime(),marks:[],points:[],partial:false,inside:0,campus:Race.snapshot()
     }
     reader=Precision.gps(r.campus.rule.geo)
+    MapStudent.begin(r)
     currentPace=''
     gpsText='正在获取定位…'
     persist();live()
@@ -108,6 +109,7 @@ const Running=(()=>{
   function checkSignal(r){
     if(r.mode!==1||r.since==null||!r.fixAt||now()-r.fixAt<=12000)return
     r.partial=true
+    MapStudent.signal(r,'lost')
     gpsText='定位已中断，等待恢复。断点不补算里程'
     currentPace=''
   }
@@ -116,11 +118,13 @@ const Running=(()=>{
     if(!r||r.mode!==1||r.since==null)return
     stopWatch()
     if(!reader)reader=Precision.gps(r.campus?.rule.geo)
+    MapStudent.signal(r,'wait')
     gpsText='定位中，已开始计时'
     r.fixAt=now()
     const mark=generation
     if(!window.isSecureContext||!navigator.geolocation){
       gpsText='当前环境不支持定位，结束时可补录里程'
+      MapStudent.signal(r,'off')
       r.partial=true;paint();return
     }
     let sampleTime=elapsed(r,now())
@@ -130,11 +134,13 @@ const Running=(()=>{
       const fix=reader.point(pos,now()-pos.timestamp)
       if(fix.status==='ignore')return
       if(fix.status==='weak'||fix.status==='jump'){
+        MapStudent.signal(r,'weak')
         gpsText=pos.coords.accuracy>12?'定位误差超过 12 米，等信号稳定后再测距':'信号不稳，已忽略异常点'
         currentPace='';paint();return
       }
       checkSignal(r)
       r.fixAt=now()
+      MapStudent.fix(r,fix)
       if(fix.status==='still'){
         gpsText='定位正常 · 正在确认位移'
         currentPace='';paint();return
@@ -157,6 +163,7 @@ const Running=(()=>{
       if(mark!==generation||r.since==null||r!==draft())return
       gpsText=e.code===1?'未授权定位，结束时可补录里程':'暂未获取位置，正在重试'
       if(e.code===1)stopWatch()
+      MapStudent.signal(r,e.code===1?'off':'lost')
       r.partial=true;currentPace='';paint()
     }
     try{geoWatch=navigator.geolocation.watchPosition(onPosition,onError,{enableHighAccuracy:true,maximumAge:0,timeout:16000})}
@@ -236,9 +243,10 @@ const Running=(()=>{
     if(r.mode===1){
       const gps=$('#runGPS')
       if(force||plotSize!==r.points.length){
-        gps.innerHTML='<p id="fixText"></p>'+pathPlot(r.points)
+        gps.innerHTML='<p id="fixText"></p>'+(GeoFence.isFence(r.campus?.rule.geo)?'<div id="geoLive"></div>':pathPlot(r.points))
         plotSize=r.points.length
       }
+      MapStudent.paint(r,pathPlot)
       $('#fixText').textContent=r.since==null?'已暂停，定位已关闭':gpsText+(currentPace&&now()-lastGeo<12000?' · 当前 '+currentPace+'/km':'')
     }
     if(now()-savedAt>4000){savedAt=now();persist()}
@@ -282,7 +290,7 @@ const Running=(()=>{
     modal('放弃这次跑步？',`<p>本次未保存的时间和里程会被清空，之前的记录不受影响。</p><div class="actions">${act('close','保留记录','secondary')+act('rDrop','确认放弃','end-run')}</div>`)
   }
   function clear(){
-    stopWatch();clearInterval(interval);reader=null;account().active=null
+    stopWatch();clearInterval(interval);reader=null;MapStudent.clear();account().active=null
     persist()
   }
   // 记录表单和历史页
@@ -445,6 +453,7 @@ const Running=(()=>{
   Object.assign(actions,{
     rMode:i=>{if(!draft()){mode=i;refresh()}},rLength:n=>{if(!draft()){lapSize=n;refresh()}},
     rStart:start,rOpen:live,rLap:lap,rUndo:undo,rFold:()=>{pause();go(5)},rPause:()=>{pause();live()},
+    geoStart:()=>{if(!draft())mode=1;start()},
     rResume:resume,rEnd:finish,rDiscard:discard,rDrop:()=>{clear();go(5)},
     runHistory:history,rRange:i=>{range=i;history()},rDetails:details,rManual:()=>{mood='';form(true)},
     rSave:saveRecord,rMood:i=>{

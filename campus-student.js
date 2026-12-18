@@ -6,7 +6,7 @@ const CampusView=(()=>{
   const xy=(m,p)=>`left:${100*p[0]/m.width}%;top:${100*p[1]/m.height}%`
   const pts=points=>points.map(p=>p.join(',')).join(' ')
   const shape=(p,c,attr='')=>`<polygon points="${pts(p)}" stroke="${c}" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${attr}/>`
-  const artName=m=>m.art==='llu-map'?'新校区示意图':m.art==='park'||m.art==='map'?'通用示意图':'本机上传底图'
+  const artName=m=>m.art==='gps-plan'?'GPS 相对位置图':m.art==='llu-map'?'新校区示意图':m.art==='park'||m.art==='map'?'通用示意图':'本机上传底图'
   function plane(m,{mode='',focus='',edit='',points=[],probe=null,pins=true,tags=false,exclude='',student=false}={}){
     const ring=m.boundary||[]
     const attr=student?'data-act="cmField:':'data-cm="pick:'
@@ -41,13 +41,13 @@ const CampusStudent=(()=>{
   const A=Academy,C=CampusStore,V=CampusView
   const current=(i=schoolId)=>C.current(A.school(i))
   const managed=()=>{const x=current();return !x||!!x.live.edited}
-  const count=i=>C.sites(A.school(i)).filter(x=>x.live).length
+  const count=i=>C.visible(A.school(i)).length
   const schoolText=i=>{
     const x=current(i)
     return !x?'校区地图待发布':count(i)>1?count(i)+' 个校区 · '+x.live.name:C.locked(i,x.id)?'新校区 · 试点演示':x.live.edited?x.live.name+' · 已开放':i===schoolId?'当前学校':schools[i].grounds.join(' / ')
   }
   function tabs(){
-    const list=C.sites(A.school(schoolId)).filter(x=>x.live)
+    const list=C.visible(A.school(schoolId))
     return list.length<2?'':`<h3 class="cs-title">切换校区</h3><div class="cs-tabs">${list.map(x=>act('cmSite:'+x.id,esc(x.live.name),selected(x.id===current()?.id),pressed(x.id===current()?.id))).join('')}</div>`
   }
   function choose(id){
@@ -78,7 +78,7 @@ const CampusStudent=(()=>{
       <div class="cs-art">${V.plane(m,{student:true,focus})}</div>${V.legend()}
       ${chosen?`<div class="cs-picked"><b>${esc(chosen.name)}</b>${act('cmMeet:'+chosen.id,'约'+sports[chosen.sport].name+icon('ArrowRight',15),'link')}</div>`:''}
       <div class="cs-run"><div><b>校园跑有效区域</b><small>${esc(m.areas.map(a=>a.name).join('、')||'尚未划定，暂只计个人运动')}</small></div>${m.areas.length?act('raceSetup','体验试跑','secondary'):act('nav:5','个人跑步','secondary')}</div>
-      <div class="cs-fields">${rows}</div>
+      ${MapStudent.card(C.studentSchool(schoolId).rule)}<div class="cs-fields">${rows}</div>
       <p class="fine">${V.artName(m)} · V${m.version}。仅用于模拟试跑，未经实测，不能用于导航。场地用于约运动，确认成局后才显示集合点。</p>
       ${isLlu()?act('lluGuide','吕院校园指南','link wide'):''}`,'cs-map')
     if(previous)sheet.scrollTop=previous

@@ -14,6 +14,10 @@
 !/campus-admin.js
 !/campus-student.js
 !/campus-manager.css
+!/geo-fence.js
+!/map-teacher.js
+!/map-student.js
+!/map-live.css
 !/app.js
 !/cat.js
 !/circle.js
@@ -43,6 +47,7 @@
 !/youth.css
 !/assets/
 /assets/*
+!/assets/gcoord.js
 !/assets/*.webp
 !/assets/logo.svg
 !/assets/icons.js

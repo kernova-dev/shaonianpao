@@ -3,9 +3,10 @@ const Faculty=(()=>{
   const A=Academy,W=Workbook
   const sections=[
    ['总览','House','教学总览'],['students','UsersRound','学生名册'],['standards','SlidersHorizontal','校园跑标准'],['region','MapPinned','有效跑步区域'],['results','FileDown','成绩与导出'],['queue','Activity','上传队列'],
-   ['school','School','学校入驻'],['campus','Map','校园地图管理']
+   ['school','School','学校入驻'],['campus','Map','校园地图管理'],['satellite','Radar','卫星地图标注']
   ]
   const sessionKey='shaonianpao.demo.facultySession'
+  const startTab=()=>new URLSearchParams(location.search).get('map')==='1'?8:0
   let staff=null,side=schoolId,tab=0,mode='in',pendingId='',draftRows=null,form=null,region=null
   let filter={dept:'',group:'',flag:'',q:'',page:0},drag=false,plotting=false
   let sample=0,stressTimer=0,stress=null,lastRevision=0
@@ -87,7 +88,7 @@ const Faculty=(()=>{
   function enter(u){
     side=u.school;staff={id:u.id,name:u.name,school:u.school,guest:!!u.guest}
     try{sessionStorage.setItem(sessionKey,JSON.stringify(staff))}catch{}
-    navigate(0)
+    navigate(startTab())
   }
   function approve(){
     const items=people(),u=items.find(x=>x.id===pendingId)
@@ -97,7 +98,7 @@ const Faculty=(()=>{
     toast('模拟审核通过，请使用刚注册的账号登录')
   }
   function signOut(){
-    staff=null;mode='in';clearInterval(stressTimer);stress=null;dismiss()
+    MapTeacher.reset();staff=null;mode='in';clearInterval(stressTimer);stress=null;dismiss()
     try{sessionStorage.removeItem(sessionKey)}catch{}
     auth()
   }
@@ -105,7 +106,7 @@ const Faculty=(()=>{
     if(staff)try{
       localStorage.setItem(schoolKey,String(side))
       const x=CampusAdmin.selected(data())
-      if(x.live)CampusStore.select(side,x.id)
+      if(x.live||x.survey?.live)CampusStore.select(side,x.id)
     }catch{}
     window.location.hash=route
   }
@@ -120,7 +121,7 @@ const Faculty=(()=>{
   function render(){
     const s=data()
     const date=A.day().split('-')
-    const links=[0,6,7,1,2,3,4,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
+    const links=[0,6,7,8,1,2,3,4,5].map(i=>btn('tab:'+i,icon(sections[i][1],19)+sections[i][2],tab===i?'on':'')).join('')
     $('#app').innerHTML=`<div class="f-shell">
      <aside class="f-side"><div class="f-sidehead">${logo()}<small>教师工作台</small></div>
       <div class="f-section">教学管理</div><div class="f-nav">${links}</div>
@@ -143,6 +144,7 @@ const Faculty=(()=>{
   function pageBody(){
     const s=data()
     const x=CampusAdmin.selected(s)
+    if(tab===8)return MapTeacher.render(s,x)
     const manager=tab===7||tab===3&&(x.id!=='main'||!x.live||x.live.edited&&!isLlu(side))
     $('#fMain').innerHTML=manager?CampusAdmin.editor(s,tab===3):tab===6?CampusAdmin.schools(s):([dashboard,roster,standards,regionPage,results,queue])[tab](s)
     if(manager)CampusAdmin.fit()
@@ -367,7 +369,7 @@ const Faculty=(()=>{
     try{saveRule(r)}catch(e){$('#ruleMessage').textContent=e.message}
   }
   function regionPage(s){
-    if(isLlu(side))return heading('吕梁学院新校区只启用塑胶田径场，绿色边界沿跑道外缘绘制。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn f-primary'))+
+    if(isLlu(side))return heading('吕梁学院新校区只启用塑胶田径场，绿色边界沿跑道外缘绘制。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn')+btn('tab:8',icon('Radar',16)+'卫星地图标注','f-btn f-primary'))+
       `<div class="f-config llu-region"><section class="f-panel">
         <div class="f-line"><h2>新校区示意图</h2><small class="push">上北下南 · 非导航</small></div>
         ${CampusGuide.campusMap(true)}</section>
@@ -376,12 +378,12 @@ const Faculty=(()=>{
           ${zoneMap(s.rule)}
           <p>整次运动须在塑胶田径场范围内。中途离场再返回、东区步道或在校内其他区域运动，都只记录个人运动量。</p>
           ${btn('tab:2','查看距离和配速标准','f-btn f-primary f-wide')}</section>
-          <section class="f-panel"><h2>实地边界待核验</h2><p>本图仅用于模拟试跑。尚未实测场地边界，真实 GPS 跑步只计个人。本校不套用圆形围栏或全校范围。</p>
+          <section class="f-panel"><h2>GPS 跑区 · ${GeoFence.isFence(CampusStore.ruleFor(s,'main').geo)?'本机已启用':'待标注'}</h2><p>本图仅用于模拟试跑。卫星地图上的跑区单独启用，未经实地核验，仅可用于本机测试。</p>
           ${btn('trial','切到学生端试跑'+icon('ArrowRight',15),'f-btn f-wide')}</section>
         </div></div>`
     if(!region)region=A.copy(s.rule)
     const r=region
-    return heading('选择预设区域或点按地图绘制多边形。发布新版校区地图后，在地图管理中编辑跑区。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn f-primary'))+
+    return heading('选择预设区域或点按地图绘制多边形。发布新版校区地图后，在地图管理中编辑跑区。',btn('tab:7',icon('Map',16)+'校园地图管理','f-btn')+btn('tab:8',icon('Radar',16)+'卫星地图标注','f-btn f-primary'))+
      `<div class="f-config f-region">
       <div class="f-stack"><section class="f-panel">
        <div class="f-line"><h2>校园示意图</h2><small class="push">模拟坐标 · 不用于导航</small></div>
@@ -514,7 +516,7 @@ const Faculty=(()=>{
       if(user?.guest===true)staff={guest:true,name:'陈',school:schoolId>=4?Luliang.id:schoolId,id:'guest'}
       else if(user)staff=people().find(t=>t.id===user.id&&t.approved)
     }catch{}
-    if(staff){side=staff.school;A.sync(side);navigate(0)}
+    if(staff){side=staff.school;A.sync(side);navigate(startTab())}
     else auth()
     document.addEventListener('click',e=>{
       const canvas=e.target.closest('#zoneCanvas')

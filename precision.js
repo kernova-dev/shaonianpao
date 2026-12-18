@@ -1,5 +1,6 @@
 // 浏览器 GPS 采样。绝对坐标仅在跟踪器闭包使用，导出相对点和每段的有效区域长度
 const Precision=(()=>{
+  const G=typeof module!=='undefined'?require('./geo-fence.js'):GeoFence
   const rad=Math.PI/180,a=6378137,e2=0.00669437999014
   function vector(o,p){
     const mid=(o.lat+p.lat)*rad/2,w=1-e2*Math.sin(mid)**2
@@ -16,6 +17,7 @@ const Precision=(()=>{
     return Math.max(0,Math.min(1,hi)-Math.max(0,lo))
   }
   function gps(fence){
+    const zone=G.isFence(fence)?G.tracker(fence):null
     let origin=null,prev=null,last=null,lastTime=-Infinity,raw=[],valid=0
     function reset(){prev=null;last=null;raw=[]}
     function point(pos,ageMs=0){
@@ -23,6 +25,7 @@ const Precision=(()=>{
       if(!c||![c.latitude,c.longitude,c.accuracy,t,ageMs].every(Number.isFinite)||Math.abs(c.latitude)>90||Math.abs(c.longitude)>180||
         c.accuracy<=0||c.accuracy>12||ageMs>8000||ageMs< -2000)return {status:'weak',distance:0}
       if(t<=lastTime)return {status:'ignore',distance:0}
+      if(zone&&Math.abs(c.latitude)>85)return {status:'weak',distance:0}
       const r={lat:c.latitude,lon:c.longitude,t,acc:c.accuracy}
       const gap=!!last&&t-last.t>12000
       if(gap)reset()
@@ -33,9 +36,12 @@ const Precision=(()=>{
         if(d>8.7*s+Math.min(4,r.acc*.5))return {status:'jump',distance:0}
       }
       if(!origin)origin=r
+      const at=v=>G.toMap([v.lon,v.lat])
+      // 接受的原始点即时提示位置。平滑后的分段再裁剪里程，避免跨越场外时按整段计入
+      const area=zone?zone.locate(at(r),c.accuracy):null
       const result=(v,status,distance=0,inside=0)=>{
         const q=vector(origin,v)
-        return {x:q.x,y:q.y,status,distance,inside,gap,valid}
+        return {x:q.x,y:q.y,status,distance,inside,gap,valid,...(area?{area,trackPoint:at(v)}:{})}
       }
       prev=r;lastTime=t
       // 误差较大的点适当延长平滑窗口，避免在弯道累计过多锯齿
@@ -61,9 +67,9 @@ const Precision=(()=>{
       if(seg.d<limit||(quiet&&seg.d<limit*1.7)){
         // 正常连续的静止采样也会刷新时间，不将静止误判为断线
         last.t=t
-        return {status:'still',distance:0}
+        return {status:'still',distance:0,...(area?{area}:{})}
       }
-      const inside=fence?circlePart(vector(fence,last),vector(fence,v),fence.radius)*seg.d:0
+      const inside=zone?zone.portion(at(last),at(v))*seg.d:fence?circlePart(vector(fence,last),vector(fence,v),fence.radius)*seg.d:0
       valid+=inside;last=v
       return result(v,'ok',seg.d,inside)
     }

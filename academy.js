@@ -1,6 +1,7 @@
 // 学生与教师共用当前浏览器的演示数据，各校按编号隔离
 const Academy=(()=>{
   const pilot=typeof module!=='undefined'?require('./luliang.js'):Luliang
+  const geo=typeof module!=='undefined'?require('./geo-fence.js'):GeoFence
   const key='shaonianpao.v1.', mem={}, schoolNames=['南川大学','星海理工大学','青禾大学',pilot.school.name]
   const schoolOrder=[pilot.id,0,1,2]
   let failed=false
@@ -159,7 +160,7 @@ const Academy=(()=>{
     return Math.abs(area)>800
   }
   function validate(r){
-    if(fixed(r)&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
+    if(fixed(r)&&(r.coverage!==100||r.zones.length!==1||r.zones[0]!=='track'||r.custom.length||r.geo&&!geo.matches(r)))throw Error('试点校园跑仅限塑胶田径场，须全程在场内。')
     if(r.school===pilot.id&&r.coverage!==100)throw Error('吕梁学院试点须全程在塑胶田径场内。')
     for(const [k,min,max] of [['min',100,20000],['fast',120,1200],['slow',120,1800],['start',0,1439],['end',0,1439],['coverage',1,100],['perDay',1,9],['quota',1,200]]){
       if(!Number.isInteger(r[k])||r[k]<min||r[k]>max)throw Error('请按提示范围填写数字，配速和时间要完整。')
@@ -182,7 +183,7 @@ const Academy=(()=>{
       ['距离',meters>=r.min,'至少 '+km(r.min)+' km'],
       ['配速',pace>=r.fast-1e-9&&pace<=r.slow+1e-9,mmss(r.fast)+' – '+mmss(r.slow)+'/km'],
       ['时段',start>=r.start&&end<=r.end,stamp(r.start)+' – '+stamp(r.end)],
-      ['区域',inRange&&(r.map?selected(r).length>0:!(r.school>=4)),limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
+      ['区域',inRange&&(r.map?selected(r).length>0||!run.simulated&&geo.isFence(r.geo):!(r.school>=4)),limited?'全程在塑胶田径场内':'范围内至少 '+r.coverage+'%'],
       ['次数',(run.used||0)<r.perDay,'每日最多 '+r.perDay+' 次']
     ]
     if(!r.active)tests.unshift(['状态',false,'本校已暂停校园跑'])
@@ -198,11 +199,13 @@ const Academy=(()=>{
     if(known)return known
     const data={...run,used:forDay(s,run.number,run.date).length}
     if(data.rule?.map&&data.rule.school!==s.id)throw Error('地图与当前学校不一致。')
-    if(data.rule?.map?.custom&&!data.simulated)data.issue='校区地图尚未实测，仅计个人运动'
+    const polygon=!data.simulated&&geo.matches(data.rule)
+    if(data.rule?.map?.custom&&!data.simulated&&!polygon)data.issue='校区地图尚未实测，仅计个人运动'
+    if(!data.simulated&&data.rule?.geo?.kind==='polygon'&&!polygon)data.issue='定位跑区无效，仅计个人运动'
     if(s.id===pilot.id){
       if(data.rule?.school!==s.id)throw Error('校园跑标准与当前学校不一致。')
       validate(data.rule)
-      if(!data.simulated)data.issue='田径场边界尚未实测，仅计个人运动'
+      if(!data.simulated&&!polygon)data.issue='田径场边界尚未实测，仅计个人运动'
     }
     const assessment=grade(data.rule,data)
     const row={...data,pass:assessment.pass,reason:assessment.reason,status:assessment.pass?'queued':'done',created:at,due:at+1200,tries:0}

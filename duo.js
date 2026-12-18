@@ -1,7 +1,7 @@
 // 双视角演示。两边各自操作，用正式演示的同一匹配函数，独立于个人进度。
 let demoSides=[], demoId=4
 function dualPlaces(p){
-  const list=CampusStore.sites(Academy.school(p.school)).filter(x=>x.live)
+  const list=CampusStore.visible(Academy.school(p.school))
   if(list.length===1&&!list[0].live.edited)return null
   return list.flatMap(x=>CampusStore.available(x,p.sport,p.format).map(f=>({
     key:p.school+'/'+x.id+'/'+f.id,title:x.live.name+' · '+f.name,meet:f.meet

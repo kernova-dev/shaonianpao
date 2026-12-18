@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="teacher.css">
   <link rel="stylesheet" href="campus-guide.css">
   <link rel="stylesheet" href="campus-manager.css">
+  <link rel="stylesheet" href="map-live.css">
 </head>
 <body>
   <div id="app"><div style="min-height:72vh;display:grid;place-content:center;justify-items:center;gap:14px;color:#00885a;font-weight:700">
@@ -44,6 +45,8 @@
   <script src="model.js"></script>
   <script src="luliang.js"></script>
   <script src="matching.js"></script>
+  <script src="assets/gcoord.js"></script>
+  <script src="geo-fence.js"></script>
   <script src="academy.js"></script>
   <script src="campus-store.js"></script>
   <script src="dorm-model.js"></script>
@@ -63,6 +66,8 @@
   <script src="campus-guide.js"></script>
   <script src="campus-student.js"></script>
   <script src="campus-admin.js"></script>
+  <script src="map-teacher.js"></script>
+  <script src="map-student.js"></script>
   <script src="phone.js"></script>
 </body>
 </html>
